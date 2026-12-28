@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Firebase Authentication-এর email/password অ্যাকাউন্ট = অ্যাডমিন।
+    // Console → Authentication → Users-এ নতুন ইমেইল যোগ করলেই সে অ্যাডমিন (এখানে কিছু বদলাতে হবে না)।
+    // জরুরি: Settings → User actions-এ "Enable create (sign-up)" বন্ধ রাখুন, নইলে যে কেউ অ্যাডমিন হয়ে যাবে।
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'password'
+        && request.auth.token.email == 'raselbishwas997@gmail.com';
+    }
+
+    // নম্বর: শিক্ষকরা অ্যাডমিনের অ্যাকাউন্ট ছাড়াই পড়তে/লিখতে পারে।
+    match /marks/{id} {
+      allow read, write: if true;
+    }
+
+    // বাকি সব কিছু (শ্রেণি, শিক্ষার্থী, শিক্ষক/ইউজার, নোটিস, রুটিন, meta, staff):
+    // পড়া যাবে সবার (শিক্ষকের লগইনের জন্য), লেখা যাবে শুধু অ্যাডমিন।
+    match /{col}/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}

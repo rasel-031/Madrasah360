@@ -1,0 +1,23 @@
+ Volume in drive F is Development
+ Volume Serial Number is 26E4-29EB
+
+ Directory of f:\Madrasah DAM\Madrasah360
+
+12/28/2026  08:44 PM    <DIR>          .
+12/28/2026  08:44 PM    <DIR>          ..
+12/27/2026  01:02 AM                59 .firebaserc
+12/07/2026  07:54 PM                34 .gitignore
+12/28/2026  08:44 PM                 0 dir_output.txt
+12/27/2026  03:09 AM    <DIR>          dist
+12/07/2026  07:54 PM               308 firebase.json
+12/26/2026  11:45 PM             1,496 firestore.rules
+12/26/2026  09:22 PM               648 index.html
+12/26/2026  09:16 PM    <DIR>          node_modules
+12/26/2026  09:22 PM            95,489 package-lock.json
+12/26/2026  09:22 PM               605 package.json
+12/07/2026  07:54 PM    <DIR>          public
+12/27/2026  01:04 AM             5,376 README.txt
+12/07/2026  07:54 PM    <DIR>          src
+12/07/2026  07:54 PM               165 vite.config.js
+              10 File(s)        104,180 bytes
+               6 Dir(s)  28,657,782,784 bytes free
