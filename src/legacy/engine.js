@@ -1386,20 +1386,20 @@ function cfInfo(a,id,b=null){
   return R.length?'<div class="cfx">'+R.map(r=>'<div><span>'+esc(r[0])+'</span><b>'+esc(String(r[1]))+'</b></div>').join('')+'</div>':''
 }
 function openCurriculumModal(cid='',sid=''){
-  const c=S.classes.find(x=>x.id===cid)||S.classes[0]||null;
+  const c=cid?(S.classes.find(x=>x.id===cid)||null):null;
   const s=c&&sid?c.subjects.find(x=>x.id===sid):null;
   const classOptions=S.classes.map(x=>`<option value="${esc(x.id)}"${c&&x.id===c.id?' selected':''}>${esc(x.name)}</option>`).join('');
   const cq=s?.parts?.cq??50,mcq=s?.parts?.mcq??25,pr=s?.parts?.pr??25;
   const o=document.createElement('div');
   o.className='cfo noprint';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
   o.innerHTML=`<div class="cfb" style="max-width:620px;text-align:left"><div class="cfi" style="text-align:center">${s?'✏️':'➕'}</div><h3 style="text-align:center">${s?'বিষয় আপডেট':'কারিকুলাম ও বিষয় যোগ করুন'}</h3>
-    <div class="row"><div><label>শ্রেণি *</label><select id="cmClass"><option value="">শ্রেণি বাছাই করুন</option>${classOptions}</select></div><div><label>বিভাগ</label><select id="cmDivision">${customDivisionOptions(s?.grp||'',true,'সবার জন্য / বিভাগ নেই')}</select></div></div>
+    <div class="row"><div><label>শ্রেণি *</label><select id="cmClass" required><option value="">শ্রেণি বাছাই করুন</option>${classOptions}</select></div><div><label>বিভাগ *</label><select id="cmDivision" required>${customDivisionOptions(s?.grp||'',true,'বিভাগ বাছাই করুন')}</select></div></div>
     <div class="row"><div><label>বিষয়ের নাম *</label><input id="cmName" value="${esc(s?.name||'')}" placeholder="যেমন: বাংলা"></div><div><label>পূর্ণমান (স্বয়ংক্রিয়)</label><input id="cmFull" type="number" value="${esc((s?.full||(cq+mcq+pr))||100)}" readonly></div></div>
     <div class="row"><div><label>সৃজনশীল (CQ)</label><input id="cmCQ" type="number" min="0" value="${esc(cq)}"></div><div><label>বহুনির্বাচনি (MCQ)</label><input id="cmMCQ" type="number" min="0" value="${esc(mcq)}"></div><div><label>ব্যবহারিক (Practical)</label><input id="cmPR" type="number" min="0" value="${esc(pr)}"></div></div>
     <fieldset style="border:1px solid var(--bd);border-radius:10px;padding:10px;margin:8px 0"><legend style="padding:0 6px;font-size:13px;color:var(--mu);font-weight:700">পাসের ধরন</legend><div style="display:flex;flex-wrap:wrap;gap:14px"><label style="display:flex;align-items:center;gap:6px;margin:0"><input type="radio" name="cmPass" value="combined"${s?.passType!== 'separate'?' checked':''} style="width:auto"> সম্মিলিত পাস (একত্রে)</label><label style="display:flex;align-items:center;gap:6px;margin:0"><input type="radio" name="cmPass" value="separate"${s?.passType==='separate'?' checked':''} style="width:auto"> আলাদা পাস (পৃথক)</label></div></fieldset>
     <label style="display:flex;align-items:center;gap:8px;margin:10px 0"><input id="cmOptional" type="checkbox" style="width:auto"${s?.opt?' checked':''}> ঐচ্ছিক/৪র্থ বিষয়</label>
     <div id="cmMsg" class="fail" style="min-height:22px"></div>
-    <div class="cfa"><button type="button" class="btn" id="cmSave">${s?'💾 আপডেট করুন':'💾 যোগ করুন'}</button><button type="button" class="btn s" id="cmCancel">✖️ বাতিল</button></div></div>`;
+    <div class="cfa"><button type="button" class="btn" id="cmSave">${s?'💾 আপডেট করুন':'💾 যোগ করুন'}</button><button type="button" class="btn s xl-close" id="cmCancel">✖️ বাতিল</button></div></div>`;
   document.body.appendChild(o);
   const close=()=>o.remove();
   o.addEventListener('click',ev=>{if(ev.target===o)close()});
@@ -1410,7 +1410,7 @@ function openCurriculumModal(cid='',sid=''){
     if(!S.isAdmin)return;
     const cid=o.querySelector('#cmClass').value,name=o.querySelector('#cmName').value.trim(),cq=Number(o.querySelector('#cmCQ').value||0),mcq=Number(o.querySelector('#cmMCQ').value||0),pr=Number(o.querySelector('#cmPR').value||0),passType=o.querySelector('input[name="cmPass"]:checked')?.value||'combined',div=o.querySelector('#cmDivision').value,opt=o.querySelector('#cmOptional').checked,msg=o.querySelector('#cmMsg');
     const show=m=>{msg.textContent=m};
-    if(!cid){show('শ্রেণি বাছাই করুন।');return}if(!name){show('বিষয়ের নাম লিখুন।');return}if([cq,mcq,pr].some(n=>!Number.isFinite(n)||n<0)){show('CQ, MCQ ও ব্যবহারিকের মান সঠিক নয়।');return}
+    if(!cid){show('শ্রেণি বাছাই করুন।');return}if(!div){show('বিভাগ বাছাই করুন।');return}if(!name){show('বিষয়ের নাম লিখুন।');return}if([cq,mcq,pr].some(n=>!Number.isFinite(n)||n<0)){show('CQ, MCQ ও ব্যবহারিকের মান সঠিক নয়।');return}
     const cl=S.classes.find(x=>x.id===cid);if(!cl){show('শ্রেণি পাওয়া যায়নি।');return}
     if((cl.subjects||[]).some(x=>x.id!==sid&&subKey(x.name)===subKey(name)&&(!div||!x.grp||x.grp===div))){show('এই শ্রেণিতে বিষয়টি আগে থেকেই আছে।');return}
     const full=cq+mcq+pr,subjects=[...(cl.subjects||[])];
