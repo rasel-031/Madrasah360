@@ -28,7 +28,7 @@ const partSum=l=>{const o={};l.forEach(sb=>partKeys(sb).forEach(k=>o[k]=(o[k]||0
 const partText=sb=>partKeys(sb).map(k=>PN[k]+' '+bn(sb.parts[k])).join(' + ');
 const normC=c=>{c.subjects=(c.subjects||[]).map(sb=>/[:ঃ：]\s*[\d০-৯.]+\s*$/.test(sb.name)?(p=>({id:sb.id,name:p[0],full:p[1]}))(parseSub(sb.name)):sb);return c};
 const rid=()=>'x'+Math.random().toString(36).slice(2,10);
-const S={classes:[],divisions:[],students:[],marks:{},parts:{},meta:{},tab:'dashboard',academicTab:'classgroups',studentTab:'list',curriculumFilter:'',curriculumEdit:null,optionalGrp:'',optionalStudent:'',optionalFilter:'',cls:'',sub:'',stu:'',edit:null,ask:null,divisionEdit:null,dirty:false,db:null,ready:0};
+const S={classes:[],divisions:[],students:[],marks:{},parts:{},meta:{},tab:'dashboard',academicTab:'classgroups',studentTab:'list',curriculumFilter:'',curriculumEdit:null,optionalGrp:'',optionalStudent:'',optionalFilter:'',cls:'',sub:'',stu:'',edit:null,ask:null,divisionEdit:null,dirty:false,db:null,ready:0,rcCls:''};
 const TABS=[['dashboard','📊 ড্যাশবোর্ড'],['list','🧑‍🤝‍🧑 শিক্ষার্থী'],['academic','🎓 একাডেমিক'],['extracurricular','⚽ সহ-পাঠক্রমিক'],['office','🏢 অফিস ব্যবস্থাপনা'],['formportal','📄 ফরম পোর্টাল'],['exam','📝 পরীক্ষা ওভারভিউ'],['examactivity','📋 পরীক্ষা কার্যক্রম'],['resultmanagement','🏆 ফলাফল ব্যবস্থাপনা'],['staff','👥 শিক্ষক / কর্মচারী'],['committee','🏛️ পরিচালনা কমিটি'],['finance','💰 অর্থ ও হিসাব'],['profile','👤 আমার প্রোফাইল']];
 const RM_TABS={resultmanagement:'🙋 পরীক্ষার্থী হাজিরা',marks:'✏️ নম্বর ইনপুট',pending:'⏳ নম্বর ইনপুট না দেওয়ার তালিকা',result:'🏆 শ্রেণির ফলাফল',single:'🧾 ব্যক্তিগত রেজাল্ট'};
 const EXAM_TABS={routine:'📅 পরীক্ষার রুটিন',hall:'🏫 এক্সাম হল সেটআপ',duty:'🧑‍🏫 কক্ষ পরিদর্শক সেটআপ'};
@@ -634,9 +634,11 @@ function profPct(s){
   return Math.round(F.filter(v=>String(v==null?'':v).trim()).length/F.length*100);
 }
 const clsPickModal=()=>`<div><label>শ্রেণি</label><select class="admcl">${S.classes.map(c=>`<option value="${esc(c.id)}"${c.id===S.cls?' selected':''}>${esc(c.name)}</option>`).join('')}</select></div>`;
-function recentStu(c){
-  const L=S.students.filter(s=>s.classId===c.id).sort((a,b)=>String(b.uid||'').localeCompare(String(a.uid||''))||byRoll(a,b));
-  return`<div><h2 style="margin:0 0 8px">📋 সাম্প্রতিক ভর্তিকৃত শিক্ষার্থী <span class="mu" style="font-weight:400;font-size:13px">(${esc(c.name)} — ${bn(L.length)} জন)</span></h2>${L.length?`<div class="tw" style="max-height:300px;overflow:auto"><table><tr><th>ইউনিক আইডি</th><th class="l">শিক্ষার্থীর নাম</th><th>শ্রেণি</th><th>রোল</th><th>বিভাগ</th><th>ভর্তির বছর</th><th>প্রোফাইল</th><th>ব্যবস্থা</th></tr>${L.map(s=>{const pc=profPct(s);return`<tr><td><b>${esc(s.uid||'—')}</b></td><td class="l">${esc(s.name)}</td><td>${esc(clsNameOf(s.classId))}</td><td>${bn(esc(s.roll||''))}</td><td>${isG(c)?esc(DIVN[s.grp]||'—'):'—'}</td><td>${s.admYear?bn(esc(s.admYear)):'—'}</td><td style="color:${pc>=100?'#15803d':pc>=60?'var(--tx)':'var(--bad)'};font-weight:600">${bn(pc)}%</td><td style="white-space:nowrap"><button type="button" class="btn s t" style="margin:0 4px 0 0" data-a="admEdit" data-id="${esc(s.id)}">✏️ আপডেট</button><button type="button" class="btn d" style="margin:0" data-a="admDel" data-id="${esc(s.id)}">${S.ask==='adm_'+s.id?'⚠️ নিশ্চিত?':'🗑️ মুছুন'}</button></td></tr>`}).join('')}</table></div>`:'<p class="mu">এই শ্রেণিতে এখনও কোনো শিক্ষার্থী যোগ হয়নি।</p>'}</div>`;
+function recentStu(){
+  const fc=S.rcCls&&S.classes.some(c=>c.id===S.rcCls)?S.rcCls:'';
+  const L=S.students.filter(s=>!fc||s.classId===fc).sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0)||String(b.admYear||'').localeCompare(String(a.admYear||''))||String(b.uid||'').localeCompare(String(a.uid||''))||byRoll(a,b));
+  const opts='<option value="">সব শ্রেণি</option>'+S.classes.map(c=>`<option value="${esc(c.id)}"${c.id===fc?' selected':''}>${esc(c.name)}</option>`).join('');
+  return`<div><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><h2 style="margin:0">📋 সাম্প্রতিক ভর্তিকৃত শিক্ষার্থী <span class="mu" style="font-weight:400;font-size:13px">(${bn(L.length)} জন)</span></h2><select data-sel="rcCls" style="max-width:240px;margin:0">${opts}</select></div>${L.length?`<div class="tw" style="max-height:340px;overflow:auto"><table><tr><th>ইউনিক আইডি</th><th class="l">শিক্ষার্থীর নাম</th><th>শ্রেণি</th><th>রোল</th><th>বিভাগ</th><th>ভর্তির বছর</th><th>প্রোফাইল</th><th>ব্যবস্থা</th></tr>${L.map(s=>{const pc=profPct(s),sc=S.classes.find(x=>x.id===s.classId);return`<tr><td><b>${esc(s.uid||'—')}</b></td><td class="l">${esc(s.name)}</td><td>${esc(clsNameOf(s.classId))}</td><td>${bn(esc(s.roll||''))}</td><td>${isG(sc)?esc(DIVN[s.grp]||'—'):'—'}</td><td>${s.admYear?bn(esc(s.admYear)):'—'}</td><td style="color:${pc>=100?'#15803d':pc>=60?'var(--tx)':'var(--bad)'};font-weight:600">${bn(pc)}%</td><td style="white-space:nowrap"><button type="button" class="btn s t" style="margin:0 4px 0 0" data-a="admEdit" data-id="${esc(s.id)}">✏️ আপডেট</button><button type="button" class="btn d" style="margin:0" data-a="admDel" data-id="${esc(s.id)}">${S.ask==='adm_'+s.id?'⚠️ নিশ্চিত?':'🗑️ মুছুন'}</button></td></tr>`}).join('')}</table></div>`:'<p class="mu">এই শ্রেণিতে এখনও কোনো শিক্ষার্থী যোগ হয়নি।</p>'}</div>`;
 }
 function closeModal(){document.querySelectorAll('.cfo.adm,.cfo.xlm').forEach(x=>x.remove());openModalName='';}
 function reopenModal(){if(openModalName==='adm')openAdmModal();else if(openModalName==='xlm')openXlModal();}
@@ -708,7 +710,7 @@ async function xlSave(blob,name){
   const u=URL.createObjectURL(blob),an=document.createElement('a');an.href=u;an.download=name;document.body.appendChild(an);an.click();setTimeout(()=>{an.remove();URL.revokeObjectURL(u)},4000)}
 V.students=function(){
   if(!S.classes.length)return empty('আগে "শ্রেণি ও বিষয়" ট্যাবে শ্রেণি যোগ করুন।');
-  return`<div class="card">${clsSel()}<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><button class="btn" data-a="openAdm">➕ নতুন ভর্তি</button><button class="btn" data-a="openXl">📥 Excel থেকে শিক্ষার্থী যোগ</button></div></div><div class="card">${recentStu(curCls())}</div>`;
+  return`<div class="card">${clsSel()}<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><button class="btn" data-a="openAdm">➕ নতুন ভর্তি</button><button class="btn" data-a="openXl">📥 Excel থেকে শিক্ষার্থী যোগ</button></div></div><div class="card">${recentStu()}</div>`;
 };
 V.list=function(){
   const labels={enrollment:'📝 ভর্তি ও নিবন্ধন',list:'📋 শিক্ষার্থী প্রোফাইল ও তালিকা',attendance:'✅ শিক্ষার্থী উপস্থিতি',promo:'⬆️ শ্রেণি উন্নীতকরণ'+(promoDue()?' 🔔':''),alumni:'🎓 অ্যালামনাই'};
@@ -1671,7 +1673,7 @@ if(a==='selectCurriculumClass'){S.curriculumFilter=b.dataset.id;render();return}
     if(addingStu)return;const ow=rollOwner(S.cls,roll);if(ow){if(sm)sm.textContent=rollMsg(roll,ow);return}
     const gr=readGrp('s',curCls());if(gr.err){if(sm)sm.textContent=gr.err;return}
     S.sy=$('#sy').value;S.sg=sgv;addingStu=true;const yr=S.sy||'';const uid=uidNext(curCls(),yr),sid=rid();
-    const rec={...(gr.v||{}),name,roll,classId:S.cls,gender:sgv,admYear:yr,father:$('#sf').value.trim(),mother:$('#sm').value.trim(),phone:$('#sp').value.trim(),dob:$('#sb').value,address:$('#sa').value.trim(),uid};
+    const rec={...(gr.v||{}),name,roll,classId:S.cls,gender:sgv,admYear:yr,father:$('#sf').value.trim(),mother:$('#sm').value.trim(),phone:$('#sp').value.trim(),dob:$('#sb').value,address:$('#sa').value.trim(),uid,createdAt:Date.now()};
     try{await S.db.doc('students/'+sid).set(rec)}finally{addingStu=false}
     if(!S.students.some(x=>x.id===sid))S.students.push(Object.assign({id:sid},rec));
     closeModal();render();toast('✅ নতুন শিক্ষার্থী যোগ হয়েছে। ইউনিক আইডি: '+uid);return}
@@ -1692,7 +1694,7 @@ if(a==='selectCurriculumClass'){S.curriculumFilter=b.dataset.id;render();return}
     xlBusy=true;d.state='run';d.n=0;xlRefresh();const yr=($('#xy')||{}).value||'';const mc=S.classes.find(c=>c.id===d.cid),added=[];
     try{for(const v of d.rows){
       if(rollOwner(d.cid,v.roll))continue;
-      const ay=v.admYear||yr,uid=uidNext(mc,ay,added),sid=rid(),rec={...v,classId:d.cid,admYear:ay,uid};
+      const ay=v.admYear||yr,uid=uidNext(mc,ay,added),sid=rid(),rec={...v,classId:d.cid,admYear:ay,uid,createdAt:Date.now()};
       await S.db.doc('students/'+sid).set(rec);added.push(uid);
       if(!S.students.some(x=>x.id===sid))S.students.push(Object.assign({id:sid},rec));
       d.n++;xlRefresh()}}
