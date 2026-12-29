@@ -619,7 +619,7 @@ function xlPv(){
 function xlRefresh(){const p=$('#xlpv');if(p)p.innerHTML=xlPv()}
 function xlForm(){
   const c=curCls();if(!c)return'';
-  return`<p class="mu" style="margin-top:0">ফাইলের সব শিক্ষার্থী যোগ হবে <b>${esc(c.name)}</b> শ্রেণিতে। যে রোল এই শ্রেণিতে আগে থেকে আছে সেটি বাদ যাবে।</p><div class="row"><div><label>ফাইল বাছাই (.xlsx / .csv)</label><input type="file" id="xlf" accept=".xlsx,.csv"${S.isAdmin?'':' disabled'}></div></div><div style="margin-top:4px"><button class="btn s" data-a="xlTpl">⬇️ নমুনা ফাইল (CSV)</button></div><div id="xlpv">${xlPv()}</div>`}
+  return`<p class="mu" id="xlNote" style="margin-top:0">ফাইলের সব শিক্ষার্থী যোগ হবে <b>${esc(c.name)}</b> শ্রেণিতে। যে রোল এই শ্রেণিতে আগে থেকে আছে সেটি বাদ যাবে।</p><div class="row"><div><label>ফাইল বাছাই (.xlsx / .csv)</label><input type="file" id="xlf" accept=".xlsx,.csv"${S.isAdmin?'':' disabled'}></div></div><div style="margin-top:4px"><button class="btn s" data-a="xlTpl">⬇️ নমুনা ফাইল (CSV)</button></div><div id="xlpv">${xlPv()}</div>`}
 /* ---- ভর্তি: ইউনিক আইডি, প্রোফাইল % ও সাম্প্রতিক ভর্তিকৃত শিক্ষার্থী ---- */
 let openModalName='';
 const clsNameOf=id=>{const c=S.classes.find(x=>x.id===id);return c?c.name:'—'};
@@ -699,7 +699,7 @@ function openAdmModal(){
   </div>
   </div>`;
   document.body.appendChild(o);
-  const close=()=>{o.remove();if(openModalName==='adm')openModalName=''};
+  const close=()=>{o.remove();if(openModalName==='adm')openModalName='';render()};
   o.addEventListener('click',ev=>{if(ev.target===o)close()});
   o.querySelector('#admCancel').addEventListener('click',close);
   o.querySelectorAll('[data-admtab]').forEach(t=>t.addEventListener('click',()=>admTab(+t.dataset.admtab)));
@@ -715,14 +715,18 @@ function openXlModal(){
   o.className='cfo noprint xlm';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
   o.innerHTML=`<div class="cfb" style="max-width:820px;max-height:92vh;overflow:auto;text-align:left"><div class="cfi" style="text-align:center">📥</div><h3 style="text-align:center">Excel থেকে শিক্ষার্থী যোগ</h3><div class="row">${clsPickModal()}<div></div></div>${xlForm()}<div class="cfa" style="margin-top:12px"><button type="button" class="btn xl-close" id="xlClose">✖️ বন্ধ করুন</button></div></div>`;
   document.body.appendChild(o);
-  const close=()=>{o.remove();if(openModalName==='xlm')openModalName=''};
+  const close=()=>{o.remove();if(openModalName==='xlm')openModalName='';render()};
   o.addEventListener('click',ev=>{if(ev.target===o)close()});
   o.querySelector('#xlClose').addEventListener('click',close);
 }
 document.addEventListener('change',e=>{
   const t=e.target;if(!t||!t.classList||!t.classList.contains('admcl'))return;
   const v=t.value;if(!S.classes.some(c=>c.id===v))return;
-  S.cls=v;S.sub='';S.stu='';S.rl='';S.lg='';S.es=null;xlData=null;render();reopenModal();
+  S.cls=v;S.sub='';S.stu='';S.rl='';S.lg='';S.es=null;xlData=null;
+  const adm=document.querySelector('.cfo.adm'),xlm=document.querySelector('.cfo.xlm');
+  if(adm){const sm=adm.querySelector('#smsg1');if(sm)sm.textContent='';return}
+  if(xlm){const c=curCls(),n=xlm.querySelector('#xlNote'),p=xlm.querySelector('#xlpv');if(n&&c)n.innerHTML=`ফাইলের সব শিক্ষার্থী যোগ হবে <b>${esc(c.name)}</b> শ্রেণিতে। যে রোল এই শ্রেণিতে আগে থেকে আছে সেটি বাদ যাবে।`;if(p)p.innerHTML=xlPv();return}
+  render();
 });
 document.addEventListener('change',async e=>{
   const t=e.target;if(!t||t.id!=='xlf'||!S.isAdmin)return;const f=t.files&&t.files[0];if(!f)return;const c=curCls();if(!c)return;
