@@ -170,6 +170,16 @@ td input{width:90px;text-align:center;padding:5px}
 .cfo.stu .stu-hb .btn.stu-pdf{background:var(--card);color:var(--ac);border-color:var(--ac);box-shadow:0 4px 12px -8px color-mix(in srgb,var(--ac) 65%,transparent)}
 .cfo.stu .stu-hb .btn.stu-pdf:hover{background:var(--ac);color:#fff;border-color:var(--ac);filter:none;transform:translateY(-1px)}
 .cfo.stu .stu-bd{overflow:auto;max-height:70vh;padding:14px 16px}
+.cfo.stu .al-flt{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px;border-bottom:1px solid var(--bd);text-align:left}
+.cfo.stu .al-flt>div{flex:1 1 140px;min-width:0}
+.cfo.stu .al-flt label{display:block;font-size:12px;font-weight:600;color:var(--mu);margin-bottom:2px}
+.cfo.stu .al-flt select,.cfo.stu .al-flt input{margin:0;width:100%}
+.cfo.stu .al-bd{flex:1 1 auto;min-height:120px;max-height:52vh;overflow:auto;text-align:left}
+.cfo.stu .al-bd .tw{overflow:visible;max-height:none}
+.cfo.stu .al-bd th{position:sticky;top:0;z-index:1;background:var(--card)}
+.cfo.stu .al-ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;border-top:1px solid var(--bd);background:var(--card)}
+.cfo.stu .al-ft .btn{margin:0}
+.cfo.stu .al-ft .btn:disabled{opacity:.5}
 .adm-x{position:sticky;top:0;z-index:3;display:flex;justify-content:flex-end;margin:-12px -8px 2px 0}
 .adm-x .btn{margin:0;border-radius:4px;min-height:34px;padding:6px 14px;font-size:14px}
 .cfo.adm .adm-x .btn.xl-close{border-radius:8px;background:var(--card);color:var(--bad);border:1.5px solid var(--bad);font-weight:700;box-shadow:0 4px 12px -8px color-mix(in srgb,var(--bad) 65%,transparent);transition:background .15s,color .15s,border-color .15s,transform .12s,box-shadow .15s}

@@ -1969,12 +1969,48 @@ function attView(){
   <div class="card"><h2>✅ উপস্থিতি — ${esc(c.name)}</h2><p class="mu">${rec?`সংরক্ষিত: উপস্থিত ${bn(n)} জন, অনুপস্থিত ${bn(L.length-n)} জন`:'এই তারিখের হাজিরা এখনো সংরক্ষণ হয়নি।'}</p>
   ${L.length?`<div class="tw"><table><tr><th>রোল</th><th class="l">নাম</th><th>উপস্থিত</th><th>এই মাসে</th></tr>${rows}</table></div>${S.isAdmin?'<button class="btn" data-a="attSave">💾 হাজিরা সংরক্ষণ</button>':''}`:'<p class="mu">এই শ্রেণিতে কোনো শিক্ষার্থী নেই।</p>'}</div>`;
 }
+let alSel=new Set();
+function alRows(){
+  const o=document.querySelector('.cfo.al');if(!o)return;
+  const cid=$('#alCls').value,lg=$('#alDiv').value,tb=$('#alTbody');
+  const L=S.students.filter(s=>s.classId===cid&&(!lg||s.grp===lg)).sort(byRoll);
+  tb.innerHTML=L.length?L.map(s=>`<tr><td><input type="checkbox" class="alk" data-id="${esc(s.id)}" style="width:auto"${alSel.has(s.id)?' checked':''}></td><td>${bn(esc(s.roll))}</td><td class="l">${esc(s.name)}</td></tr>`).join(''):'<tr><td colspan="3" class="mu">এই শ্রেণিতে কোনো শিক্ষার্থী নেই।</td></tr>';
+  alCnt();
+}
+function alCnt(){const o=document.querySelector('.cfo.al');if(!o)return;const n=o.querySelectorAll('.alk:checked').length,c=$('#alCnt');if(c)c.textContent='বাছাই: '+bn(n)+' জন';}
+function openAlumniAdd(){
+  document.querySelectorAll('.cfo.al').forEach(x=>x.remove());
+  const c=curCls()||S.classes[0];if(!c){toast('আগে শ্রেণি যোগ করুন।');return}
+  alSel=new Set();
+  const o=document.createElement('div');o.className='cfo stu al';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  o.innerHTML=`<div class="cfb stu-box"><div class="stu-hd"><div class="stu-hl"><div class="stu-ava">🎓</div><div><div class="stu-nm">অ্যালামনাইতে যোগ করুন</div><div class="stu-sub">শিক্ষার্থী বাছাই করুন</div></div></div><div class="stu-hb"><button type="button" class="btn s xl-close" id="alClose">✖️ বন্ধ করুন</button></div></div><div class="al-flt"><div><label>শ্রেণি</label><select id="alCls">${S.classes.map(x=>`<option value="${esc(x.id)}"${x.id===c.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select></div><div><label>বিভাগ</label><select id="alDiv">${customDivisionOptions('',true,'সব বিভাগ')}</select></div><div><label>পাশের সাল</label><input id="alYear" inputmode="numeric" value="${new Date().getFullYear()}"></div></div><div class="al-bd"><div class="tw"><table><thead><tr><th>বাছাই</th><th>রোল</th><th class="l">নাম</th></tr></thead><tbody id="alTbody"></tbody></table></div></div><div class="al-ft"><span class="mu" id="alCnt">বাছাই: ০ জন</span><button type="button" class="btn" id="alAddGo">🎓 বাছাই করা শিক্ষার্থীদের অ্যালামনাই করুন</button></div></div>`;
+  document.body.appendChild(o);
+  alRows();
+  o.addEventListener('change',e=>{
+    const t=e.target;
+    if(t.classList.contains('alk')){if(t.checked)alSel.add(t.dataset.id);else alSel.delete(t.dataset.id);alCnt();return}
+    if(t.id==='alCls'||t.id==='alDiv')alRows();
+  });
+  o.querySelector('#alClose').addEventListener('click',()=>o.remove());
+  o.querySelector('#alAddGo').addEventListener('click',()=>alSave(o));
+}
+async function alSave(o){
+  const ids=[...o.querySelectorAll('.alk:checked')].map(x=>x.dataset.id),year=en((o.querySelector('#alYear')||{}).value.trim());
+  if(!ids.length){toast('অন্তত একজনকে বাছাই করুন।');return}
+  if(!/^\d{4}$/.test(year)){toast('পাশের সাল ৪ সংখ্যায় লিখুন।');return}
+  const gb=o.querySelector('#alAddGo');if(gb.disabled)return;gb.disabled=true;
+  try{
+    for(const id of ids){const st=S.students.find(s=>s.id===id);if(!st)continue;const d=Object.assign({},st);delete d.id;
+      const sc=S.classes.find(x=>x.id===st.classId);
+      await S.db.doc('alumni/'+id).set(Object.assign(d,{passYear:year,lastClass:sc?sc.name:''}));await S.db.doc('students/'+id).delete()}
+    o.remove();render();toast('🎓 অ্যালামনাইতে যোগ হয়েছে।');
+  }catch(x){gb.disabled=false;toast('সংরক্ষণ হয়নি: '+((x&&x.message)||'অনুমতি নেই'))}
+}
 function alumniView(){
   extraSub();
   const c=curCls(),L=c?S.students.filter(s=>s.classId===c.id).sort(byRoll):[];
   const A=S.alumni.slice().sort((a,b)=>String(b.passYear).localeCompare(String(a.passYear))||byRoll(a,b));
-  const add=S.isAdmin&&c?`<div class="card noprint"><h2>➕ অ্যালামনাইতে যোগ</h2><div class="row"><div>${clsSel()}</div><div><label>পাশের সাল</label><input id="alYear" inputmode="numeric" value="${new Date().getFullYear()}"></div></div>
-  ${L.length?`<div class="tw"><table><tr><th>বাছাই</th><th>রোল</th><th class="l">নাম</th></tr>${L.map(s=>`<tr><td><input type="checkbox" class="alk" data-id="${esc(s.id)}" style="width:auto"></td><td>${bn(esc(s.roll))}</td><td class="l">${esc(s.name)}</td></tr>`).join('')}</table></div><button class="btn" data-a="alAdd">🎓 বাছাই করা শিক্ষার্থীদের অ্যালামনাই করুন</button>`:'<p class="mu">এই শ্রেণিতে কোনো শিক্ষার্থী নেই।</p>'}</div>`:'';
+  const add=S.isAdmin?`<div class="card noprint" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px"><h2 style="margin:0">➕ অ্যালামনাইতে যোগ</h2><button class="btn" style="margin:0" data-a="alOpen">➕ অ্যালামনাইতে যোগ করুন</button></div>`:'';
   return add+`<div class="card"><h2>🎓 অ্যালামনাই (${bn(A.length)} জন)</h2>${A.length?`<div class="tw"><table><tr><th>পাশের সাল</th><th class="l">নাম</th><th>শেষ শ্রেণি</th><th>মোবাইল</th>${S.isAdmin?'<th></th>':''}</tr>${A.map(s=>`<tr><td>${bn(esc(s.passYear))}</td><td class="l">${esc(s.name)}</td><td>${esc(s.lastClass)}</td><td>${esc(s.phone||'—')}</td>${S.isAdmin?`<td><button class="btn s" data-a="alBack" data-id="${esc(s.id)}">↩️ ফেরত</button></td>`:''}</tr>`).join('')}</table></div>`:'<p class="mu">এখনো কেউ নেই।</p>'}</div>`;
 }
 document.addEventListener('change',e=>{if(e.target.id==='attDate'){S.attDate=e.target.value;render()}});
@@ -1984,6 +2020,7 @@ document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-a]');if(!b||!S.isAdmin)return;
   const a=b.dataset.a;
   try{
+    if(a==='alOpen'){openAlumniAdd();return}
     if(a==='attSave'){
       const date=S.attDate||today_(),p={};document.querySelectorAll('.atk').forEach(x=>{p[x.dataset.id]=x.checked?1:0});
       await S.db.doc('attendance/'+S.cls+'_'+date).set({classId:S.cls,date,p});toast('হাজিরা সংরক্ষণ হয়েছে।');render();
