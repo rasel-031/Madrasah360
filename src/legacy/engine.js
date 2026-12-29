@@ -227,8 +227,10 @@ academic(){
       <button class="btn" data-a="${de?'saveDivisionUpdate':'saveDivision'}" ${de?`data-id="${esc(de.id)}"`:''}>💾 বিভাগ সংরক্ষণ</button>${de?' <button class="btn s" data-a="cancelDivisionEdit">✖️ বাতিল</button>':''}
     </div>
     </div>
+    <div class="class-division-grid" style="margin-top:12px">
     <div class="card"><h2>📋 শ্রেণি তালিকা</h2>${S.classes.length?S.classes.map(x=>`<div class="row crow" style="align-items:center;border-top:1px solid var(--bd);padding:10px 0"><div><b>${esc(x.name)}</b></div><div class="cacts"><button class="btn s t" data-a="editClass" data-id="${esc(x.id)}">✏️ আপডেট</button><button class="btn d" data-a="delClass" data-id="${esc(x.id)}">🗑️ মুছুন</button></div></div>`).join(''):'<p class="mu">এখনও কোনো শ্রেণি যোগ করা হয়নি।</p>'}</div>
-    <div class="card"><h2>📋 বিভাগ তালিকা</h2>${S.divisions.length?S.divisions.map(x=>`<div class="row crow" style="align-items:center;border-top:1px solid var(--bd);padding:10px 0"><div><b>${esc(x.name)}</b></div><div class="cacts"><button class="btn s t" data-a="editDivision" data-id="${esc(x.id)}">✏️ আপডেট</button><button class="btn d" data-a="deleteDivision" data-id="${esc(x.id)}">🗑️ মুছুন</button></div></div>`).join(''):'<p class="mu">এখনও কোনো বিভাগ যোগ করা হয়নি।</p>'}</div>`;
+    <div class="card"><h2>📋 বিভাগ তালিকা</h2>${S.divisions.length?S.divisions.map(x=>`<div class="row crow" style="align-items:center;border-top:1px solid var(--bd);padding:10px 0"><div><b>${esc(x.name)}</b></div><div class="cacts"><button class="btn s t" data-a="editDivision" data-id="${esc(x.id)}">✏️ আপডেট</button><button class="btn d" data-a="deleteDivision" data-id="${esc(x.id)}">🗑️ মুছুন</button></div></div>`).join(''):'<p class="mu">এখনও কোনো বিভাগ যোগ করা হয়নি।</p>'}</div>
+    </div>`;
   }
   return`<div class="card"><h2>🎓 একাডেমিক ব্যবস্থাপনা</h2><div class="academic-tabs stu-tabs full" role="tablist">${subtab('classgroups')}${subtab('curriculum')}${subtab('optional')}</div></div>${content}`;
 },
