@@ -1124,11 +1124,11 @@ async function resPdf(kind){RK=kind;
       if(!L.length){toast('এই শ্রেণিতে কোনো শিক্ষার্থী নেই।');return}
       M=60;W=1684;
       const G=isG(cl);
-      const defs=[{w:120},{w:60},{w:160,al:'left'},...(G?[{w:90}]:[]),{w:140,al:'left'},{w:140,al:'left'},{w:130,al:'left'},{w:164,al:'left'},{w:110},{w:110},{w:70},{w:130},{w:70},{w:80}];
+      const defs=[{w:120},{w:60},{w:160,al:'left'},...(G?[{w:90}]:[]),{w:140,al:'left'},{w:140,al:'left'},{w:130,al:'left'},{w:164,al:'left'},{w:110},{w:110},{w:130},{w:80},{w:90}];
       const sumW=defs.reduce((a,b)=>a+b.w,0),tw=W-2*M,cols=defs.map(d=>({w:Math.round(d.w*tw/sumW),al:d.al}));
       cols[G?7:6].w+=tw-cols.reduce((a,b)=>a+b.w,0);
       const LHt=32;
-      const rows=[{head:1,fs:22,cells:['ইউনিক আইডি','রোল নং','শিক্ষার্থীর নাম',...(G?['বিভাগ']:[]),'পিতার নাম','মাতার নাম','অভিভাবকের নাম','ঠিকানা / গ্রাম','মোবাইল','জন্ম তারিখ','বর্তমান বয়স','জন্ম নিবন্ধন নম্বর','লিঙ্গ','ভর্তির বছর']}].concat(L.map(x=>({fs:22,cells:[String(x.uid||'—'),bn(x.roll==null?'':x.roll),String(x.name||'—'),...(G?[divisionName(x.grp)||DIVN[x.grp]||'—']:[]),String(x.father||'—'),String(x.mother||'—'),String(x.guardian||'—'),String(x.address||'—'),x.phone?bn(x.phone):'—',x.dob?bn(fmtDate(x.dob)):'—',x.dob?ageText(x.dob):'—',x.birthRegNo?bn(x.birthRegNo):'—',GN[x.gender]||'—',x.admYear?bn(x.admYear):'—']})));
+      const rows=[{head:1,fs:22,cells:['ইউনিক আইডি','রোল নং','শিক্ষার্থীর নাম',...(G?['বিভাগ']:[]),'পিতার নাম','মাতার নাম','অভিভাবকের নাম','ঠিকানা / গ্রাম','মোবাইল','জন্ম তারিখ','জন্ম নিবন্ধন নম্বর','লিঙ্গ','ভর্তির বছর']}].concat(L.map(x=>({fs:22,cells:[String(x.uid||'—'),bn(x.roll==null?'':x.roll),String(x.name||'—'),...(G?[divisionName(x.grp)||DIVN[x.grp]||'—']:[]),String(x.father||'—'),String(x.mother||'—'),String(x.guardian||'—'),String(x.address||'—'),x.phone?bn(x.phone):'—',x.dob?bn(fmtDate(x.dob)):'—',x.birthRegNo?bn(x.birthRegNo):'—',GN[x.gender]||'—',x.admYear?bn(x.admYear):'—']})));
       const hs=cvRowH(mc,cols,rows,LHt,20);
       H=Math.max(1191,M+HEADL+44+10+hs.reduce((a,b)=>a+b,0)+M);
       draw=c=>{let y=cvHeadL(c,W,M,img,cl.name+(lg?' — '+(divisionName(lg)||DIVN[lg]||lg)+' বিভাগ':''),all.length,genLine(all,false));cvTable(c,M,y+10,cols,rows,hs,LHt)};
@@ -1790,8 +1790,8 @@ if(a==='selectCurriculumClass'){S.curriculumFilter=b.dataset.id;render();return}
     S.ae=null;closeModal();render();toast('✅ আপডেট হয়েছে। ইউনিক আইডি: '+rest.uid);return}
   if(a==='xlsList'){
     const c=curCls();if(!c)return;const lg=listGrp(c),L=clsStuAll().filter(s=>!lg||s.grp===lg);if(!L.length){toast('এই শ্রেণিতে কোনো শিক্ষার্থী নেই।');return}
-    const G=isG(c),H=['ইউনিক আইডি','রোল নং','শিক্ষার্থীর নাম'].concat(G?['বিভাগ']:[],['পিতার নাম','মাতার নাম','অভিভাবকের নাম','ঠিকানা / গ্রাম','মোবাইল','জন্ম তারিখ','বর্তমান বয়স','জন্ম নিবন্ধন নম্বর','লিঙ্গ','ভর্তির বছর'],G?['৪র্থ বিষয়']:[]);
-    const R=L.map(s=>{const sb=G&&s.opt4?c.subjects.find(x=>x.id===s.opt4):null;return[s.uid||'',s.roll,s.name].concat(G?[divisionName(s.grp)||DIVN[s.grp]||'']:[],[s.father,s.mother,s.guardian,s.address,s.phone,s.dob?fmtDate(s.dob):'',s.dob?ageText(s.dob):'',s.birthRegNo||'',GN[s.gender]||'',s.admYear],G?[sb?optName(c,s.grp,sb):'']:[])});
+    const G=isG(c),H=['ইউনিক আইডি','রোল নং','শিক্ষার্থীর নাম'].concat(G?['বিভাগ']:[],['পিতার নাম','মাতার নাম','অভিভাবকের নাম','ঠিকানা / গ্রাম','মোবাইল','জন্ম তারিখ','জন্ম নিবন্ধন নম্বর','লিঙ্গ','ভর্তির বছর'],G?['৪র্থ বিষয়']:[]);
+    const R=L.map(s=>{const sb=G&&s.opt4?c.subjects.find(x=>x.id===s.opt4):null;return[s.uid||'',s.roll,s.name].concat(G?[divisionName(s.grp)||DIVN[s.grp]||'']:[],[s.father,s.mother,s.guardian,s.address,s.phone,s.dob?fmtDate(s.dob):'',s.birthRegNo||'',GN[s.gender]||'',s.admYear],G?[sb?optName(c,s.grp,sb):'']:[])});
     await xlSave(xlBuild(H,R),'students-class-'+clsTag(c)+(lg?'-'+lg:'')+'.xlsx');toast('Excel ফাইল সেভ হয়েছে।');return}
   if(a==='pgGo'){const T=pgTable();if(!T)return;S.pgm=S.pgm||{};const key=[S.tab,S.cls,S.sub,S.pf,S.pto,S.lg,S.lgn,S.rl,S.stq,S.rg].join('|');S.pgm[key]=Math.max(1,+b.dataset.p||1);applyPager();const w=document.querySelector('.pgr');if(w&&w.getBoundingClientRect().top<0)w.scrollIntoView({block:'center'});return}
   if(a==='xlTpl'){
@@ -1920,7 +1920,7 @@ function extraSub(){
 function stuInfoRows(s){
   const c=S.classes.find(x=>x.id===s.classId),d=s.docs||{};
   const docs=[d.nid?'পিতা / মাতার NID':'',d.photo?'পাসপোর্ট সাইজ ছবি':'',d.birthCert?'জন্মনিবন্ধন সার্টিফিকেট':''].filter(Boolean).join(', ');
-  return [['ইউনিক আইডি',s.uid||'—'],['শিক্ষার্থীর নাম',s.name||'—'],['শ্রেণি',c?c.name:'—'],['রোল নং',bn(s.roll||'')||'—'],['বিভাগ',s.grp?(divisionName(s.grp)||DIVN[s.grp]||s.grp):'—'],['পিতার নাম',s.father||'—'],['মাতার নাম',s.mother||'—'],['অভিভাবকের নাম',s.guardian||'—'],['ঠিকানা / গ্রাম',s.address||'—'],['মোবাইল নম্বর',s.phone?bn(s.phone):'—'],['জন্ম তারিখ',s.dob?bn(fmtDate(s.dob)):'—'],['বর্তমান বয়স',s.dob?ageText(s.dob):'—'],['জন্ম নিবন্ধন নম্বর',s.birthRegNo?bn(s.birthRegNo):'—'],['লিঙ্গ',GN[s.gender]||'—'],['ভর্তির বছর',s.admYear?bn(s.admYear):'—'],['প্রয়োজনীয় ডকুমেন্ট',docs||'জমা হয়নি'],['প্রোফাইল পূর্ণতা',bn(profPct(s))+'%']];
+  return [['ইউনিক আইডি',s.uid||'—'],['শিক্ষার্থীর নাম',s.name||'—'],['শ্রেণি',c?c.name:'—'],['রোল নং',bn(s.roll||'')||'—'],['বিভাগ',s.grp?(divisionName(s.grp)||DIVN[s.grp]||s.grp):'—'],['পিতার নাম',s.father||'—'],['মাতার নাম',s.mother||'—'],['অভিভাবকের নাম',s.guardian||'—'],['ঠিকানা / গ্রাম',s.address||'—'],['মোবাইল নম্বর',s.phone?bn(s.phone):'—'],['জন্ম তারিখ',s.dob?bn(fmtDate(s.dob)):'—'],['জন্ম নিবন্ধন নম্বর',s.birthRegNo?bn(s.birthRegNo):'—'],['লিঙ্গ',GN[s.gender]||'—'],['ভর্তির বছর',s.admYear?bn(s.admYear):'—'],['প্রয়োজনীয় ডকুমেন্ট',docs||'জমা হয়নি'],['প্রোফাইল পূর্ণতা',bn(profPct(s))+'%']];
 }
 function openStuView(s){
   document.querySelectorAll('.cfo.stu').forEach(x=>x.remove());
