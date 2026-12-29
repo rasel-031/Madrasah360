@@ -174,6 +174,7 @@ dashboard(){
   ];
   const statCards=cards.map(([icon,label,value,tab])=>`<button type="button" data-tab="${tab}" style="border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:18px;text-align:center;cursor:pointer;min-height:112px"><span style="display:block;font-size:26px;margin-bottom:4px">${icon}</span><b style="display:block;font-size:22px;color:var(--ac)">${bn(value)}</b><span class="mu">${esc(label)}</span></button>`).join('');
   return`<div class="card"><h2>📊 ড্যাশবোর্ড</h2><p class="mu">মাদ্রাসা ব্যবস্থাপনার সারসংক্ষেপ</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">${statCards}</div></div>
+  ${S.classes.length?`<div class="card">${admStats()}</div>`:''}
   <div class="card"><h2>⚡ দ্রুত কার্যক্রম</h2><div class="row">
     ${S.isAdmin?'<button class="btn" data-tab="students">➕ নতুন শিক্ষার্থী</button><button class="btn s" data-tab="classes">📚 শ্রেণি ও বিষয়</button>':''}
     <button class="btn s" data-tab="marks">✏️ নম্বর ইনপুট</button>
@@ -719,7 +720,7 @@ function admStats(){
 }
 V.students=function(){
   if(!S.classes.length)return empty('আগে "শ্রেণি ও বিষয়" ট্যাবে শ্রেণি যোগ করুন।');
-  return`<div class="card">${admStats()}</div><div class="card">${recentStu()}</div>`;
+  return`<div class="card">${recentStu()}</div>`;
 };
 V.list=function(){
   const labels={enrollment:'📝 ভর্তি ও নিবন্ধন',list:'📋 শিক্ষার্থী প্রোফাইল ও তালিকা',attendance:'✅ শিক্ষার্থী উপস্থিতি',promo:'⬆️ শ্রেণি উন্নীতকরণ'+(promoDue()?' 🔔':''),alumni:'🎓 অ্যালামনাই'};
