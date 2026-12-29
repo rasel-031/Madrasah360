@@ -687,7 +687,7 @@ function openAdmModal(){
   const sec=t=>`<div style="font-weight:700;font-size:16px;margin:12px 0 2px;padding-bottom:4px;border-bottom:1px solid var(--bd)">${t}</div>`;
   const cb=(id,t,on)=>`<label style="display:flex;align-items:center;gap:6px;margin:0;color:var(--tx);font-size:15px;cursor:pointer;white-space:nowrap"><input type="checkbox" id="${id}"${on?' checked':''} style="width:auto;margin:0"> ${t}</label>`;
   const V=k=>esc(ed&&ed[k]!=null?ed[k]:''),DK=ed&&ed.docs?ed.docs:{};
-  o.innerHTML=`<div class="cfb" style="max-width:720px;max-height:92vh;overflow:auto;text-align:left"><div class="adm-x"><button type="button" class="btn s" id="admCancel">✖️ বাতিল</button></div><div class="cfi" style="text-align:center">${ed?'✏️':'➕'}</div><h3 style="text-align:center">${ed?'শিক্ষার্থীর তথ্য আপডেট':'নতুন ভর্তি'}</h3>
+  o.innerHTML=`<div class="cfb" style="max-width:720px;max-height:92vh;overflow:auto;text-align:left"><div class="adm-x"><button type="button" class="btn d" id="admCancel">✖️ বাতিল</button></div><div class="cfi" style="text-align:center">${ed?'✏️':'➕'}</div><h3 style="text-align:center">${ed?'শিক্ষার্থীর তথ্য আপডেট':'নতুন ভর্তি'}</h3>
   <div class="admtabs"><span class="admtab on" data-admtab="1"><span class="num">1</span>শিক্ষার্থীর তথ্য</span><span class="admtab" data-admtab="2"><span class="num">2</span>অভিভাবকের তথ্য</span></div>
   <div id="admP1">
     <div class="row">${clsPickModal()}<div><label>বিভাগ *</label><select id="sgp">${customDivisionOptions(ed?(ed.grp||''):'',true,'— বিভাগ বাছুন —')}</select></div></div>
