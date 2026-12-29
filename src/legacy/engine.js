@@ -1594,7 +1594,7 @@ if(a==='selectCurriculumClass'){S.curriculumFilter=b.dataset.id;render();return}
   if(a==='print'){window.print();return}
   if(a==='mergeCls'){const n=+id;if(S.mask!==n){S.mask=n;render();return}S.mask=0;b.disabled=true;b.textContent='একত্র হচ্ছে…';await doMerge(n);render();return}
   if(a==='cancelEdit'){S.edit=null;S.cmsg='';render();return}
-  if(a==='editClass'){S.edit=id;S.cmsg='';render();window.scrollTo(0,0);return}
+  if(a==='editClass'){const c=S.classes.find(x=>x.id===id);if(c&&S.tab==='academic'){openClassPopup(c);return}S.edit=id;S.cmsg='';render();window.scrollTo(0,0);return}
   if(a==='saveDivision'){
     if(!S.isAdmin)return;
     const name=$('#divisionName')?.value.trim()||'';const msg=$('#divisionMsg');
@@ -1602,7 +1602,7 @@ if(a==='selectCurriculumClass'){S.curriculumFilter=b.dataset.id;render();return}
     if(S.divisions.some(d=>subKey(d.name)===subKey(name))){if(msg)msg.textContent='এই বিভাগ আগে থেকেই আছে।';return}
     try{await S.db.doc('divisions/'+rid()).set({name,created:Date.now()});if(msg)msg.textContent='বিভাগ সংরক্ষণ হয়েছে।';render();toast('✅ বিভাগ সংরক্ষণ হয়েছে।')}catch(err){if(msg)msg.textContent='সংরক্ষণ হয়নি: '+(err&&err.message||'অনুমতি নেই')}
     return}
-  if(a==='editDivision'){S.divisionEdit=id;render();return}
+  if(a==='editDivision'){const d=S.divisions.find(x=>x.id===id);if(d){openDivPopup(d);return}S.divisionEdit=id;render();return}
   if(a==='cancelDivisionEdit'){S.divisionEdit=null;render();return}
   if(a==='saveDivisionUpdate'){
     if(!S.isAdmin)return;
@@ -2008,6 +2008,53 @@ async function alSave(o){
       await S.db.doc('alumni/'+id).set(Object.assign(d,{passYear:year,lastClass:sc?sc.name:''}));await S.db.doc('students/'+id).delete()}
     o.remove();render();toast('🎓 অ্যালামনাইতে যোগ হয়েছে।');
   }catch(x){gb.disabled=false;toast('সংরক্ষণ হয়নি: '+((x&&x.message)||'অনুমতি নেই'))}
+}
+function openClassPopup(c){
+  if(!S.isAdmin)return;
+  document.querySelectorAll('.cfo.clspop').forEach(x=>x.remove());
+  const o=document.createElement('div');o.className='cfo stu clspop';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  o.innerHTML=`<div class="cfb stu-box"><div class="stu-hd"><div class="stu-hl"><div class="stu-ava">🏫</div><div><div class="stu-nm">✏️ শ্রেণি আপডেট</div><div class="stu-sub">${esc(c.name)}</div></div></div><div class="stu-hb"><button type="button" class="btn s xl-close" id="clspX">✖️ বন্ধ করুন</button></div></div><div class="stu-bd"><div class="row"><div><label>শ্রেণির নাম *</label><input id="clspName" value="${esc(c.base||c.name)}" placeholder="যেমন: ষষ্ঠ শ্রেণি" autocomplete="off"></div></div><div id="clspMsg" class="fail" style="min-height:22px;margin-top:6px"></div></div><div class="al-ft"><button type="button" class="btn s" id="clspDel">🗑️ মুছুন</button><button type="button" class="btn" id="clspSave">💾 শ্রেণি সংরক্ষণ</button></div></div>`;
+  document.body.appendChild(o);
+  o.querySelector('#clspX').addEventListener('click',()=>o.remove());
+  let ask=false;
+  o.querySelector('#clspDel').addEventListener('click',async function(){
+    if(!ask){ask=true;this.textContent='⚠️ নিশ্চিত? শিক্ষার্থীসহ মুছবে';return}
+    if(this.disabled)return;this.disabled=true;
+    try{for(const s of S.students.filter(s=>s.classId===c.id)){await delStu(s.id)}await S.db.doc('classes/'+c.id).delete();o.remove();S.ask=null;render();toast('শ্রেণি মুছে গেছে।')}catch(err){this.disabled=false;toast('মুছে যাওয়া যায়নি: '+((err&&err.message)||'অনুমতি নেই'))}
+  });
+  o.querySelector('#clspSave').addEventListener('click',async function(){
+    if(this.disabled)return;
+    const msg=o.querySelector('#clspMsg'),name=o.querySelector('#clspName').value.trim().replace(/\s*[\(（]\s*(বিজ্ঞান|মানবিক)\s*[\)）]/g,'').trim();
+    msg.textContent='';
+    if(!name){msg.textContent='শ্রেণির নাম লিখুন।';return}
+    const key=clsKey(name,c.div||'');
+    if(S.classes.some(x=>x.id!==c.id&&clsKey(x.base||x.name,x.div)===key)){msg.textContent='❌ এই শ্রেণি আগে থেকেই আছে। একই শ্রেণি দুইবার যোগ করা যাবে না।';return}
+    this.disabled=true;
+    try{await S.db.doc('classes/'+c.id).set({name,div:c.div||'',subjects:c.subjects||[]});o.remove();render();toast('✅ শ্রেণি আপডেট হয়েছে।')}catch(err){this.disabled=false;msg.textContent='সংরক্ষণ হয়নি: '+((err&&err.message)||'অনুমতি নেই')}
+  });
+}
+function openDivPopup(d){
+  if(!S.isAdmin)return;
+  document.querySelectorAll('.cfo.divpop').forEach(x=>x.remove());
+  const o=document.createElement('div');o.className='cfo stu divpop';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  o.innerHTML=`<div class="cfb stu-box"><div class="stu-hd"><div class="stu-hl"><div class="stu-ava">🏷️</div><div><div class="stu-nm">✏️ বিভাগ আপডেট</div><div class="stu-sub">${esc(d.name||'')}</div></div></div><div class="stu-hb"><button type="button" class="btn s xl-close" id="divpX">✖️ বন্ধ করুন</button></div></div><div class="stu-bd"><div class="row"><div><label>বিভাগের নাম *</label><input id="divpName" value="${esc(d.name||'')}" placeholder="যেমন: বিজ্ঞান" autocomplete="off"></div></div><div id="divpMsg" class="fail" style="min-height:22px;margin-top:6px"></div></div><div class="al-ft"><button type="button" class="btn s" id="divpDel">🗑️ মুছুন</button><button type="button" class="btn" id="divpSave">💾 বিভাগ সংরক্ষণ</button></div></div>`;
+  document.body.appendChild(o);
+  o.querySelector('#divpX').addEventListener('click',()=>o.remove());
+  let ask=false;
+  o.querySelector('#divpDel').addEventListener('click',async function(){
+    if(!ask){ask=true;this.textContent='⚠️ নিশ্চিত? মুছে যাবে';return}
+    if(this.disabled)return;this.disabled=true;
+    try{await S.db.doc('divisions/'+d.id).delete();o.remove();S.ask=null;render();toast('বিভাগ মুছে গেছে।')}catch(err){this.disabled=false;toast('মুছে যাওয়া যায়নি: '+((err&&err.message)||'অনুমতি নেই'))}
+  });
+  o.querySelector('#divpSave').addEventListener('click',async function(){
+    if(this.disabled)return;
+    const msg=o.querySelector('#divpMsg'),name=o.querySelector('#divpName').value.trim();
+    msg.textContent='';
+    if(!name){msg.textContent='বিভাগের নাম লিখুন।';return}
+    if(S.divisions.some(x=>x.id!==d.id&&subKey(x.name)===subKey(name))){msg.textContent='এই বিভাগ আগে থেকেই আছে।';return}
+    this.disabled=true;
+    try{await S.db.doc('divisions/'+d.id).set({name,updated:Date.now()},{merge:true});o.remove();render();toast('বিভাগ আপডেট হয়েছে।')}catch(err){this.disabled=false;msg.textContent='সংরক্ষণ হয়নি: '+((err&&err.message)||'অনুমতি নেই')}
+  });
 }
 function alumniView(){
   extraSub();
