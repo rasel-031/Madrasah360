@@ -248,6 +248,12 @@ td input{width:90px;text-align:center;padding:5px}
   box-shadow:0 6px 14px -9px color-mix(in srgb,var(--ac) 90%,transparent);
   transform:none;
 }
+#layout>nav.noprint button.on::after{
+  content:">";
+  float:right;
+  margin-left:6px;
+  font-weight:700;
+}
 #layout>nav.noprint button:focus-visible{
   outline:3px solid color-mix(in srgb,var(--ac) 28%,transparent);
   outline-offset:1px;
