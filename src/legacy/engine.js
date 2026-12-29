@@ -1459,6 +1459,7 @@ document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,id=b.dataset.id;
   try{
+  if(a==='stuView'||a==='alView'){const s=(a==='alView'?S.alumni:S.students).find(x=>x.id===id);if(s)openStuView(s,a==='alView');return}
   if(a==='fpPick'){S.fpf=id||'';render();return}
   if(a==='openAdm'){openAdmModal();return}
   if(a==='openXl'){openXlModal();return}
@@ -1917,28 +1918,28 @@ function extraSub(){
   const on=(n,k)=>S.db.collection(n).onSnapshot(q=>{S[k]=q.docs.map(d=>Object.assign({id:d.id},d.data()));if(S.auth&&S.tab==='list'&&S.studentTab===n)safeRender()},()=>{});
   on('attendance','att');on('alumni','alumni');
 }
-function stuInfoRows(s){
+function stuInfoRows(s,al){
   const c=S.classes.find(x=>x.id===s.classId),d=s.docs||{};
   const docs=[d.nid?'পিতা / মাতার NID':'',d.photo?'পাসপোর্ট সাইজ ছবি':'',d.birthCert?'জন্মনিবন্ধন সার্টিফিকেট':''].filter(Boolean).join(', ');
-  return [['ইউনিক আইডি',s.uid||'—'],['শিক্ষার্থীর নাম',s.name||'—'],['শ্রেণি',c?c.name:'—'],['রোল নং',bn(s.roll||'')||'—'],['বিভাগ',s.grp?(divisionName(s.grp)||DIVN[s.grp]||s.grp):'—'],['পিতার নাম',s.father||'—'],['মাতার নাম',s.mother||'—'],['অভিভাবকের নাম',s.guardian||'—'],['ঠিকানা / গ্রাম',s.address||'—'],['মোবাইল নম্বর',s.phone?bn(s.phone):'—'],['জন্ম তারিখ',s.dob?bn(fmtDate(s.dob)):'—'],['জন্ম নিবন্ধন নম্বর',s.birthRegNo?bn(s.birthRegNo):'—'],['লিঙ্গ',GN[s.gender]||'—'],['ভর্তির বছর',s.admYear?bn(s.admYear):'—'],['প্রয়োজনীয় ডকুমেন্ট',docs||'জমা হয়নি'],['প্রোফাইল পূর্ণতা',bn(profPct(s))+'%']];
+  return [['ইউনিক আইডি',s.uid||'—'],['শিক্ষার্থীর নাম',s.name||'—'],['শ্রেণি',al?(s.lastClass||'—'):(c?c.name:'—')],...(al?[['পাশের সাল',s.passYear?bn(s.passYear):'—']]:[]),['রোল নং',bn(s.roll||'')||'—'],['বিভাগ',s.grp?(divisionName(s.grp)||DIVN[s.grp]||s.grp):'—'],['পিতার নাম',s.father||'—'],['মাতার নাম',s.mother||'—'],['অভিভাবকের নাম',s.guardian||'—'],['ঠিকানা / গ্রাম',s.address||'—'],['মোবাইল নম্বর',s.phone?bn(s.phone):'—'],['জন্ম তারিখ',s.dob?bn(fmtDate(s.dob)):'—'],['জন্ম নিবন্ধন নম্বর',s.birthRegNo?bn(s.birthRegNo):'—'],['লিঙ্গ',GN[s.gender]||'—'],['ভর্তির বছর',s.admYear?bn(s.admYear):'—'],['প্রয়োজনীয় ডকুমেন্ট',docs||'জমা হয়নি'],['প্রোফাইল পূর্ণতা',bn(profPct(s))+'%']];
 }
-function openStuView(s){
+function openStuView(s,al){
   document.querySelectorAll('.cfo.stu').forEach(x=>x.remove());
   const o=document.createElement('div');o.className='cfo stu';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
-  const R=stuInfoRows(s),c=S.classes.find(x=>x.id===s.classId);
-  o.innerHTML=`<div class="cfb stu-box"><div class="stu-hd"><div class="stu-hl"><div class="stu-ava">👤</div><div><div class="stu-nm">${esc(s.name||'—')}</div><div class="stu-sub">রোল: ${bn(s.roll||'')||'—'} | শ্রেণি: ${c?esc(c.name):'—'}</div></div></div><div class="stu-hb noprint"><button type="button" class="btn s stu-pdf" id="stuViewPdf">📄 PDF সেভ করুন</button><button type="button" class="btn s xl-close" id="stuViewX">✖️ বন্ধ করুন</button></div></div><div class="stu-bd"><div class="tw"><table>${R.map(r=>`<tr><th class="l">${r[0]}</th><td class="l">${esc(r[1])}</td></tr>`). join('')}</table></div></div></div>`;
+  const R=stuInfoRows(s,al),c=S.classes.find(x=>x.id===s.classId),cn=al?(s.lastClass||''):(c?c.name:'');
+  o.innerHTML=`<div class="cfb stu-box"><div class="stu-hd"><div class="stu-hl"><div class="stu-ava">👤</div><div><div class="stu-nm">${esc(s.name||'—')}</div><div class="stu-sub">রোল: ${bn(s.roll||'')||'—'} | শ্রেণি: ${esc(cn||'—')}</div></div></div><div class="stu-hb noprint"><button type="button" class="btn s stu-pdf" id="stuViewPdf">📄 PDF সেভ করুন</button><button type="button" class="btn s xl-close" id="stuViewX">✖️ বন্ধ করুন</button></div></div><div class="stu-bd"><div class="tw"><table>${R.map(r=>`<tr><th class="l">${r[0]}</th><td class="l">${esc(r[1])}</td></tr>`). join('')}</table></div></div></div>`;
   document.body.appendChild(o);
   o.querySelector('#stuViewX').addEventListener('click',()=>o.remove());
-  o.querySelector('#stuViewPdf').addEventListener('click',()=>stuInfoPdf(s));
+  o.querySelector('#stuViewPdf').addEventListener('click',()=>stuInfoPdf(s,al));
 }
-async function stuInfoPdf(s){
+async function stuInfoPdf(s,al){
   let dl=null;try{dl=await claude.use('downloads')}catch(e){}
   if(!dl){toast('এই ভিউতে PDF সেভ করা যাচ্ছে না।');return}
   try{
     await pdfFonts();const img=await logoImg();const mc=document.createElement('canvas').getContext('2d');
     const M=60,W=1100,LH=40;
     const cols=[{w:360,al:'left'},{w:620,al:'left'}];
-    const rows=stuInfoRows(s).map(r=>({fs:26,cells:[String(r[0]),String(r[1]||'—')]}));
+    const rows=stuInfoRows(s,al).map(r=>({fs:26,cells:[String(r[0]),String(r[1]||'—')]}));
     const hs=cvRowH(mc,cols,rows,LH,24);
     const H=Math.max(1191,M+44+60+34+54+20+10+hs.reduce((a,b)=>a+b,0)+M);
     const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,W,H);c.textBaseline='top';
@@ -2013,7 +2014,7 @@ function alumniView(){
   const sg=L.filter(s=>s.gender==='boy').length,gg=L.filter(s=>s.gender==='girl').length;
   const sc=(ic,lb,n,cl)=>`<div style="flex:1 1 0;min-width:130px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--bd);border-radius:10px;padding:6px 12px;min-height:56px;background:var(--sf,#f8fafc)"><span style="font-size:22px;line-height:1">${ic}</span><div style="text-align:left;line-height:1.25"><div class="mu" style="font-size:12px">${lb}</div><div style="font-size:18px;font-weight:700;color:${cl}">${bn(n)}</div></div></div>`;
   const add=`<div class="card noprint" style="display:flex;flex-wrap:wrap;align-items:stretch;gap:8px">${sc('🎓','মোট শিক্ষার্থী',L.length,'#2563eb')}${sc('👦','ছাত্র',sg,'#16a34a')}${sc('👧','ছাত্রী',gg,'#db2777')}</div>`+(S.isAdmin?`<div class="card noprint" style="display:flex;flex-wrap:wrap;justify-content:flex-end"><button class="btn" style="margin:0" data-a="alOpen">➕ অ্যালামনাইতে যোগ করুন</button></div>`:'');
-  return add+`<div class="card"><h2>🎓 অ্যালামনাই শিক্ষার্থী তালিকা</h2>${A.length?`<div class="tw"><table><tr><th>পাশের সাল</th><th class="l">নাম</th><th>শেষ শ্রেণি</th><th>মোবাইল</th>${S.isAdmin?'<th></th>':''}</tr>${A.map(s=>`<tr><td>${bn(esc(s.passYear))}</td><td class="l">${esc(s.name)}</td><td>${esc(s.lastClass)}</td><td>${esc(s.phone||'—')}</td>${S.isAdmin?`<td><button class="btn s" data-a="alBack" data-id="${esc(s.id)}">↩️ ফেরত</button></td>`:''}</tr>`).join('')}</table></div>`:'<p class="mu">এখনো কেউ নেই।</p>'}</div>`;
+  return add+`<div class="card"><h2>🎓 অ্যালামনাই শিক্ষার্থী তালিকা</h2>${A.length?`<div class="tw"><table><tr><th>পাশের সাল</th><th class="l">নাম</th><th>শেষ শ্রেণি</th><th>প্রোফাইল</th>${S.isAdmin?'<th>ব্যবস্থা</th>':''}</tr>${A.map(s=>`<tr><td>${bn(esc(s.passYear))}</td><td class="l">${esc(s.name)}</td><td>${esc(s.lastClass)}</td><td><button type="button" class="btn s t" style="margin:0" data-a="alView" data-id="${esc(s.id)}" title="শিক্ষার্থীর সব তথ্য দেখুন">👁️</button></td>${S.isAdmin?`<td><button class="btn s" data-a="alBack" data-id="${esc(s.id)}">↩️ ফেরত</button></td>`:''}</tr>`).join('')}</table></div>`:'<p class="mu">এখনো কেউ নেই।</p>'}</div>`;
 }
 document.addEventListener('change',e=>{if(e.target.id==='attDate'){S.attDate=e.target.value;render()}});
 document.addEventListener('click',async e=>{
