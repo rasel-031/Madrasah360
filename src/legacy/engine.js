@@ -663,7 +663,7 @@ function admP1Check(){
   if(!yr)return back('ভর্তির বছর বাছাই করতে হবে।');
   if(!gp)return back('বিভাগ বাছাই করতে হবে। একাডেমিক → শ্রেণি ও বিভাগ থেকে বিভাগ যোগ করুন।');
   const c=curCls();if(!c)return back('শ্রেণি বাছাই করুন।');
-  const ow=rollOwner(S.cls,roll);if(ow)return back(rollMsg(roll,ow));
+  const ow=rollOwner(S.cls,roll,S.ae||undefined);if(ow)return back(rollMsg(roll,ow));
   return '';
 }
 function admTab(n){
@@ -672,34 +672,36 @@ function admTab(n){
   const o=document.querySelector('.cfo.adm'),f=o&&o.querySelector(n===1?'#sn':'#sf');if(f)f.focus();
 }
 function openAdmModal(){
-  const c=curCls()||S.classes[0];if(!c)return;if(S.cls!==c.id)S.cls=c.id;
+  const ed=S.ae?S.students.find(x=>x.id===S.ae):null;if(S.ae&&!ed)S.ae=null;
+  const ec=ed&&S.classes.find(x=>x.id===ed.classId),c=ec||curCls()||S.classes[0];if(!c)return;if(S.cls!==c.id)S.cls=c.id;
   document.querySelectorAll('.cfo.adm').forEach(x=>x.remove());openModalName='adm';
   const o=document.createElement('div');
   o.className='cfo noprint adm';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
   const sec=t=>`<div style="font-weight:700;font-size:16px;margin:12px 0 2px;padding-bottom:4px;border-bottom:1px solid var(--bd)">${t}</div>`;
-  const cb=(id,t)=>`<label style="display:flex;align-items:center;gap:6px;margin:0;color:var(--tx);font-size:15px;cursor:pointer;white-space:nowrap"><input type="checkbox" id="${id}" style="width:auto;margin:0"> ${t}</label>`;
-  o.innerHTML=`<div class="cfb" style="max-width:720px;max-height:92vh;overflow:auto;text-align:left"><div class="cfi" style="text-align:center">➕</div><h3 style="text-align:center">নতুন ভর্তি</h3>
+  const cb=(id,t,on)=>`<label style="display:flex;align-items:center;gap:6px;margin:0;color:var(--tx);font-size:15px;cursor:pointer;white-space:nowrap"><input type="checkbox" id="${id}"${on?' checked':''} style="width:auto;margin:0"> ${t}</label>`;
+  const V=k=>esc(ed&&ed[k]!=null?ed[k]:''),DK=ed&&ed.docs?ed.docs:{};
+  o.innerHTML=`<div class="cfb" style="max-width:720px;max-height:92vh;overflow:auto;text-align:left"><div class="cfi" style="text-align:center">${ed?'✏️':'➕'}</div><h3 style="text-align:center">${ed?'শিক্ষার্থীর তথ্য আপডেট':'নতুন ভর্তি'}</h3>
   <div class="admtabs"><span class="admtab on" data-admtab="1"><span class="num">1</span>শিক্ষার্থীর তথ্য</span><span class="admtab" data-admtab="2"><span class="num">2</span>অভিভাবকের তথ্য</span></div>
   <div id="admP1">
-    <div class="row">${clsPickModal()}<div><label>বিভাগ *</label><select id="sgp">${customDivisionOptions('',true,'— বিভাগ বাছুন —')}</select></div></div>
-    <div class="row"><div><label>শিক্ষার্থীর নাম *</label><input id="sn" required autocomplete="off"></div><div><label>রোল *</label><input id="sr" required inputmode="numeric" autocomplete="off"></div></div>
-    <div class="row"><div>${genderField('sg',S.sg)}</div><div>${yearField('sy',S.sy,1)}</div></div>
-    <div class="row"><div><label>জন্ম তারিখ</label><input id="sb" type="date" max="${new Date().toISOString().slice(0,10)}"></div><div><label>জন্ম নিবন্ধন নম্বর</label><input id="sbn" inputmode="numeric" autocomplete="off"></div></div>
+    <div class="row">${clsPickModal()}<div><label>বিভাগ *</label><select id="sgp">${customDivisionOptions(ed?(ed.grp||''):'',true,'— বিভাগ বাছুন —')}</select></div></div>
+    <div class="row"><div><label>শিক্ষার্থীর নাম *</label><input id="sn" required autocomplete="off" value="${V('name')}"></div><div><label>রোল *</label><input id="sr" required inputmode="numeric" autocomplete="off" value="${V('roll')}"></div></div>
+    <div class="row"><div>${genderField('sg',ed?(ed.gender||''):S.sg)}</div><div>${yearField('sy',ed?(ed.admYear||''):S.sy,1)}</div></div>
+    <div class="row"><div><label>জন্ম তারিখ</label><input id="sb" type="date" max="${new Date().toISOString().slice(0,10)}" value="${V('dob')}"></div><div><label>জন্ম নিবন্ধন নম্বর</label><input id="sbn" inputmode="numeric" autocomplete="off" value="${V('birthRegNo')}"></div></div>
     <div id="smsg1" class="fail" style="min-height:22px;margin-top:6px"></div>
     <div class="cfa"><button type="button" class="btn" id="admNext">পরবর্তী →</button><button type="button" class="btn adm-cancel" id="admCancel">✖️ বাতিল</button></div>
   </div>
   <div id="admP2" style="display:none">
-    <div class="row"><div><label>পিতার নাম</label><input id="sf"></div><div><label>মাতার নাম</label><input id="sm"></div></div>
-    <div class="row"><div><label>অভিভাবকের নাম</label><input id="sgn" autocomplete="off"></div><div><label>মোবাইল নম্বর</label><input id="sp" type="tel" inputmode="tel"></div></div>
-    <label>ঠিকানা / গ্রামের নাম</label><input id="sa">
+    <div class="row"><div><label>পিতার নাম</label><input id="sf" value="${V('father')}"></div><div><label>মাতার নাম</label><input id="sm" value="${V('mother')}"></div></div>
+    <div class="row"><div><label>অভিভাবকের নাম</label><input id="sgn" autocomplete="off" value="${V('guardian')}"></div><div><label>মোবাইল নম্বর</label><input id="sp" type="tel" inputmode="tel" value="${V('phone')}"></div></div>
+    <label>ঠিকানা / গ্রামের নাম</label><input id="sa" value="${V('address')}">
     ${sec('প্রয়োজনীয় ডকুমেন্ট')}
-    <div style="display:flex;flex-wrap:nowrap;gap:16px;margin-top:8px;overflow-x:auto">${cb('sdn','পিতা / মাতার NID')}${cb('sdp','৫ ফুট সাইজের ছবি')}${cb('sdb','জন্মনিবন্ধন সার্টিফিকেট')}</div>
+    <div style="display:flex;flex-wrap:nowrap;gap:16px;margin-top:8px;overflow-x:auto">${cb('sdn','পিতা / মাতার NID',DK.nid)}${cb('sdp','৫ ফুট সাইজের ছবি',DK.photo)}${cb('sdb','জন্মনিবন্ধন সার্টিফিকেট',DK.birthCert)}</div>
     <div id="smsg" class="fail" style="min-height:22px;margin-top:6px"></div>
-    <div class="cfa"><button type="button" class="btn s" id="admPrev">← পূর্ববর্তী</button><button type="button" class="btn" data-a="addStu">➕ যোগ করুন</button></div>
+    <div class="cfa"><button type="button" class="btn s" id="admPrev">← পূর্ববর্তী</button>${ed?'<button type="button" class="btn" data-a="admSave">💾 আপডেট করুন</button>':'<button type="button" class="btn" data-a="addStu">➕ যোগ করুন</button>'}</div>
   </div>
   </div>`;
   document.body.appendChild(o);
-  const close=()=>{o.remove();if(openModalName==='adm')openModalName='';render()};
+  const close=()=>{o.remove();if(openModalName==='adm')openModalName='';S.ae=null;render()};
   o.addEventListener('click',ev=>{if(ev.target===o)close()});
   o.querySelector('#admCancel').addEventListener('click',close);
   o.querySelectorAll('[data-admtab]').forEach(t=>t.addEventListener('click',()=>admTab(+t.dataset.admtab)));
@@ -1465,7 +1467,7 @@ if(a==='selectCurriculumClass'){S.curriculumFilter=b.dataset.id;render();return}
   if(CFM[a]){if(b.disabled)return;if(!(await askCfm(a,b)))return}
   if(a==='forgot'){const f=$('#fgt');f.style.display=f.style.display==='none'?'block':'none';return}
   if(/^(addUser|editUser|saveUser|cancelUser|delUser)$/.test(a)&&!S.isAdmin)return;
-  if(!S.isAdmin&&/^(saveClass|editClass|delClass|cancelEdit|addStu|editStu|saveStu|cancelStu|delStu|delSel|delSelCancel|promote|clearMarks|mergeCls|promoDone|xlGo|addStaff|delStaff|delSelStaff|delSelStaffCancel|editStaff|saveStaff|cancelStaff)$/.test(a))return;
+  if(!S.isAdmin&&/^(saveClass|editClass|delClass|cancelEdit|addStu|admSave|editStu|saveStu|cancelStu|delStu|delSel|delSelCancel|promote|clearMarks|mergeCls|promoDone|xlGo|addStaff|delStaff|delSelStaff|delSelStaffCancel|editStaff|saveStaff|cancelStaff)$/.test(a))return;
   if(/^(addNotice|delNotice|editNotice|cancelNotice|addRoutine|delRoutine)$/.test(a)&&!S.isAdmin)return;
   if(a==='admin'){if(!S.isAdmin)return;S.tab='admin';S.ask=null;S.eu=null;S.umsg='';render();return}
   if(a==='addArow'){CURX=id==='starows'?'':(S.es||S.eu||'');$('#'+id).insertAdjacentHTML('beforeend',arow('',''));return}
@@ -1725,7 +1727,7 @@ if(a==='selectCurriculumClass'){S.curriculumFilter=b.dataset.id;render();return}
     const fc=S.classes.find(c=>c.id===S.pf)?S.pf:S.cls;const ids=new Set(S.students.filter(s=>s.classId===fc).map(s=>s.id));
     for(const k of Object.keys(S.marks)){if(ids.has(k.split('_')[0]))await S.db.doc('marks/'+k).delete()}
     return}
-  if(a==='admEdit'){const s=S.students.find(x=>x.id===id);if(!s)return;closeModal();S.tab='list';S.studentTab='list';S.cls=s.classId;S.es=s.id;S.rl='';S.lg='';render();window.scrollTo(0,0);return}
+  if(a==='admEdit'){const s=S.students.find(x=>x.id===id);if(!s)return;closeModal();S.es=null;S.ae=s.id;openAdmModal();return}
   if(a==='admDel'){if(!S.isAdmin)return;const s=S.students.find(x=>x.id===id);if(!s)return;
     if(S.ask!=='adm_'+id){S.ask='adm_'+id;reopenModal();return}
     S.ask=null;await delStu(id);S.students=S.students.filter(x=>x.id!==id);render();reopenModal();toast('🗑️ শিক্ষার্থী মুছে ফেলা হয়েছে।');return}
@@ -1757,6 +1759,18 @@ if(a==='selectCurriculumClass'){S.curriculumFilter=b.dataset.id;render();return}
     try{await S.db.doc('students/'+sid).set(rec)}finally{addingStu=false}
     if(!S.students.some(x=>x.id===sid))S.students.push(Object.assign({id:sid},rec));
     closeModal();render();toast('✅ নতুন শিক্ষার্থী যোগ হয়েছে। ইউনিক আইডি: '+uid);return}
+  if(a==='admSave'){
+    const st=S.students.find(x=>x.id===S.ae);if(!st)return;
+    if(admP1Check())return;
+    const sm=$('#smsg');if(sm)sm.textContent='';
+    const nc=S.cls,name=$('#sn').value.trim(),roll=$('#sr').value.trim(),sgv=$('#sg').value,yr=$('#sy').value,gp=($('#sgp')||{}).value||'';
+    const rest=Object.assign({},st);delete rest.id;
+    Object.assign(rest,{grp:gp,name,roll,classId:nc,gender:sgv,admYear:yr,birthRegNo:$('#sbn').value.trim(),father:$('#sf').value.trim(),mother:$('#sm').value.trim(),guardian:$('#sgn').value.trim(),phone:$('#sp').value.trim(),dob:$('#sb').value,address:$('#sa').value.trim(),docs:{nid:$('#sdn').checked,photo:$('#sdp').checked,birthCert:$('#sdb').checked}});
+    if(nc!==st.classId){for(const k of Object.keys(S.marks)){if(k.indexOf(st.id+'_')===0)await S.db.doc('marks/'+k).delete()}delete rest.opt4;delete rest.elec}
+    const gc=curCls(),pfx=uidPfx(gc,yr);if(!rest.uid||String(rest.uid).indexOf(pfx)!==0)rest.uid=uidNext(gc,yr);
+    await S.db.doc('students/'+st.id).set(rest);
+    const i=S.students.findIndex(x=>x.id===st.id);if(i>=0)S.students[i]=Object.assign({id:st.id},rest);
+    S.ae=null;closeModal();render();toast('✅ আপডেট হয়েছে। ইউনিক আইডি: '+rest.uid);return}
   if(a==='xlsList'){
     const c=curCls();if(!c)return;const lg=listGrp(c),L=listStu(c);if(!L.length){toast('এই শ্রেণিতে কোনো শিক্ষার্থী নেই।');return}
     const G=isG(c),H=['রোল নং','শিক্ষার্থীর নাম'].concat(G?['বিভাগ']:[],['পিতার নাম','মাতার নাম','ঠিকানা / গ্রাম','মোবাইল','জন্ম তারিখ','বর্তমান বয়স','লিঙ্গ','ভর্তির বছর'],G?['৪র্থ বিষয়']:[]);
