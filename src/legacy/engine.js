@@ -522,8 +522,8 @@ async function doMerge(n){
 }
 function defCls(){if(S.classes.find(c=>c.id===S.cls))return S.cls;const c=S.classes.find(x=>/৬|ষষ্ঠ|6|six/i.test(x.name));return c?c.id:(S.classes[0]?S.classes[0].id:'')}
 function genderField(id,val){return`<label>লিঙ্গ *</label><select id="${id}"><option value=""${val?'':' selected'}>বাছাই করুন</option>${[['boy','বালক'],['girl','বালিকা'],['other','অন্যান্য']].map(g=>`<option value="${g[0]}"${g[0]===val?' selected':''}>${g[1]}</option>`).join('')}</select>`}
-function yearField(id,val){const now=new Date().getFullYear(),v=val===undefined?String(now):String(val||''),L=[];for(let y=now+1;y>=now-15;y--)L.push(String(y));if(v&&!L.includes(v))L.push(v);
-  return`<label>ভর্তির বছর</label><select id="${id}"><option value=""${v?'':' selected'}>বাছাই করুন</option>${L.map(y=>`<option value="${esc(y)}"${y===v?' selected':''}>${bn(esc(y))}</option>`).join('')}</select>`}
+function yearField(id,val,req){const now=new Date().getFullYear(),v=val===undefined?String(now):String(val||''),L=[];for(let y=now+1;y>=now-15;y--)L.push(String(y));if(v&&!L.includes(v))L.push(v);
+  return`<label>ভর্তির বছর${req?' *':''}</label><select id="${id}"><option value=""${v?'':' selected'}>বাছাই করুন</option>${L.map(y=>`<option value="${esc(y)}"${y===v?' selected':''}>${bn(esc(y))}</option>`).join('')}</select>`}
 /* Excel / CSV থেকে শিক্ষার্থী যোগ */
 let xlData=null,xlBusy=false;
 const XLN=s=>en(String(s||'')).toLowerCase().replace(/[\s‌‍.:*()\/_-]+/g,'');
@@ -644,16 +644,60 @@ function recentStu(){
 }
 function closeModal(){document.querySelectorAll('.cfo.adm,.cfo.xlm').forEach(x=>x.remove());openModalName='';}
 function reopenModal(){if(openModalName==='adm')openAdmModal();else if(openModalName==='xlm')openXlModal();}
+function admP1Check(){
+  const sm=$('#smsg1');if(sm)sm.textContent='';
+  const back=m=>{if(sm)sm.textContent=m;const p1=$('#admP1'),p2=$('#admP2');if(p1&&p2){p1.style.display='';p2.style.display='none'}return m};
+  if(!S.cls)return back('শ্রেণি বাছাই করুন।');
+  const name=(($('#sn')||{}).value||'').trim(),roll=(($('#sr')||{}).value||'').trim(),sg=($('#sg')||{}).value||'',yr=($('#sy')||{}).value||'';
+  if(!name)return back('শিক্ষার্থীর নাম দিতে হবে।');
+  if(!roll)return back('রোল দিতে হবে।');
+  if(!sg)return back('লিঙ্গ (বালক / বালিকা / অন্যান্য) বাছাই করতে হবে।');
+  if(!yr)return back('ভর্তির বছর বাছাই করতে হবে।');
+  const c=curCls();if(!c)return back('শ্রেণি বাছাই করুন।');
+  const gr=readGrp('s',c);if(gr.err)return back(gr.err);
+  const ow=rollOwner(S.cls,roll);if(ow)return back(rollMsg(roll,ow));
+  return '';
+}
 function openAdmModal(){
   const c=curCls()||S.classes[0];if(!c)return;if(S.cls!==c.id)S.cls=c.id;
   document.querySelectorAll('.cfo.adm').forEach(x=>x.remove());openModalName='adm';
   const o=document.createElement('div');
   o.className='cfo noprint adm';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
-  o.innerHTML=`<div class="cfb" style="max-width:720px;max-height:92vh;overflow:auto;text-align:left"><div class="cfi" style="text-align:center">➕</div><h3 style="text-align:center">নতুন ভর্তি</h3><div class="row">${clsPickModal()}<div></div></div><div class="row"><div><label>শিক্ষার্থীর নাম *</label><input id="sn" required autocomplete="off"></div><div><label>রোল *</label><input id="sr" required inputmode="numeric" autocomplete="off"></div></div>${grpFields('s',c,null)}<div class="row"><div>${genderField('sg',S.sg)}</div><div>${yearField('sy',S.sy)}</div></div><div class="row"><div><label>পিতার নাম</label><input id="sf"></div><div><label>মাতার নাম</label><input id="sm"></div></div><label>ঠিকানা / গ্রামের নাম</label><input id="sa"><div class="row"><div><label>অভিভাবকের মোবাইল নম্বর</label><input id="sp" type="tel" inputmode="tel"></div><div><label>জন্ম তারিখ</label><input id="sb" type="date" max="${new Date().toISOString().slice(0,10)}"></div></div><div id="smsg" class="fail" style="min-height:22px;margin-top:6px"></div><div class="cfa"><button type="button" class="btn" data-a="addStu">➕ যোগ করুন</button><button type="button" class="btn s" id="admCancel">✖️ বাতিল</button></div></div>`;
+  const sec=t=>`<div style="font-weight:700;font-size:16px;margin:12px 0 2px;padding-bottom:4px;border-bottom:1px solid var(--bd)">${t}</div>`;
+  const cb=(id,t)=>`<label style="display:flex;align-items:center;gap:8px;margin:0;color:var(--tx);font-size:15px;cursor:pointer"><input type="checkbox" id="${id}" style="width:auto;margin:0"> ${t}</label>`;
+  o.innerHTML=`<div class="cfb" style="max-width:720px;max-height:92vh;overflow:auto;text-align:left"><div class="cfi" style="text-align:center">➕</div><h3 style="text-align:center">নতুন ভর্তি</h3>
+  <div id="admP1">
+    ${sec('শিক্ষার্থীর তথ্য')}
+    <div class="row">${clsPickModal()}<div></div></div>
+    ${grpFields('s',c,null)}
+    <div class="row"><div><label>শিক্ষার্থীর নাম *</label><input id="sn" required autocomplete="off"></div><div><label>রোল *</label><input id="sr" required inputmode="numeric" autocomplete="off"></div></div>
+    <div class="row"><div>${genderField('sg',S.sg)}</div><div>${yearField('sy',S.sy,1)}</div></div>
+    <div class="row"><div><label>জন্ম তারিখ</label><input id="sb" type="date" max="${new Date().toISOString().slice(0,10)}"></div><div><label>জন্ম নিবন্ধন নম্বর</label><input id="sbn" inputmode="numeric" autocomplete="off"></div></div>
+    <div id="smsg1" class="fail" style="min-height:22px;margin-top:6px"></div>
+    <div class="cfa"><button type="button" class="btn" id="admNext">পরবর্তী →</button><button type="button" class="btn s" id="admCancel">✖️ বাতিল</button></div>
+  </div>
+  <div id="admP2" style="display:none">
+    ${sec('অভিভাবকের তথ্য')}
+    <div class="row"><div><label>পিতার নাম</label><input id="sf"></div><div><label>মাতার নাম</label><input id="sm"></div></div>
+    <div class="row"><div><label>অভিভাবকের নাম</label><input id="sgn" autocomplete="off"></div><div><label>মোবাইল নম্বর</label><input id="sp" type="tel" inputmode="tel"></div></div>
+    <label>ঠিকানা / গ্রামের নাম</label><input id="sa">
+    ${sec('প্রয়োজনীয় ডকুমেন্ট')}
+    <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">${cb('sdn','পিতা / মাতার NID')}${cb('sdp','৫ ফুট সাইজের ছবি')}${cb('sdb','জন্মনিবন্ধন সার্টিফিকেট')}</div>
+    <div id="smsg" class="fail" style="min-height:22px;margin-top:6px"></div>
+    <div class="cfa"><button type="button" class="btn s" id="admPrev">← পূর্ববর্তী</button><button type="button" class="btn" data-a="addStu">➕ যোগ করুন</button></div>
+  </div>
+  </div>`;
   document.body.appendChild(o);
   const close=()=>{o.remove();if(openModalName==='adm')openModalName=''};
   o.addEventListener('click',ev=>{if(ev.target===o)close()});
   o.querySelector('#admCancel').addEventListener('click',close);
+  const p1=o.querySelector('#admP1'),p2=o.querySelector('#admP2');
+  o.querySelector('#admNext').addEventListener('click',()=>{
+    if(admP1Check())return;
+    p1.style.display='none';p2.style.display='';
+    const g=o.querySelector('#sf');if(g)g.focus();
+  });
+  o.querySelector('#admPrev').addEventListener('click',()=>{p1.style.display='';p2.style.display='none'});
   const f=o.querySelector('#sn');if(f)f.focus();
 }
 function openXlModal(){
@@ -1688,12 +1732,14 @@ if(a==='selectCurriculumClass'){S.curriculumFilter=b.dataset.id;render();return}
     if(nc!==st.classId){for(const k of Object.keys(S.marks)){if(k.indexOf(st.id+'_')===0)await S.db.doc('marks/'+k).delete()}rest.classId=nc}
     await S.db.doc('students/'+st.id).set(rest);S.es=null;render();return}
   if(a==='addStu'){
-    const name=$('#sn').value.trim(),roll=$('#sr').value.trim(),sm=$('#smsg');if(sm)sm.textContent='';if(!S.cls)return;if(!name||!roll){if(sm)sm.textContent='শিক্ষার্থীর নাম ও রোল দুটোই দিতে হবে।';return}
-    const sgv=$('#sg').value;if(!sgv){if(sm)sm.textContent='লিঙ্গ (বালক / বালিকা / অন্যান্য) বাছাই করতে হবে।';return}
-    if(addingStu)return;const ow=rollOwner(S.cls,roll);if(ow){if(sm)sm.textContent=rollMsg(roll,ow);return}
+    if(!$('#sn'))return;
+    if(admP1Check())return;
+    const sm=$('#smsg');if(sm)sm.textContent='';
+    const name=$('#sn').value.trim(),roll=$('#sr').value.trim(),sgv=$('#sg').value,yr=$('#sy').value;
+    if(addingStu)return;
     const gr=readGrp('s',curCls());if(gr.err){if(sm)sm.textContent=gr.err;return}
-    S.sy=$('#sy').value;S.sg=sgv;addingStu=true;const yr=S.sy||'';const uid=uidNext(curCls(),yr),sid=rid();
-    const rec={...(gr.v||{}),name,roll,classId:S.cls,gender:sgv,admYear:yr,father:$('#sf').value.trim(),mother:$('#sm').value.trim(),phone:$('#sp').value.trim(),dob:$('#sb').value,address:$('#sa').value.trim(),uid,createdAt:Date.now()};
+    S.sy=yr;S.sg=sgv;addingStu=true;const uid=uidNext(curCls(),yr),sid=rid();
+    const rec={...(gr.v||{}),name,roll,classId:S.cls,gender:sgv,admYear:yr,birthRegNo:$('#sbn').value.trim(),father:$('#sf').value.trim(),mother:$('#sm').value.trim(),guardian:$('#sgn').value.trim(),phone:$('#sp').value.trim(),dob:$('#sb').value,address:$('#sa').value.trim(),docs:{nid:$('#sdn').checked,photo:$('#sdp').checked,birthCert:$('#sdb').checked},uid,createdAt:Date.now()};
     try{await S.db.doc('students/'+sid).set(rec)}finally{addingStu=false}
     if(!S.students.some(x=>x.id===sid))S.students.push(Object.assign({id:sid},rec));
     closeModal();render();toast('✅ নতুন শিক্ষার্থী যোগ হয়েছে। ইউনিক আইডি: '+uid);return}
@@ -1827,7 +1873,8 @@ function extraSub(){
   on('attendance','att');on('alumni','alumni');
 }
 function profileCard(s,c){
-  const R=[['রোল নং',bn(s.roll||'')],['শ্রেণি',c.name],['পিতার নাম',s.father],['মাতার নাম',s.mother],['ঠিকানা / গ্রাম',s.address],['অভিভাবকের মোবাইল',s.phone],['জন্ম তারিখ',s.dob],['লিঙ্গ',{boy:'বালক',girl:'বালিকা',other:'অন্যান্য'}[s.gender]],['ভর্তির বছর',bn(s.admYear||'')]];
+  const docs=s.docs?[s.docs.nid?'পিতা / মাতার NID':'',s.docs.photo?'৫ ফুট সাইজের ছবি':'',s.docs.birthCert?'জন্মনিবন্ধন সার্টিফিকেট':''].filter(Boolean).join(', '):'';
+  const R=[['রোল নং',bn(s.roll||'')],['শ্রেণি',c.name],['পিতার নাম',s.father],['মাতার নাম',s.mother],['অভিভাবকের নাম',s.guardian],['ঠিকানা / গ্রাম',s.address],['অভিভাবকের মোবাইল',s.phone],['জন্ম তারিখ',s.dob],...(s.birthRegNo?[['জন্ম নিবন্ধন নম্বর',bn(s.birthRegNo)]]:[]),['লিঙ্গ',{boy:'বালক',girl:'বালিকা',other:'অন্যান্য'}[s.gender]],['ভর্তির বছর',bn(s.admYear||'')],...(s.docs?[['প্রয়োজনীয় ডকুমেন্ট',docs||'জমা হয়নি']]:[])];
   return`<div class="card noprint"><h2>👤 ${esc(s.name)}</h2><div class="tw"><table>${R.map(r=>`<tr><th class="l">${r[0]}</th><td class="l">${esc(r[1]||'—')}</td></tr>`).join('')}</table></div></div>`;
 }
 function attView(){
