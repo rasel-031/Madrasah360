@@ -702,7 +702,7 @@ function openAdmModal(){
     <div class="row"><div><label>অভিভাবকের নাম</label><input id="sgn" autocomplete="off" value="${V('guardian')}"></div><div><label>মোবাইল নম্বর</label><input id="sp" type="tel" inputmode="tel" value="${V('phone')}"></div></div>
     <label>ঠিকানা / গ্রামের নাম</label><input id="sa" value="${V('address')}">
     ${sec('প্রয়োজনীয় ডকুমেন্ট')}
-    <div style="display:flex;flex-wrap:nowrap;gap:16px;margin-top:8px;overflow-x:auto">${cb('sdn','পিতা / মাতার NID',DK.nid)}${cb('sdp','৫ ফুট সাইজের ছবি',DK.photo)}${cb('sdb','জন্মনিবন্ধন সার্টিফিকেট',DK.birthCert)}</div>
+    <div style="display:flex;flex-wrap:nowrap;gap:16px;margin-top:8px;overflow-x:auto">${cb('sdn','পিতা / মাতার NID',DK.nid)}${cb('sdp','পাসপোর্ট সাইজ ছবি',DK.photo)}${cb('sdb','জন্মনিবন্ধন সার্টিফিকেট',DK.birthCert)}</div>
     <div id="smsg" class="fail" style="min-height:22px;margin-top:6px"></div>
     <div class="cfa"><button type="button" class="btn s" id="admPrev">← পূর্ববর্তী</button>${ed?'<button type="button" class="btn" data-a="admSave">💾 আপডেট করুন</button>':'<button type="button" class="btn" data-a="addStu">➕ যোগ করুন</button>'}</div>
   </div>
@@ -1915,7 +1915,7 @@ function extraSub(){
 }
 function stuInfoRows(s){
   const c=S.classes.find(x=>x.id===s.classId),d=s.docs||{};
-  const docs=[d.nid?'পিতা / মাতার NID':'',d.photo?'৫ ফুট সাইজের ছবি':'',d.birthCert?'জন্মনিবন্ধন সার্টিফিকেট':''].filter(Boolean).join(', ');
+  const docs=[d.nid?'পিতা / মাতার NID':'',d.photo?'পাসপোর্ট সাইজ ছবি':'',d.birthCert?'জন্মনিবন্ধন সার্টিফিকেট':''].filter(Boolean).join(', ');
   return [['ইউনিক আইডি',s.uid||'—'],['শিক্ষার্থীর নাম',s.name||'—'],['শ্রেণি',c?c.name:'—'],['রোল নং',bn(s.roll||'')||'—'],['বিভাগ',s.grp?(divisionName(s.grp)||DIVN[s.grp]||s.grp):'—'],['পিতার নাম',s.father||'—'],['মাতার নাম',s.mother||'—'],['অভিভাবকের নাম',s.guardian||'—'],['ঠিকানা / গ্রাম',s.address||'—'],['মোবাইল নম্বর',s.phone?bn(s.phone):'—'],['জন্ম তারিখ',s.dob?bn(fmtDate(s.dob)):'—'],['বর্তমান বয়স',s.dob?ageText(s.dob):'—'],['জন্ম নিবন্ধন নম্বর',s.birthRegNo?bn(s.birthRegNo):'—'],['লিঙ্গ',GN[s.gender]||'—'],['ভর্তির বছর',s.admYear?bn(s.admYear):'—'],['প্রয়োজনীয় ডকুমেন্ট',docs||'জমা হয়নি'],['প্রোফাইল পূর্ণতা',bn(profPct(s))+'%']];
 }
 function openStuView(s){
@@ -1949,7 +1949,7 @@ async function stuInfoPdf(s){
   }catch(e){if(e&&e.code==='declined')return;toast('PDF তৈরি বা সেভ করা যায়নি।')}
 }
 function profileCard(s,c){
-  const docs=s.docs?[s.docs.nid?'পিতা / মাতার NID':'',s.docs.photo?'৫ ফুট সাইজের ছবি':'',s.docs.birthCert?'জন্মনিবন্ধন সার্টিফিকেট':''].filter(Boolean).join(', '):'';
+  const docs=s.docs?[s.docs.nid?'পিতা / মাতার NID':'',s.docs.photo?'পাসপোর্ট সাইজ ছবি':'',s.docs.birthCert?'জন্মনিবন্ধন সার্টিফিকেট':''].filter(Boolean).join(', '):'';
   const R=[['রোল নং',bn(s.roll||'')],['শ্রেণি',c.name],['পিতার নাম',s.father],['মাতার নাম',s.mother],['অভিভাবকের নাম',s.guardian],['ঠিকানা / গ্রাম',s.address],['অভিভাবকের মোবাইল',s.phone],['জন্ম তারিখ',s.dob],...(s.birthRegNo?[['জন্ম নিবন্ধন নম্বর',bn(s.birthRegNo)]]:[]),['লিঙ্গ',{boy:'বালক',girl:'বালিকা',other:'অন্যান্য'}[s.gender]],['ভর্তির বছর',bn(s.admYear||'')],...(s.docs?[['প্রয়োজনীয় ডকুমেন্ট',docs||'জমা হয়নি']]:[])];
   return`<div class="card noprint"><h2>👤 ${esc(s.name)}</h2><div class="tw"><table>${R.map(r=>`<tr><th class="l">${r[0]}</th><td class="l">${esc(r[1]||'—')}</td></tr>`).join('')}</table></div></div>`;
 }
