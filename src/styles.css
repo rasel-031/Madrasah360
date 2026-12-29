@@ -46,7 +46,7 @@ h1{font-size:20px;margin:6px 0 10px}h2{font-size:17px;margin:0 0 10px}
 @media (max-width:760px){.academic-tabs.stu-tabs{width:fit-content;max-width:100%}.academic-tabs.stu-tabs button{min-height:40px;padding:8px 12px!important}}
 .academic-tabs.stu-tabs.full{width:100%}
 .academic-tabs.stu-tabs.full button{flex:1 1 0;width:auto}
-@media (max-width:760px){.academic-tabs.stu-tabs.full{width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.academic-tabs.stu-tabs.full{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}}
 #app{flex:1;min-width:0;height:100%;overflow-y:auto;overflow-x:hidden;padding-right:4px;scrollbar-width:thin}
 html{scroll-behavior:smooth}
 #app,body{scroll-behavior:smooth}

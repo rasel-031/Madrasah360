@@ -183,10 +183,12 @@ dashboard(){
   </div></div>`;
 },
 academic(){
-  const labels={classgroups:'🏫 শ্রেণি ও বিভাগ',curriculum:'📚 কারিকুলাম ও বিষয়',optional:'🎯 ঐচ্ছিক ও ৪র্থ বিষয় নির্বাচন'};
+  const labels={classgroups:'🏫 শ্রেণি ও বিভাগ',curriculum:'📚 কারিকুলাম ও বিষয়',optional:'🎯 ঐচ্ছিক ও ৪র্থ বিষয় নির্বাচন',routine:'📅 ক্লাস রুটিন'};
   const subtab=button=>`<button type="button" class="${S.academicTab===button?'active ':''}" data-academic-tab="${button}">${labels[button]}</button>`;
   let content;
-  if(S.academicTab==='optional'){
+  if(S.academicTab==='routine'){
+    content=`<div class="card"><h2>📅 ক্লাস রুটিন</h2><p class="mu">ক্লাস রুটিন এখনো যোগ করা হয়নি।</p></div>`;
+  }else if(S.academicTab==='optional'){
     const c=curCls();
     const opts=c?(c.subjects||[]).filter(s=>s.opt&&(!S.optionalGrp||!s.grp||s.grp===S.optionalGrp)):[];
     const selected=clsStuAll().find(s=>s.id===S.optionalStudent);
@@ -232,7 +234,7 @@ academic(){
     <div class="card"><h2>📋 বিভাগ তালিকা</h2>${S.divisions.length?S.divisions.map(x=>`<div class="row crow" style="align-items:center;border-top:1px solid var(--bd);padding:10px 0"><div><b>${esc(x.name)}</b></div><div class="cacts"><button class="btn s t" data-a="editDivision" data-id="${esc(x.id)}">✏️ আপডেট</button><button class="btn d" data-a="deleteDivision" data-id="${esc(x.id)}">🗑️ মুছুন</button></div></div>`).join(''):'<p class="mu">এখনও কোনো বিভাগ যোগ করা হয়নি।</p>'}</div>
     </div>`;
   }
-  return`<div class="card"><h2>🎓 একাডেমিক ব্যবস্থাপনা</h2><div class="academic-tabs stu-tabs full" role="tablist">${subtab('classgroups')}${subtab('curriculum')}${subtab('optional')}</div></div>${content}`;
+  return`<div class="card"><h2>🎓 একাডেমিক ব্যবস্থাপনা</h2><div class="academic-tabs stu-tabs full" role="tablist">${subtab('classgroups')}${subtab('curriculum')}${subtab('optional')}${subtab('routine')}</div></div>${content}`;
 },
 extracurricular(){
   return`<div class="card"><h2>⚽ সহ-পাঠক্রমিক</h2><p class="mu">ক্রীড়া, সাংস্কৃতিক ও স্কাউটসহ শিক্ষার্থীর অতিরিক্ত কার্যক্রমের তথ্য এখানে পরিচালনা করা হবে।</p><div class="row">
