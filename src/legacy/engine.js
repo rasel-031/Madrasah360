@@ -1356,7 +1356,7 @@ document.addEventListener('change',async e=>{
     }catch(err){alert('সংরক্ষণ হয়নি: '+(err&&err.message||'অনুমতি নেই'))}
   }
 });
-const CFM={editStu:'e',editStaff:'e',editNotice:'e',editClass:'e',editRoutine:'e',editUser:'e',editCurriculum:'e',saveCurriculumUpdate:'e',editDivision:'e',saveDivisionUpdate:'e',editOptionalStudent:'e',delStu:'d',delStaff:'d',delNotice:'d',delClass:'d',delRoutine:'d',delUser:'d',deleteCurriculum:'d',deleteDivision:'d',deleteOptionalStudent:'d',delSel:'d',delSelStaff:'d',clearMarks:'d',clearAllMk:'d'};
+const CFM={delStu:'d',delStaff:'d',delNotice:'d',delClass:'d',delRoutine:'d',delUser:'d',deleteCurriculum:'d',deleteDivision:'d',deleteOptionalStudent:'d',delSel:'d',delSelStaff:'d',clearMarks:'d',clearAllMk:'d'};
 function cfInfo(a,id,b=null){
   const R=[],nm=(arr,f)=>{const n=arr.length,t=arr.slice(0,5).map(f).join('، ');return t+(n>5?' ও আরও '+bn(n-5)+' জন':'')};
   const cn=cid=>{const c=S.classes.find(x=>x.id===cid);return c?c.name:'—'};
@@ -2013,15 +2013,9 @@ function openClassPopup(c){
   if(!S.isAdmin)return;
   document.querySelectorAll('.cfo.clspop').forEach(x=>x.remove());
   const o=document.createElement('div');o.className='cfo stu clspop';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
-  o.innerHTML=`<div class="cfb stu-box"><div class="stu-hd"><div class="stu-hl"><div class="stu-ava">🏫</div><div><div class="stu-nm">✏️ শ্রেণি আপডেট</div><div class="stu-sub">${esc(c.name)}</div></div></div><div class="stu-hb"><button type="button" class="btn s xl-close" id="clspX">✖️ বন্ধ করুন</button></div></div><div class="stu-bd"><div class="row"><div><label>শ্রেণির নাম *</label><input id="clspName" value="${esc(c.base||c.name)}" placeholder="যেমন: ষষ্ঠ শ্রেণি" autocomplete="off"></div></div><div id="clspMsg" class="fail" style="min-height:22px;margin-top:6px"></div></div><div class="al-ft"><button type="button" class="btn s" id="clspDel">🗑️ মুছুন</button><button type="button" class="btn" id="clspSave">💾 শ্রেণি সংরক্ষণ</button></div></div>`;
+  o.innerHTML=`<div class="cfb stu-box"><div class="stu-hd"><div class="stu-hl"><div class="stu-ava">🏫</div><div><div class="stu-nm">✏️ শ্রেণি আপডেট</div><div class="stu-sub">${esc(c.name)}</div></div></div><div class="stu-hb"><button type="button" class="btn s xl-close" id="clspX">✖️ বন্ধ করুন</button></div></div><div class="stu-bd"><div class="row"><div><label>শ্রেণির নাম *</label><input id="clspName" value="${esc(c.base||c.name)}" placeholder="যেমন: ষষ্ঠ শ্রেণি" autocomplete="off"></div></div><div id="clspMsg" class="fail" style="min-height:22px;margin-top:6px"></div></div><div class="al-ft" style="justify-content:flex-end"><button type="button" class="btn" id="clspSave">💾 শ্রেণি আপডেট</button></div></div>`;
   document.body.appendChild(o);
   o.querySelector('#clspX').addEventListener('click',()=>o.remove());
-  let ask=false;
-  o.querySelector('#clspDel').addEventListener('click',async function(){
-    if(!ask){ask=true;this.textContent='⚠️ নিশ্চিত? শিক্ষার্থীসহ মুছবে';return}
-    if(this.disabled)return;this.disabled=true;
-    try{for(const s of S.students.filter(s=>s.classId===c.id)){await delStu(s.id)}await S.db.doc('classes/'+c.id).delete();o.remove();S.ask=null;render();toast('শ্রেণি মুছে গেছে।')}catch(err){this.disabled=false;toast('মুছে যাওয়া যায়নি: '+((err&&err.message)||'অনুমতি নেই'))}
-  });
   o.querySelector('#clspSave').addEventListener('click',async function(){
     if(this.disabled)return;
     const msg=o.querySelector('#clspMsg'),name=o.querySelector('#clspName').value.trim().replace(/\s*[\(（]\s*(বিজ্ঞান|মানবিক)\s*[\)）]/g,'').trim();
@@ -2037,15 +2031,9 @@ function openDivPopup(d){
   if(!S.isAdmin)return;
   document.querySelectorAll('.cfo.divpop').forEach(x=>x.remove());
   const o=document.createElement('div');o.className='cfo stu divpop';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
-  o.innerHTML=`<div class="cfb stu-box"><div class="stu-hd"><div class="stu-hl"><div class="stu-ava">🏷️</div><div><div class="stu-nm">✏️ বিভাগ আপডেট</div><div class="stu-sub">${esc(d.name||'')}</div></div></div><div class="stu-hb"><button type="button" class="btn s xl-close" id="divpX">✖️ বন্ধ করুন</button></div></div><div class="stu-bd"><div class="row"><div><label>বিভাগের নাম *</label><input id="divpName" value="${esc(d.name||'')}" placeholder="যেমন: বিজ্ঞান" autocomplete="off"></div></div><div id="divpMsg" class="fail" style="min-height:22px;margin-top:6px"></div></div><div class="al-ft"><button type="button" class="btn s" id="divpDel">🗑️ মুছুন</button><button type="button" class="btn" id="divpSave">💾 বিভাগ সংরক্ষণ</button></div></div>`;
+  o.innerHTML=`<div class="cfb stu-box"><div class="stu-hd"><div class="stu-hl"><div class="stu-ava">🏷️</div><div><div class="stu-nm">✏️ বিভাগ আপডেট</div><div class="stu-sub">${esc(d.name||'')}</div></div></div><div class="stu-hb"><button type="button" class="btn s xl-close" id="divpX">✖️ বন্ধ করুন</button></div></div><div class="stu-bd"><div class="row"><div><label>বিভাগের নাম *</label><input id="divpName" value="${esc(d.name||'')}" placeholder="যেমন: বিজ্ঞান" autocomplete="off"></div></div><div id="divpMsg" class="fail" style="min-height:22px;margin-top:6px"></div></div><div class="al-ft" style="justify-content:flex-end"><button type="button" class="btn" id="divpSave">💾 বিভাগ আপডেট</button></div></div>`;
   document.body.appendChild(o);
   o.querySelector('#divpX').addEventListener('click',()=>o.remove());
-  let ask=false;
-  o.querySelector('#divpDel').addEventListener('click',async function(){
-    if(!ask){ask=true;this.textContent='⚠️ নিশ্চিত? মুছে যাবে';return}
-    if(this.disabled)return;this.disabled=true;
-    try{await S.db.doc('divisions/'+d.id).delete();o.remove();S.ask=null;render();toast('বিভাগ মুছে গেছে।')}catch(err){this.disabled=false;toast('মুছে যাওয়া যায়নি: '+((err&&err.message)||'অনুমতি নেই'))}
-  });
   o.querySelector('#divpSave').addEventListener('click',async function(){
     if(this.disabled)return;
     const msg=o.querySelector('#divpMsg'),name=o.querySelector('#divpName').value.trim();
