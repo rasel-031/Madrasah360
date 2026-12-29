@@ -39,6 +39,11 @@ h1{font-size:20px;margin:6px 0 10px}h2{font-size:17px;margin:0 0 10px}
 .academic-tabs button:hover{transform:translateY(-1px);background:var(--ac2);border-color:color-mix(in srgb,var(--ac) 35%,var(--bd));color:var(--ac)}
 .academic-tabs button.active{background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:0 3px 8px -4px color-mix(in srgb,var(--ac) 80%,transparent);transform:none}
 @media (max-width:760px){.academic-tabs{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.academic-tabs button{min-height:42px;padding:8px!important}}
+.academic-tabs.stu-tabs{width:fit-content;max-width:100%;gap:8px}
+.academic-tabs.stu-tabs button{width:auto;flex:0 0 auto;border:1.5px solid color-mix(in srgb,var(--ac) 50%,var(--bd));background:var(--card)}
+.academic-tabs.stu-tabs button:hover{border-color:var(--ac)}
+.academic-tabs.stu-tabs button.active{border-color:var(--ac);background:var(--ac);color:#fff}
+@media (max-width:760px){.academic-tabs.stu-tabs{display:flex;flex-wrap:wrap;width:fit-content;max-width:100%}.academic-tabs.stu-tabs button{min-height:40px;padding:8px 12px!important}}
 #app{flex:1;min-width:0;height:100%;overflow-y:auto;overflow-x:hidden;padding-right:4px;scrollbar-width:thin}
 html{scroll-behavior:smooth}
 #app,body{scroll-behavior:smooth}
