@@ -624,9 +624,9 @@ function xlForm(){
 let openModalName='';
 const clsNameOf=id=>{const c=S.classes.find(x=>x.id===id);return c?c.name:'—'};
 const uidClsNo=c=>{const n=clsNum(c&&c.name);return String(n||((S.classes.findIndex(x=>x.id===(c&&c.id))+1)%100||1)).padStart(2,'0')};
+const uidPfx=(c,yr)=>{const y=en(String(yr==null?'':yr)).replace(/\D/g,'');return(y.length>=4?y.slice(-2):(y||String(new Date().getFullYear()).slice(-2))).padStart(2,'0')+uidClsNo(c)};
 function uidNext(c,yr,extra){
-  const y=en(String(yr==null?'':yr)).replace(/\D/g,'');
-  const p=(y.length>=4?y.slice(-2):(y||String(new Date().getFullYear()).slice(-2))).padStart(2,'0')+uidClsNo(c);
+  const p=uidPfx(c,yr);
   let mx=0;const scan=u=>{u=String(u||'');if(u.indexOf(p)===0){const n=parseInt(u.slice(p.length),10);if(n>mx)mx=n}};
   S.students.forEach(s=>scan(s.uid));(extra||[]).forEach(scan);
   return p+String(mx+1).padStart(3,'0');
@@ -1742,6 +1742,8 @@ if(a==='selectCurriculumClass'){S.curriculumFilter=b.dataset.id;render();return}
     const gc=S.classes.find(c=>c.id===nc),gr=readGrp('e',gc);if(gr.err){$('#emsg').textContent=gr.err;return}
     delete rest.grp;delete rest.opt4;delete rest.elec;Object.assign(rest,gr.v||{});
     if(nc!==st.classId){for(const k of Object.keys(S.marks)){if(k.indexOf(st.id+'_')===0)await S.db.doc('marks/'+k).delete()}rest.classId=nc}
+    const pfx=uidPfx(gc,rest.admYear);
+    if(!rest.uid||String(rest.uid).indexOf(pfx)!==0)rest.uid=uidNext(gc,rest.admYear);
     await S.db.doc('students/'+st.id).set(rest);S.es=null;render();return}
   if(a==='addStu'){
     if(!$('#sn'))return;
