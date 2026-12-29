@@ -687,7 +687,7 @@ function openAdmModal(){
   const sec=t=>`<div style="font-weight:700;font-size:16px;margin:12px 0 2px;padding-bottom:4px;border-bottom:1px solid var(--bd)">${t}</div>`;
   const cb=(id,t,on)=>`<label style="display:flex;align-items:center;gap:6px;margin:0;color:var(--tx);font-size:15px;cursor:pointer;white-space:nowrap"><input type="checkbox" id="${id}"${on?' checked':''} style="width:auto;margin:0"> ${t}</label>`;
   const V=k=>esc(ed&&ed[k]!=null?ed[k]:''),DK=ed&&ed.docs?ed.docs:{};
-  o.innerHTML=`<div class="cfb" style="max-width:720px;max-height:92vh;overflow:auto;text-align:left"><div class="cfi" style="text-align:center">${ed?'✏️':'➕'}</div><h3 style="text-align:center">${ed?'শিক্ষার্থীর তথ্য আপডেট':'নতুন ভর্তি'}</h3>
+  o.innerHTML=`<div class="cfb" style="max-width:720px;max-height:92vh;overflow:auto;text-align:left"><div class="adm-x"><button type="button" class="btn s" id="admCancel">✖️ বাতিল</button></div><div class="cfi" style="text-align:center">${ed?'✏️':'➕'}</div><h3 style="text-align:center">${ed?'শিক্ষার্থীর তথ্য আপডেট':'নতুন ভর্তি'}</h3>
   <div class="admtabs"><span class="admtab on" data-admtab="1"><span class="num">1</span>শিক্ষার্থীর তথ্য</span><span class="admtab" data-admtab="2"><span class="num">2</span>অভিভাবকের তথ্য</span></div>
   <div id="admP1">
     <div class="row">${clsPickModal()}<div><label>বিভাগ *</label><select id="sgp">${customDivisionOptions(ed?(ed.grp||''):'',true,'— বিভাগ বাছুন —')}</select></div></div>
@@ -695,7 +695,7 @@ function openAdmModal(){
     <div class="row"><div>${genderField('sg',ed?(ed.gender||''):S.sg)}</div><div>${yearField('sy',ed?(ed.admYear||''):S.sy,1)}</div></div>
     <div class="row"><div><label>জন্ম তারিখ</label><input id="sb" type="date" max="${new Date().toISOString().slice(0,10)}" value="${V('dob')}"></div><div><label>জন্ম নিবন্ধন নম্বর</label><input id="sbn" inputmode="numeric" autocomplete="off" value="${V('birthRegNo')}"></div></div>
     <div id="smsg1" class="fail" style="min-height:22px;margin-top:6px"></div>
-    <div class="cfa"><button type="button" class="btn" id="admNext">পরবর্তী →</button><button type="button" class="btn adm-cancel" id="admCancel">✖️ বাতিল</button></div>
+    <div class="cfa"><button type="button" class="btn" id="admNext">পরবর্তী →</button></div>
   </div>
   <div id="admP2" style="display:none">
     <div class="row"><div><label>পিতার নাম</label><input id="sf" value="${V('father')}"></div><div><label>মাতার নাম</label><input id="sm" value="${V('mother')}"></div></div>
