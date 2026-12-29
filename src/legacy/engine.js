@@ -1921,8 +1921,8 @@ function stuInfoRows(s){
 function openStuView(s){
   document.querySelectorAll('.cfo.stu').forEach(x=>x.remove());
   const o=document.createElement('div');o.className='cfo stu';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
-  const R=stuInfoRows(s);
-  o.innerHTML=`<div class="cfb" style="max-width:640px;max-height:92vh;overflow:auto;text-align:left"><div class="adm-x"><button type="button" class="btn xl-close" id="stuViewX">✖️ বন্ধ করুন</button></div><div class="cfi" style="text-align:center">👤</div><h3 style="text-align:center">${esc(s.name)}</h3><div class="tw"><table>${R.map(r=>`<tr><th class="l">${r[0]}</th><td class="l">${esc(r[1])}</td></tr>`).join('')}</table></div><div class="cfa noprint" style="margin-top:12px"><button type="button" class="btn s" id="stuViewPdf">📄 PDF সেভ করুন</button><button type="button" class="btn s" id="stuViewPr">🖨️ প্রিন্ট করুন</button></div></div>`;
+  const R=stuInfoRows(s),c=S.classes.find(x=>x.id===s.classId);
+  o.innerHTML=`<div class="cfb stu-box"><div class="stu-hd"><div class="stu-hl"><div class="stu-ava">👤</div><div><div class="stu-nm">${esc(s.name||'—')}</div><div class="stu-sub">রোল: ${bn(s.roll||'')||'—'} | শ্রেণি: ${c?esc(c.name):'—'}</div></div></div><div class="stu-hb noprint"><button type="button" class="btn s xl-close" id="stuViewPdf">📄 PDF সেভ করুন</button><button type="button" class="btn s xl-close" id="stuViewX">✖️ বন্ধ করুন</button></div></div><div class="stu-bd"><div class="tw"><table>${R.map(r=>`<tr><th class="l">${r[0]}</th><td class="l">${esc(r[1])}</td></tr>`).join('')}</table></div><div class="cfa noprint" style="margin-top:12px"><button type="button" class="btn s" id="stuViewPr">🖨️ প্রিন্ট করুন</button></div></div></div>`;
   document.body.appendChild(o);
   o.querySelector('#stuViewX').addEventListener('click',()=>o.remove());
   o.querySelector('#stuViewPdf').addEventListener('click',()=>stuInfoPdf(s));
