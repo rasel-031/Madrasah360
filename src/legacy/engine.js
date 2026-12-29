@@ -811,7 +811,7 @@ V.list=function(){
   const sg=L.filter(s=>s.gender==='boy').length,gg=L.filter(s=>s.gender==='girl').length;
   const sc=(ic,lb,n,cl)=>`<div style="flex:1 1 0;min-width:130px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--bd);border-radius:10px;padding:6px 12px;min-height:56px;background:var(--sf,#f8fafc)"><span style="font-size:22px;line-height:1">${ic}</span><div style="text-align:left;line-height:1.25"><div class="mu" style="font-size:12px">${lb}</div><div style="font-size:18px;font-weight:700;color:${cl}">${bn(n)}</div></div></div>`;
   return tabs+(rl?profileCard(L[0],c):'')+editCard()+`<div class="card noprint" style="display:flex;flex-wrap:wrap;align-items:stretch;gap:8px">${sc('🎓','মোট শিক্ষার্থী',L.length,'#2563eb')}${sc('👦','ছাত্র',sg,'#16a34a')}${sc('👧','ছাত্রী',gg,'#db2777')}</div><div class="card"><h2 style="margin:0 0 8px">🔎 শিক্ষার্থী খুঁজুন ও ফিল্টার</h2><div class="row"><div>${clsSel()}</div><div><label>বিভাগ</label><select data-sel="lg">${customDivisionOptions(lg,true,'সব বিভাগ')}</select></div><div><label>রোল</label><select data-sel="rl"><option value="">সব রোল</option>${all.map(s=>`<option value="${esc(s.id)}"${s.id===rl?' selected':''}>${bn(esc(s.roll))} - ${esc(s.name)}${esc(grpTxt(s,c))}</option>`).join('')}</select></div></div></div>
-  <div class="card"><div class="noprint" style="display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:8px">${S.isAdmin?`<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-right:auto;text-align:left"><span class="dlbar" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px">${delBarInner(L.filter(s=>S.dsel[s.id]).length)}</span><span class="mu" style="font-size:13px">শেষ কলামের টিক দিয়ে বাছুন; সবাইকে মুছতে হেডারের "সব মুছুন" টিক দিন।</span></div>`:''}<button class="btn" style="margin:0" data-a="resPdf" data-k="list">📄 PDF সেভ করুন</button><button class="btn" style="margin:0" data-a="xlsList">📊 Excel সেভ করুন</button></div>${listHead(lg?{name:c.name+' — '+DIVN[lg]+' বিভাগ'}:c,clsStuAll().filter(s=>!lg||s.grp===lg).length,genLine(all,true))}<div class="tw"><table><tr><th>ইউনিক আইডি</th><th class="l">শিক্ষার্থীর নাম</th><th>শ্রেণি</th><th>রোল</th><th>বিভাগ</th><th>প্রোফাইল</th><th class="l">ঠিকানা / গ্রাম</th><th>মোবাইল নম্বর</th><th>ব্যবস্থা</th>${S.isAdmin?`<th class="noprint" title="সব শিক্ষার্থী মুছার জন্য বাছুন"><label style="cursor:pointer;white-space:nowrap;font-weight:600;display:inline-flex;align-items:center;gap:4px"><input type="checkbox" class="dlall"${L.length&&L.every(s=>S.dsel[s.id])?' checked':''}> সব মুছুন</label></th>`:''}</tr>${L.map(s=>{const pc=profPct(s);return`<tr><td><b>${esc(s.uid||'—')}</b></td><td class="l">${esc(s.name)}</td><td>${esc(clsNameOf(s.classId))}</td><td>${bn(esc(s.roll||''))}</td><td>${s.grp?esc(divisionName(s.grp)||DIVN[s.grp]||s.grp):'—'}</td><td style="color:${pc>=100?'#15803d':pc>=60?'var(--tx)':'var(--bad)'};font-weight:600">${bn(pc)}%</td><td class="l">${esc(s.address)}</td><td>${bn(esc(s.phone))}</td><td style="white-space:nowrap"><button type="button" class="btn s t" style="margin:0 4px 0 0" data-a="admEdit" data-id="${esc(s.id)}">✏️ আপডেট</button><button type="button" class="btn d" style="margin:0" data-a="admDel" data-id="${esc(s.id)}">🗑️ মুছুন</button></td>${S.isAdmin?`<td class="noprint"><input type="checkbox" class="dlk" data-id="${esc(s.id)}"${S.dsel[s.id]?' checked':''}></td>`:''}</tr>`}).join('')}</table></div>${L.length?'':'<p class="mu">কোনো শিক্ষার্থী নেই।</p>'}</div>`;
+  <div class="card"><div class="noprint" style="display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:8px">${S.isAdmin?`<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-right:auto;text-align:left"><span class="dlbar" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px">${delBarInner(L.filter(s=>S.dsel[s.id]).length)}</span><span class="mu" style="font-size:13px">শেষ কলামের টিক দিয়ে বাছুন; সবাইকে মুছতে হেডারের "সব মুছুন" টিক দিন।</span></div>`:''}<button class="btn" style="margin:0" data-a="resPdf" data-k="list">📄 PDF সেভ করুন</button><button class="btn" style="margin:0" data-a="xlsList">📊 Excel সেভ করুন</button></div>${listHead(lg?{name:c.name+' — '+DIVN[lg]+' বিভাগ'}:c,clsStuAll().filter(s=>!lg||s.grp===lg).length,genLine(all,true))}<div class="tw"><table><tr><th>ইউনিক আইডি</th><th class="l">শিক্ষার্থীর নাম</th><th>শ্রেণি</th><th>রোল</th><th>বিভাগ</th><th>প্রোফাইল</th><th class="l">ঠিকানা / গ্রাম</th><th>মোবাইল নম্বর</th><th>ব্যবস্থা</th>${S.isAdmin?`<th class="noprint" title="সব শিক্ষার্থী মুছার জন্য বাছুন"><label style="cursor:pointer;white-space:nowrap;font-weight:600;display:inline-flex;align-items:center;gap:4px"><input type="checkbox" class="dlall"${L.length&&L.every(s=>S.dsel[s.id])?' checked':''}> সব মুছুন</label></th>`:''}</tr>${L.map(s=>`<tr><td><b>${esc(s.uid||'—')}</b></td><td class="l">${esc(s.name)}</td><td>${esc(clsNameOf(s.classId))}</td><td>${bn(esc(s.roll||''))}</td><td>${s.grp?esc(divisionName(s.grp)||DIVN[s.grp]||s.grp):'—'}</td><td><button type="button" class="btn s t" style="margin:0" data-a="stuView" data-id="${esc(s.id)}" title="শিক্ষার্থীর সব তথ্য দেখুন">👁️</button></td><td class="l">${esc(s.address)}</td><td>${bn(esc(s.phone))}</td><td style="white-space:nowrap"><button type="button" class="btn s t" style="margin:0 4px 0 0" data-a="admEdit" data-id="${esc(s.id)}">✏️ আপডেট</button><button type="button" class="btn d" style="margin:0" data-a="admDel" data-id="${esc(s.id)}">🗑️ মুছুন</button></td>${S.isAdmin?`<td class="noprint"><input type="checkbox" class="dlk" data-id="${esc(s.id)}"${S.dsel[s.id]?' checked':''}></td>`:''}</tr>`).join('')}</table></div>${L.length?'':'<p class="mu">কোনো শিক্ষার্থী নেই।</p>'}</div>`;
 };
 function editCard(){
   const st=S.students.find(s=>s.id===S.es);if(!st)return'';
@@ -1739,6 +1739,7 @@ if(a==='selectCurriculumClass'){S.curriculumFilter=b.dataset.id;render();return}
     const fc=S.classes.find(c=>c.id===S.pf)?S.pf:S.cls;const ids=new Set(S.students.filter(s=>s.classId===fc).map(s=>s.id));
     for(const k of Object.keys(S.marks)){if(ids.has(k.split('_')[0]))await S.db.doc('marks/'+k).delete()}
     return}
+  if(a==='stuView'){const s=S.students.find(x=>x.id===id);if(!s)return;openStuView(s);return}
   if(a==='admEdit'){const s=S.students.find(x=>x.id===id);if(!s)return;closeModal();S.es=null;S.ae=s.id;openAdmModal();return}
   if(a==='admDel'){if(!S.isAdmin)return;const s=S.students.find(x=>x.id===id);if(!s)return;admDelAsk(s);return}
   if(a==='admDelNo'){document.querySelectorAll('.cfo.adm2').forEach(x=>x.remove());return}
@@ -1911,6 +1912,42 @@ function extraSub(){
   if(extraOn||!S.db)return;extraOn=true;
   const on=(n,k)=>S.db.collection(n).onSnapshot(q=>{S[k]=q.docs.map(d=>Object.assign({id:d.id},d.data()));if(S.auth&&S.tab==='list'&&S.studentTab===n)safeRender()},()=>{});
   on('attendance','att');on('alumni','alumni');
+}
+function stuInfoRows(s){
+  const c=S.classes.find(x=>x.id===s.classId),d=s.docs||{};
+  const docs=[d.nid?'পিতা / মাতার NID':'',d.photo?'৫ ফুট সাইজের ছবি':'',d.birthCert?'জন্মনিবন্ধন সার্টিফিকেট':''].filter(Boolean).join(', ');
+  return [['ইউনিক আইডি',s.uid||'—'],['শিক্ষার্থীর নাম',s.name||'—'],['শ্রেণি',c?c.name:'—'],['রোল নং',bn(s.roll||'')||'—'],['বিভাগ',s.grp?(divisionName(s.grp)||DIVN[s.grp]||s.grp):'—'],['পিতার নাম',s.father||'—'],['মাতার নাম',s.mother||'—'],['অভিভাবকের নাম',s.guardian||'—'],['ঠিকানা / গ্রাম',s.address||'—'],['মোবাইল নম্বর',s.phone?bn(s.phone):'—'],['জন্ম তারিখ',s.dob?bn(fmtDate(s.dob)):'—'],['বর্তমান বয়স',s.dob?ageText(s.dob):'—'],['জন্ম নিবন্ধন নম্বর',s.birthRegNo?bn(s.birthRegNo):'—'],['লিঙ্গ',GN[s.gender]||'—'],['ভর্তির বছর',s.admYear?bn(s.admYear):'—'],['প্রয়োজনীয় ডকুমেন্ট',docs||'জমা হয়নি'],['প্রোফাইল পূর্ণতা',bn(profPct(s))+'%']];
+}
+function openStuView(s){
+  document.querySelectorAll('.cfo.stu').forEach(x=>x.remove());
+  const o=document.createElement('div');o.className='cfo stu';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  const R=stuInfoRows(s);
+  o.innerHTML=`<div class="cfb" style="max-width:640px;max-height:92vh;overflow:auto;text-align:left"><div class="adm-x"><button type="button" class="btn xl-close" id="stuViewX">✖️ বন্ধ করুন</button></div><div class="cfi" style="text-align:center">👤</div><h3 style="text-align:center">${esc(s.name)}</h3><div class="tw"><table>${R.map(r=>`<tr><th class="l">${r[0]}</th><td class="l">${esc(r[1])}</td></tr>`).join('')}</table></div><div class="cfa noprint" style="margin-top:12px"><button type="button" class="btn s" id="stuViewPdf">📄 PDF সেভ করুন</button><button type="button" class="btn s" id="stuViewPr">🖨️ প্রিন্ট করুন</button></div></div>`;
+  document.body.appendChild(o);
+  o.querySelector('#stuViewX').addEventListener('click',()=>o.remove());
+  o.querySelector('#stuViewPdf').addEventListener('click',()=>stuInfoPdf(s));
+  o.querySelector('#stuViewPr').addEventListener('click',()=>{const ap=()=>document.body.classList.remove('stuprint');window.addEventListener('afterprint',ap,{once:true});document.body.classList.add('stuprint');window.print();});
+}
+async function stuInfoPdf(s){
+  let dl=null;try{dl=await claude.use('downloads')}catch(e){}
+  if(!dl){toast('এই ভিউতে PDF সেভ করা যাচ্ছে না।');return}
+  try{
+    await pdfFonts();const img=await logoImg();const mc=document.createElement('canvas').getContext('2d');
+    const M=60,W=1100,LH=40;
+    const cols=[{w:360,al:'left'},{w:620,al:'left'}];
+    const rows=stuInfoRows(s).map(r=>({fs:26,cells:[String(r[0]),String(r[1]||'—')]}));
+    const hs=cvRowH(mc,cols,rows,LH,24);
+    const H=Math.max(1191,M+44+60+34+54+20+10+hs.reduce((a,b)=>a+b,0)+M);
+    const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,W,H);c.textBaseline='top';
+    c.fillStyle='#000';c.textAlign='center';let y=M;if(img)c.drawImage(img,M,M,120,120);
+    c.direction='rtl';c.font='400 20px Amiri,"Noto Naskh Arabic",serif';c.fillText('اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ',W/2,y);c.direction='ltr';y+=44;
+    c.font='700 34px '+FBN;c.fillText('দাসপাড়া আলিম মাদ্রাসা, মান্দা, নওগাঁ',W/2,y);y+=54;
+    c.font='700 30px '+FBN;c.fillText('শিক্ষার্থীর তথ্য',W/2,y);y+=30;
+    cvTable(c,M,y+10,cols,rows,hs,LH);
+    const blob=await buildPdf(toPages(cv,W,H,{fit:true}));
+    await dl.save({filename:'student-info-'+(en(s.uid||s.roll||'x').replace(/[^\w]/g,'')||'x')+'.pdf',data:blob});
+    toast('PDF সেভ হয়েছে।');
+  }catch(e){if(e&&e.code==='declined')return;toast('PDF তৈরি বা সেভ করা যায়নি।')}
 }
 function profileCard(s,c){
   const docs=s.docs?[s.docs.nid?'পিতা / মাতার NID':'',s.docs.photo?'৫ ফুট সাইজের ছবি':'',s.docs.birthCert?'জন্মনিবন্ধন সার্টিফিকেট':''].filter(Boolean).join(', '):'';
