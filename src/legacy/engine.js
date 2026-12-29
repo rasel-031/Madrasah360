@@ -230,7 +230,7 @@ academic(){
     <div class="card"><h2>📋 শ্রেণি তালিকা</h2>${S.classes.length?S.classes.map(x=>`<div class="row crow" style="align-items:center;border-top:1px solid var(--bd);padding:10px 0"><div><b>${esc(x.name)}</b></div><div class="cacts"><button class="btn s t" data-a="editClass" data-id="${esc(x.id)}">✏️ আপডেট</button><button class="btn d" data-a="delClass" data-id="${esc(x.id)}">🗑️ মুছুন</button></div></div>`).join(''):'<p class="mu">এখনও কোনো শ্রেণি যোগ করা হয়নি।</p>'}</div>
     <div class="card"><h2>📋 বিভাগ তালিকা</h2>${S.divisions.length?S.divisions.map(x=>`<div class="row crow" style="align-items:center;border-top:1px solid var(--bd);padding:10px 0"><div><b>${esc(x.name)}</b></div><div class="cacts"><button class="btn s t" data-a="editDivision" data-id="${esc(x.id)}">✏️ আপডেট</button><button class="btn d" data-a="deleteDivision" data-id="${esc(x.id)}">🗑️ মুছুন</button></div></div>`).join(''):'<p class="mu">এখনও কোনো বিভাগ যোগ করা হয়নি।</p>'}</div>`;
   }
-  return`<div class="card"><h2>🎓 একাডেমিক ব্যবস্থাপনা</h2><div class="academic-tabs stu-tabs" role="tablist">${subtab('classgroups')}${subtab('curriculum')}${subtab('optional')}</div></div>${content}`;
+  return`<div class="card"><h2>🎓 একাডেমিক ব্যবস্থাপনা</h2><div class="academic-tabs stu-tabs full" role="tablist">${subtab('classgroups')}${subtab('curriculum')}${subtab('optional')}</div></div>${content}`;
 },
 extracurricular(){
   return`<div class="card"><h2>⚽ সহ-পাঠক্রমিক</h2><p class="mu">ক্রীড়া, সাংস্কৃতিক ও স্কাউটসহ শিক্ষার্থীর অতিরিক্ত কার্যক্রমের তথ্য এখানে পরিচালনা করা হবে।</p><div class="row">
