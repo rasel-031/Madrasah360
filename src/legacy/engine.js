@@ -614,9 +614,32 @@ function xlPv(){
   const tb=d.rows.slice(0,100).map(v=>{const sb=G&&v.opt4?c.subjects.find(s=>s.id===v.opt4):null;return`<tr><td>${bn(esc(v.roll))}</td><td class="l">${esc(v.name)}</td><td class="l">${esc(v.father)}</td><td class="l">${esc(v.mother)}</td><td class="l">${esc(v.address)}</td><td>${bn(esc(v.phone))}</td><td>${v.dob?bn(esc(fmtDate(v.dob))):'—'}</td><td>${({boy:'বালক',girl:'বালিকা',other:'অন্যান্য'})[v.gender]||'<span class="fail">⚠️ নেই</span>'}</td><td>${v.admYear?bn(esc(v.admYear)):'—'}</td>${G?`<td>${DIVN[v.grp]||'<span class="fail">⚠️ নেই</span>'}</td><td>${sb?esc(optName(c,v.grp,sb)):'<span class="fail">⚠️ নেই</span>'}</td>`:''}</tr>`}).join('');
   return`<div style="margin-top:10px"><p><b>${bn(d.rows.length)} জন</b> নতুন শিক্ষার্থী যোগ হবে${d.skip.length?`, <span class="fail">${bn(d.skip.length)} সারি বাদ যাবে</span>`:''}।${d.warnGen?` <span class="fail">⚠️ ${bn(d.warnGen)} জনের লিঙ্গ পাওয়া যায়নি (পরে আপডেট করে দিতে হবে)।</span>`:''}${d.warn?` <span class="fail">⚠️ ${bn(d.warn)} জনের বিভাগ/৪র্থ বিষয় পাওয়া যায়নি (পরে আপডেট করে দিতে হবে)।</span>`:''}</p>${d.skip.length?`<div class="fail" style="font-size:13px;max-height:110px;overflow:auto;margin-bottom:6px">${d.skip.slice(0,50).map(x=>esc(x)).join('<br>')}</div>`:''}${d.rows.length?`<div class="tw" style="max-height:320px;overflow:auto"><table><tr><th>রোল নং</th><th class="l">শিক্ষার্থীর নাম</th><th class="l">পিতার নাম</th><th class="l">মাতার নাম</th><th class="l">ঠিকানা / গ্রাম</th><th>মোবাইল</th><th>জন্ম তারিখ</th><th>লিঙ্গ</th><th>ভর্তির বছর</th>${G?'<th>বিভাগ</th><th>৪র্থ বিষয়</th>':''}</tr>${tb}</table></div>${d.rows.length>100?`<p class="mu">প্রথম ১০০ জন দেখানো হয়েছে।</p>`:''}${S.isAdmin?`<button class="btn" data-a="xlGo">✅ ${bn(d.rows.length)} জনকে ${esc(c.name)} শ্রেণিতে যোগ করুন</button>`:'<p class="mu">শুধু অ্যাডমিন যোগ করতে পারবেন।</p>'}`:''}</div>`}
 function xlRefresh(){const p=$('#xlpv');if(p)p.innerHTML=xlPv()}
-function xlCard(){
+function xlForm(){
   const c=curCls();if(!c)return'';
-  return`<div class="card edc"><h2>📥 Excel থেকে শিক্ষার্থী যোগ</h2><p class="mu" style="margin-top:0">ফাইলের সব শিক্ষার্থী যোগ হবে <b>${esc(c.name)}</b> শ্রেণিতে। প্রথম সারিতে কলামের নাম লিখুন (রোল ও শিক্ষার্থীর নাম আবশ্যক; পিতার নাম, মাতার নাম, ঠিকানা, মোবাইল, লিঙ্গ (বালক / বালিকা / অন্যান্য), ভর্তির বছর ঐচ্ছিক — বছর না দিলে উপরের ফর্মের বছর বসবে)।${isG(c)?' এই শ্রেণির জন্য "বিভাগ" (বিজ্ঞান/মানবিক) ও "৪র্থ বিষয়" কলামও দিন।':''} যে রোল এই শ্রেণিতে আগে থেকে আছে সেটি বাদ যাবে।</p><input type="file" id="xlf" accept=".xlsx,.csv"${S.isAdmin?'':' disabled'}><div style="margin-top:8px"><button class="btn s" data-a="xlTpl">⬇️ নমুনা ফাইল (CSV)</button></div><div id="xlpv">${xlPv()}</div></div>`}
+  return`<p class="mu" style="margin-top:0">ফাইলের সব শিক্ষার্থী যোগ হবে <b>${esc(c.name)}</b> শ্রেণিতে। প্রথম সারিতে কলামের নাম লিখুন (রোল ও শিক্ষার্থীর নাম আবশ্যক; পিতার নাম, মাতার নাম, ঠিকানা, মোবাইল, লিঙ্গ (বালক / বালিকা / অন্যান্য), ভর্তির বছর ঐচ্ছিক — বছর না দিলে নিচের বছর বসবে)।${isG(c)?' এই শ্রেণির জন্য "বিভাগ" (বিজ্ঞান/মানবিক) ও "৪র্থ বিষয়" কলামও দিন।':''} যে রোল এই শ্রেণিতে আগে থেকে আছে সেটি বাদ যাবে।</p><div class="row"><div>${yearField('xy',S.sy)}</div><div><label>ফাইল বাছাই (.xlsx / .csv)</label><input type="file" id="xlf" accept=".xlsx,.csv"${S.isAdmin?'':' disabled'}></div></div><div style="margin-top:4px"><button class="btn s" data-a="xlTpl">⬇️ নমুনা ফাইল (CSV)</button></div><div id="xlpv">${xlPv()}</div>`}
+function openAdmModal(){
+  const c=curCls();if(!c)return;
+  document.querySelectorAll('.cfo.adm').forEach(x=>x.remove());
+  const o=document.createElement('div');
+  o.className='cfo noprint adm';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  o.innerHTML=`<div class="cfb" style="max-width:640px;max-height:92vh;overflow:auto;text-align:left"><div class="cfi" style="text-align:center">➕</div><h3 style="text-align:center">নতুন ভর্তি — ${esc(c.name)}</h3><div class="row"><div><label>শিক্ষার্থীর নাম *</label><input id="sn" required autocomplete="off"></div><div><label>রোল *</label><input id="sr" required inputmode="numeric" autocomplete="off"></div></div>${grpFields('s',c,null)}<div class="row"><div>${genderField('sg',S.sg)}</div><div>${yearField('sy',S.sy)}</div></div><div class="row"><div><label>পিতার নাম</label><input id="sf"></div><div><label>মাতার নাম</label><input id="sm"></div></div><label>ঠিকানা / গ্রামের নাম</label><input id="sa"><div class="row"><div><label>অভিভাবকের মোবাইল নম্বর</label><input id="sp" type="tel" inputmode="tel"></div><div><label>জন্ম তারিখ</label><input id="sb" type="date" max="${new Date().toISOString().slice(0,10)}"></div></div><div id="smsg" class="fail" style="min-height:22px;margin-top:6px"></div><div class="cfa"><button type="button" class="btn" data-a="addStu">➕ যোগ করুন</button><button type="button" class="btn s" id="admCancel">✖️ বাতিল</button></div></div>`;
+  document.body.appendChild(o);
+  const close=()=>o.remove();
+  o.addEventListener('click',ev=>{if(ev.target===o)close()});
+  o.querySelector('#admCancel').addEventListener('click',close);
+  const f=o.querySelector('#sn');if(f)f.focus();
+}
+function openXlModal(){
+  const c=curCls();if(!c)return;
+  document.querySelectorAll('.cfo.xlm').forEach(x=>x.remove());
+  const o=document.createElement('div');
+  o.className='cfo noprint xlm';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  o.innerHTML=`<div class="cfb" style="max-width:760px;max-height:92vh;overflow:auto;text-align:left"><div class="cfi" style="text-align:center">📥</div><h3 style="text-align:center">Excel থেকে শিক্ষার্থী যোগ</h3>${xlForm()}<div class="cfa" style="margin-top:12px"><button type="button" class="btn s" id="xlClose">✖️ বন্ধ করুন</button></div></div>`;
+  document.body.appendChild(o);
+  const close=()=>o.remove();
+  o.addEventListener('click',ev=>{if(ev.target===o)close()});
+  o.querySelector('#xlClose').addEventListener('click',close);
+}
 document.addEventListener('change',async e=>{
   const t=e.target;if(!t||t.id!=='xlf'||!S.isAdmin)return;const f=t.files&&t.files[0];if(!f)return;const c=curCls();if(!c)return;
   try{
@@ -657,7 +680,7 @@ async function xlSave(blob,name){
   const u=URL.createObjectURL(blob),an=document.createElement('a');an.href=u;an.download=name;document.body.appendChild(an);an.click();setTimeout(()=>{an.remove();URL.revokeObjectURL(u)},4000)}
 V.students=function(){
   if(!S.classes.length)return empty('আগে "শ্রেণি ও বিষয়" ট্যাবে শ্রেণি যোগ করুন।');
-  return`<div class="card">${clsSel()}</div><div class="card edc"><h2>➕ নতুন শিক্ষার্থী</h2><div class="row"><div><label>শিক্ষার্থীর নাম *</label><input id="sn" required autocomplete="off"></div><div><label>রোল *</label><input id="sr" required inputmode="numeric" autocomplete="off"></div></div>${grpFields('s',curCls(),null)}<div class="row"><div>${genderField('sg',S.sg)}</div><div>${yearField('sy',S.sy)}</div></div><div class="row"><div><label>পিতার নাম</label><input id="sf"></div><div><label>মাতার নাম</label><input id="sm"></div></div><label>ঠিকানা / গ্রামের নাম</label><input id="sa"><div class="row"><div><label>অভিভাবকের মোবাইল নম্বর</label><input id="sp" type="tel" inputmode="tel"></div><div><label>জন্ম তারিখ</label><input id="sb" type="date" max="${new Date().toISOString().slice(0,10)}"></div></div><div id="smsg" class="fail" style="min-height:22px;margin-top:6px"></div><button class="btn" data-a="addStu">➕ যোগ করুন</button></div>${xlCard()}`;
+  return`<div class="card">${clsSel()}<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><button class="btn" data-a="openAdm">➕ নতুন ভর্তি</button><button class="btn" data-a="openXl">📥 Excel থেকে শিক্ষার্থী যোগ</button></div></div>`;
 };
 V.list=function(){
   const labels={enrollment:'📝 ভর্তি ও নিবন্ধন',list:'📋 শিক্ষার্থী প্রোফাইল ও তালিকা',attendance:'✅ শিক্ষার্থী উপস্থিতি',promo:'⬆️ শ্রেণি উন্নীতকরণ'+(promoDue()?' 🔔':''),alumni:'🎓 অ্যালামনাই'};
@@ -1313,6 +1336,8 @@ document.addEventListener('click',async e=>{
   const a=b.dataset.a,id=b.dataset.id;
   try{
   if(a==='fpPick'){S.fpf=id||'';render();return}
+  if(a==='openAdm'){openAdmModal();return}
+  if(a==='openXl'){openXlModal();return}
   if(a==='openCurriculumModal'){openCurriculumModal();return}
   if(a==='editCurriculum'){openCurriculumModal(b.dataset.cid,b.dataset.sid);return}
 if(a==='selectCurriculumClass'){S.curriculumFilter=b.dataset.id;render();return}
@@ -1614,7 +1639,7 @@ if(a==='selectCurriculumClass'){S.curriculumFilter=b.dataset.id;render();return}
     if(addingStu)return;const ow=rollOwner(S.cls,roll);if(ow){if(sm)sm.textContent=rollMsg(roll,ow);return}
     const gr=readGrp('s',curCls());if(gr.err){if(sm)sm.textContent=gr.err;return}
     S.sy=$('#sy').value;S.sg=sgv;addingStu=true;try{await S.db.doc('students/'+rid()).set({...(gr.v||{}),name,roll,classId:S.cls,gender:sgv,admYear:$('#sy').value,father:$('#sf').value.trim(),mother:$('#sm').value.trim(),phone:$('#sp').value.trim(),dob:$('#sb').value,address:$('#sa').value.trim()})}finally{addingStu=false}
-    ['sn','sr','sf','sm','sp','sa'].forEach(i=>{const el=$('#'+i);if(el)el.value=''});return}
+    document.querySelectorAll('.cfo.adm').forEach(x=>x.remove());render();toast('✅ নতুন শিক্ষার্থী যোগ হয়েছে।');return}
   if(a==='xlsList'){
     const c=curCls();if(!c)return;const lg=listGrp(c),L=listStu(c);if(!L.length){toast('এই শ্রেণিতে কোনো শিক্ষার্থী নেই।');return}
     const G=isG(c),H=['রোল নং','শিক্ষার্থীর নাম'].concat(G?['বিভাগ']:[],['পিতার নাম','মাতার নাম','ঠিকানা / গ্রাম','মোবাইল','জন্ম তারিখ','বর্তমান বয়স','লিঙ্গ','ভর্তির বছর'],G?['৪র্থ বিষয়']:[]);
@@ -1629,7 +1654,7 @@ if(a==='selectCurriculumClass'){S.curriculumFilter=b.dataset.id;render();return}
     const u=URL.createObjectURL(blob),an=document.createElement('a');an.href=u;an.download='students-template.csv';document.body.appendChild(an);an.click();setTimeout(()=>{an.remove();URL.revokeObjectURL(u)},4000);return}
   if(a==='xlGo'){
     const d=xlData;if(!d||d.cid!==S.cls||xlBusy||!d.rows||!d.rows.length)return;
-    xlBusy=true;d.state='run';d.n=0;xlRefresh();const yr=($('#sy')||{}).value||'';
+    xlBusy=true;d.state='run';d.n=0;xlRefresh();const yr=($('#xy')||{}).value||'';
     try{for(const v of d.rows){
       if(rollOwner(d.cid,v.roll))continue;
       await S.db.doc('students/'+rid()).set({...v,classId:d.cid,admYear:v.admYear||yr});d.n++;xlRefresh()}}
