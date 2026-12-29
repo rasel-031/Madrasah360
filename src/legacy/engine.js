@@ -648,7 +648,7 @@ function admShowTab(n){
   const o=document.querySelector('.cfo.adm');if(!o)return;
   const p1=o.querySelector('#admP1'),p2=o.querySelector('#admP2');
   if(p1)p1.style.display=n===1?'':'none';if(p2)p2.style.display=n===2?'':'none';
-  o.querySelectorAll('[data-admtab]').forEach(t=>{const on=+t.dataset.admtab===n;t.style.fontWeight=on?'700':'400';t.style.opacity=on?'1':'0.4'});
+  o.querySelectorAll('[data-admtab]').forEach(t=>t.classList.toggle('on',+t.dataset.admtab===n));
 }
 function admP1Check(){
   const sm=$('#smsg1');if(sm)sm.textContent='';
@@ -677,14 +677,14 @@ function openAdmModal(){
   const sec=t=>`<div style="font-weight:700;font-size:16px;margin:12px 0 2px;padding-bottom:4px;border-bottom:1px solid var(--bd)">${t}</div>`;
   const cb=(id,t)=>`<label style="display:flex;align-items:center;gap:6px;margin:0;color:var(--tx);font-size:15px;cursor:pointer;white-space:nowrap"><input type="checkbox" id="${id}" style="width:auto;margin:0"> ${t}</label>`;
   o.innerHTML=`<div class="cfb" style="max-width:720px;max-height:92vh;overflow:auto;text-align:left"><div class="cfi" style="text-align:center">➕</div><h3 style="text-align:center">নতুন ভর্তি</h3>
-  <div style="display:flex;gap:20px;justify-content:center;border-bottom:1px solid var(--bd);padding-bottom:8px;margin-bottom:6px;font-size:16px"><span data-admtab="1" style="cursor:pointer">(1) শিক্ষার্থীর তথ্য</span><span data-admtab="2" style="cursor:pointer;opacity:0.4">(2) অভিভাবকের তথ্য</span></div>
+  <div class="admtabs"><span class="admtab on" data-admtab="1"><span class="num">1</span>শিক্ষার্থীর তথ্য</span><span class="admtab" data-admtab="2"><span class="num">2</span>অভিভাবকের তথ্য</span></div>
   <div id="admP1">
     <div class="row">${clsPickModal()}<div><label>বিভাগ *</label><select id="sgp">${customDivisionOptions('',true,'— বিভাগ বাছুন —')}</select></div></div>
     <div class="row"><div><label>শিক্ষার্থীর নাম *</label><input id="sn" required autocomplete="off"></div><div><label>রোল *</label><input id="sr" required inputmode="numeric" autocomplete="off"></div></div>
     <div class="row"><div>${genderField('sg',S.sg)}</div><div>${yearField('sy',S.sy,1)}</div></div>
     <div class="row"><div><label>জন্ম তারিখ</label><input id="sb" type="date" max="${new Date().toISOString().slice(0,10)}"></div><div><label>জন্ম নিবন্ধন নম্বর</label><input id="sbn" inputmode="numeric" autocomplete="off"></div></div>
     <div id="smsg1" class="fail" style="min-height:22px;margin-top:6px"></div>
-    <div class="cfa"><button type="button" class="btn" id="admNext">পরবর্তী →</button><button type="button" class="btn s" id="admCancel">✖️ বাতিল</button></div>
+    <div class="cfa"><button type="button" class="btn" id="admNext">পরবর্তী →</button><button type="button" class="btn adm-cancel" id="admCancel">✖️ বাতিল</button></div>
   </div>
   <div id="admP2" style="display:none">
     <div class="row"><div><label>পিতার নাম</label><input id="sf"></div><div><label>মাতার নাম</label><input id="sm"></div></div>
