@@ -578,10 +578,12 @@ function xlMap(A,c){
       else if(/পিতা|বাবা|father/.test(k))set('father',j);
       else if(/মাতা|আম্মা|mother/.test(k))set('mother',j);
       else if(/মোবাইল|ফোন|phone|mobile/.test(k))set('phone',j);
+      else if(/অভিভাবক|guardian/.test(k))set('guardian',j);
       else if(/ঠিকানা|গ্রাম|address|village/.test(k))set('address',j);
       else if(/৪র্থ|4র্থ|চতুর্থ|4th|fourth|ঐচ্ছিক|optional/.test(k))set('opt',j);
       else if(/বিভাগ|group|division/.test(k))set('grp',j);
       else if(/লিঙ্গ|gender|sex/.test(k))set('gen',j);
+      else if(/নিবন্ধন|birthreg|brn/.test(k))set('brn',j);
       else if(/জন্ম|dob|birth/.test(k))set('dob',j);
       else if(/ভর্তি|বছর|সাল|year|admission/.test(k))set('adm',j);
       else if(/নাম|name/.test(k))set('name',j)});
@@ -597,7 +599,7 @@ function xlMap(A,c){
     const ow=rollOwner(S.cls,roll);if(ow){out.skip.push('সারি '+bn(ln)+': রোল '+bn(roll)+' আগে থেকেই আছে ('+ow.name+')');continue}
     seen.add(rk);
     let ph=en(cell(r,'phone')).replace(/[\s-]/g,'');if(/^1\d{9}$/.test(ph))ph='0'+ph;
-    const v={name,roll,father:cell(r,'father'),mother:cell(r,'mother'),address:cell(r,'address'),phone:ph,dob:parseDob(cell(r,'dob')),admYear:en(cell(r,'adm')).replace(/\.0+$/,'').trim()};
+    const v={name,roll,father:cell(r,'father'),mother:cell(r,'mother'),guardian:cell(r,'guardian'),address:cell(r,'address'),phone:ph,dob:parseDob(cell(r,'dob')),birthRegNo:en(cell(r,'brn')).replace(/\.0+$/,'').trim(),admYear:en(cell(r,'adm')).replace(/\.0+$/,'').trim()};
     {const gt=XLN(cell(r,'gen'));v.gender=/বালিকা|মেয়ে|মহিলা|নারী|female|girl|^f$/.test(gt)?'girl':/বালক|ছেলে|পুরুষ|male|boy|^m$/.test(gt)?'boy':/অন্যান্য|অন্য|other/.test(gt)?'other':'';if(!v.gender)out.warnGen=(out.warnGen||0)+1}
     if(G){
       const gt=cell(r,'grp'),grp=/বিজ্ঞান|sci/i.test(gt)?'sci':/মানবিক|hum|arts/i.test(gt)?'hum':'';
@@ -612,12 +614,12 @@ function xlPv(){
   if(d.state==='run')return`<p style="margin-top:10px">⏳ যোগ হচ্ছে… ${bn(d.n)} / ${bn(d.rows.length)}</p>`;
   if(d.state==='done')return`<p style="margin-top:10px;color:#15803d;font-weight:600">✅ ${bn(d.n)} জন শিক্ষার্থী ${esc(c?c.name:'')} শ্রেণিতে যোগ হয়েছে।${d.skip.length?' ('+bn(d.skip.length)+' সারি বাদ গেছে)':''}</p>`;
   const G=c&&isG(c);
-  const tb=d.rows.slice(0,100).map(v=>{const sb=G&&v.opt4?c.subjects.find(s=>s.id===v.opt4):null;return`<tr><td>${bn(esc(v.roll))}</td><td class="l">${esc(v.name)}</td><td class="l">${esc(v.father)}</td><td class="l">${esc(v.mother)}</td><td class="l">${esc(v.address)}</td><td>${bn(esc(v.phone))}</td><td>${v.dob?bn(esc(fmtDate(v.dob))):'—'}</td><td>${({boy:'বালক',girl:'বালিকা',other:'অন্যান্য'})[v.gender]||'<span class="fail">⚠️ নেই</span>'}</td><td>${v.admYear?bn(esc(v.admYear)):'—'}</td>${G?`<td>${DIVN[v.grp]||'<span class="fail">⚠️ নেই</span>'}</td><td>${sb?esc(optName(c,v.grp,sb)):'<span class="fail">⚠️ নেই</span>'}</td>`:''}</tr>`}).join('');
-  return`<div style="margin-top:10px"><p><b>${bn(d.rows.length)} জন</b> নতুন শিক্ষার্থী যোগ হবে${d.skip.length?`, <span class="fail">${bn(d.skip.length)} সারি বাদ যাবে</span>`:''}।${d.warnGen?` <span class="fail">⚠️ ${bn(d.warnGen)} জনের লিঙ্গ পাওয়া যায়নি (পরে আপডেট করে দিতে হবে)।</span>`:''}${d.warn?` <span class="fail">⚠️ ${bn(d.warn)} জনের বিভাগ/৪র্থ বিষয় পাওয়া যায়নি (পরে আপডেট করে দিতে হবে)।</span>`:''}</p>${d.skip.length?`<div class="fail" style="font-size:13px;max-height:110px;overflow:auto;margin-bottom:6px">${d.skip.slice(0,50).map(x=>esc(x)).join('<br>')}</div>`:''}${d.rows.length?`<div class="tw" style="max-height:320px;overflow:auto"><table><tr><th>রোল নং</th><th class="l">শিক্ষার্থীর নাম</th><th class="l">পিতার নাম</th><th class="l">মাতার নাম</th><th class="l">ঠিকানা / গ্রাম</th><th>মোবাইল</th><th>জন্ম তারিখ</th><th>লিঙ্গ</th><th>ভর্তির বছর</th>${G?'<th>বিভাগ</th><th>৪র্থ বিষয়</th>':''}</tr>${tb}</table></div>${d.rows.length>100?`<p class="mu">প্রথম ১০০ জন দেখানো হয়েছে।</p>`:''}${S.isAdmin?`<button class="btn" data-a="xlGo">✅ ${bn(d.rows.length)} জনকে ${esc(c.name)} শ্রেণিতে যোগ করুন</button>`:'<p class="mu">শুধু অ্যাডমিন যোগ করতে পারবেন।</p>'}`:''}</div>`}
+  const tb=d.rows.slice(0,100).map(v=>{const sb=G&&v.opt4?c.subjects.find(s=>s.id===v.opt4):null;return`<tr><td>${bn(esc(v.roll))}</td><td class="l">${esc(v.name)}</td><td class="l">${esc(v.father)}</td><td class="l">${esc(v.mother)}</td><td class="l">${esc(v.address)}</td><td>${bn(esc(v.phone))}</td><td>${v.dob?bn(esc(fmtDate(v.dob))):'—'}</td><td>${({boy:'বালক',girl:'বালিকা',other:'অন্যান্য'})[v.gender]||'<span class="fail">⚠️ নেই</span>'}</td>${G?`<td>${DIVN[v.grp]||'<span class="fail">⚠️ নেই</span>'}</td><td>${sb?esc(optName(c,v.grp,sb)):'<span class="fail">⚠️ নেই</span>'}</td>`:''}</tr>`}).join('');
+  return`<div style="margin-top:10px"><p><b>${bn(d.rows.length)} জন</b> নতুন শিক্ষার্থী যোগ হবে${d.skip.length?`, <span class="fail">${bn(d.skip.length)} সারি বাদ যাবে</span>`:''}।${d.warnGen?` <span class="fail">⚠️ ${bn(d.warnGen)} জনের লিঙ্গ পাওয়া যায়নি (পরে আপডেট করে দিতে হবে)।</span>`:''}${d.warn?` <span class="fail">⚠️ ${bn(d.warn)} জনের বিভাগ/৪র্থ বিষয় পাওয়া যায়নি (পরে আপডেট করে দিতে হবে)।</span>`:''}</p>${d.skip.length?`<div class="fail" style="font-size:13px;max-height:110px;overflow:auto;margin-bottom:6px">${d.skip.slice(0,50).map(x=>esc(x)).join('<br>')}</div>`:''}${d.rows.length?`<div class="tw" style="max-height:320px;overflow:auto"><table><tr><th>রোল নং</th><th class="l">শিক্ষার্থীর নাম</th><th class="l">পিতার নাম</th><th class="l">মাতার নাম</th><th class="l">ঠিকানা / গ্রাম</th><th>মোবাইল</th><th>জন্ম তারিখ</th><th>লিঙ্গ</th>${G?'<th>বিভাগ</th><th>৪র্থ বিষয়</th>':''}</tr>${tb}</table></div>${d.rows.length>100?`<p class="mu">প্রথম ১০০ জন দেখানো হয়েছে।</p>`:''}${S.isAdmin?`<button class="btn" data-a="xlGo">✅ ${bn(d.rows.length)} জনকে ${esc(c.name)} শ্রেণিতে যোগ করুন</button>`:'<p class="mu">শুধু অ্যাডমিন যোগ করতে পারবেন।</p>'}`:''}</div>`}
 function xlRefresh(){const p=$('#xlpv');if(p)p.innerHTML=xlPv()}
 function xlForm(){
   const c=curCls();if(!c)return'';
-  return`<p class="mu" style="margin-top:0">ফাইলের সব শিক্ষার্থী যোগ হবে <b>${esc(c.name)}</b> শ্রেণিতে। প্রথম সারিতে কলামের নাম লিখুন (রোল ও শিক্ষার্থীর নাম আবশ্যক; পিতার নাম, মাতার নাম, ঠিকানা, মোবাইল, লিঙ্গ (বালক / বালিকা / অন্যান্য), ভর্তির বছর ঐচ্ছিক — বছর না দিলে নিচের বছর বসবে)।${isG(c)?' এই শ্রেণির জন্য "বিভাগ" (বিজ্ঞান/মানবিক) ও "৪র্থ বিষয়" কলামও দিন।':''} যে রোল এই শ্রেণিতে আগে থেকে আছে সেটি বাদ যাবে।</p><div class="row"><div>${yearField('xy',S.sy)}</div><div><label>ফাইল বাছাই (.xlsx / .csv)</label><input type="file" id="xlf" accept=".xlsx,.csv"${S.isAdmin?'':' disabled'}></div></div><div style="margin-top:4px"><button class="btn s" data-a="xlTpl">⬇️ নমুনা ফাইল (CSV)</button></div><div id="xlpv">${xlPv()}</div>`}
+  return`<p class="mu" style="margin-top:0">ফাইলের সব শিক্ষার্থী যোগ হবে <b>${esc(c.name)}</b> শ্রেণিতে। প্রথম সারিতে কলামের নাম লিখুন (রোল ও শিক্ষার্থীর নাম আবশ্যক; পিতার নাম, মাতার নাম, অভিভাবকের নাম, ঠিকানা, মোবাইল, জন্ম তারিখ, জন্ম নিবন্ধন নম্বর, লিঙ্গ (বালক / বালিকা / অন্যান্য) ঐচ্ছিক)।${isG(c)?' এই শ্রেণির জন্য "বিভাগ" (বিজ্ঞান/মানবিক) ও "৪র্থ বিষয়" কলামও দিন।':''} যে রোল এই শ্রেণিতে আগে থেকে আছে সেটি বাদ যাবে।</p><div class="row"><div><label>ফাইল বাছাই (.xlsx / .csv)</label><input type="file" id="xlf" accept=".xlsx,.csv"${S.isAdmin?'':' disabled'}></div></div><div style="margin-top:4px"><button class="btn s" data-a="xlTpl">⬇️ নমুনা ফাইল (CSV)</button></div><div id="xlpv">${xlPv()}</div>`}
 /* ---- ভর্তি: ইউনিক আইডি, প্রোফাইল % ও সাম্প্রতিক ভর্তিকৃত শিক্ষার্থী ---- */
 let openModalName='';
 const clsNameOf=id=>{const c=S.classes.find(x=>x.id===id);return c?c.name:'—'};
@@ -711,7 +713,7 @@ function openXlModal(){
   document.querySelectorAll('.cfo.xlm').forEach(x=>x.remove());openModalName='xlm';
   const o=document.createElement('div');
   o.className='cfo noprint xlm';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
-  o.innerHTML=`<div class="cfb" style="max-width:820px;max-height:92vh;overflow:auto;text-align:left"><div class="cfi" style="text-align:center">📥</div><h3 style="text-align:center">Excel থেকে শিক্ষার্থী যোগ</h3><div class="row">${clsPickModal()}<div></div></div>${xlForm()}<div class="cfa" style="margin-top:12px"><button type="button" class="btn s" id="xlClose">✖️ বন্ধ করুন</button></div></div>`;
+  o.innerHTML=`<div class="cfb" style="max-width:820px;max-height:92vh;overflow:auto;text-align:left"><div class="cfi" style="text-align:center">📥</div><h3 style="text-align:center">Excel থেকে শিক্ষার্থী যোগ</h3><div class="row">${clsPickModal()}<div></div></div>${xlForm()}<div class="cfa" style="margin-top:12px"><button type="button" class="btn xl-close" id="xlClose">✖️ বন্ধ করুন</button></div></div>`;
   document.body.appendChild(o);
   const close=()=>{o.remove();if(openModalName==='xlm')openModalName=''};
   o.addEventListener('click',ev=>{if(ev.target===o)close()});
@@ -1756,14 +1758,14 @@ if(a==='selectCurriculumClass'){S.curriculumFilter=b.dataset.id;render();return}
     await xlSave(xlBuild(H,R),'students-class-'+clsTag(c)+(lg?'-'+lg:'')+'.xlsx');toast('Excel ফাইল সেভ হয়েছে।');return}
   if(a==='pgGo'){const T=pgTable();if(!T)return;S.pgm=S.pgm||{};const key=[S.tab,S.cls,S.sub,S.pf,S.pto,S.lg,S.lgn,S.rl,S.stq,S.rg].join('|');S.pgm[key]=Math.max(1,+b.dataset.p||1);applyPager();const w=document.querySelector('.pgr');if(w&&w.getBoundingClientRect().top<0)w.scrollIntoView({block:'center'});return}
   if(a==='xlTpl'){
-    const c=curCls(),H=['রোল','শিক্ষার্থীর নাম','পিতার নাম','মাতার নাম','ঠিকানা / গ্রামের নাম','অভিভাবকের মোবাইল নম্বর','জন্ম তারিখ (দিন/মাস/বছর)','লিঙ্গ','ভর্তির বছর'].concat(c&&isG(c)?['বিভাগ','৪র্থ বিষয়']:[]);
+    const c=curCls(),H=['রোল','শিক্ষার্থীর নাম','পিতার নাম','মাতার নাম','অভিভাবকের নাম','ঠিকানা / গ্রামের নাম','অভিভাবকের মোবাইল নম্বর','জন্ম তারিখ (দিন/মাস/বছর)','জন্ম নিবন্ধন নম্বর','লিঙ্গ'].concat(c&&isG(c)?['বিভাগ','৪র্থ বিষয়']:[]);
     const blob=new Blob(['﻿'+H.join(',')+'\r\n'],{type:'text/csv;charset=utf-8'});
     let dl=null;try{dl=await claude.use('downloads')}catch(e){}
     if(dl){try{await dl.save({filename:'students-template.csv',data:blob});return}catch(e){}}
     const u=URL.createObjectURL(blob),an=document.createElement('a');an.href=u;an.download='students-template.csv';document.body.appendChild(an);an.click();setTimeout(()=>{an.remove();URL.revokeObjectURL(u)},4000);return}
   if(a==='xlGo'){
     const d=xlData;if(!d||d.cid!==S.cls||xlBusy||!d.rows||!d.rows.length)return;
-    xlBusy=true;d.state='run';d.n=0;xlRefresh();const yr=($('#xy')||{}).value||'';const mc=S.classes.find(c=>c.id===d.cid),added=[];
+    xlBusy=true;d.state='run';d.n=0;xlRefresh();const yr=S.sy||String(new Date().getFullYear());const mc=S.classes.find(c=>c.id===d.cid),added=[];
     try{for(const v of d.rows){
       if(rollOwner(d.cid,v.roll))continue;
       const ay=v.admYear||yr,uid=uidNext(mc,ay,added),sid=rid(),rec={...v,classId:d.cid,admYear:ay,uid,createdAt:Date.now()};
