@@ -710,17 +710,22 @@ async function xlSave(blob,name){
   let dl=null;try{dl=await claude.use('downloads')}catch(e){}
   if(dl){try{await dl.save({filename:name,data:blob});return}catch(e){}}
   const u=URL.createObjectURL(blob),an=document.createElement('a');an.href=u;an.download=name;document.body.appendChild(an);an.click();setTimeout(()=>{an.remove();URL.revokeObjectURL(u)},4000)}
+const admYearOf=s=>en(String(s.admYear||'')).trim();
+function admYears(){
+  const ys=[...new Set(S.students.map(admYearOf).filter(Boolean))].sort((a,b)=>Number(b)-Number(a));
+  return ys.length?ys:[String(new Date().getFullYear())];
+}
 function admStats(){
-  const cy=new Date().getFullYear(),yrs=[cy,cy-1,cy-2,cy-3,cy-4],selYr=String(S.statYr||cy);
-  const rows=yrs.map(y=>{const L=S.students.filter(s=>String(s.admYear||'')===String(y));return{y,n:L.length,b:L.filter(s=>s.gender==='boy').length,g:L.filter(s=>s.gender==='girl').length,sel:String(y)===selYr}});
+  const yrs=admYears(),selYr=yrs.includes(String(S.statYr||''))?String(S.statYr):yrs[0];
+  const rows=yrs.map(y=>{const L=S.students.filter(s=>admYearOf(s)===y);return{y,n:L.length,b:L.filter(s=>s.gender==='boy').length,g:L.filter(s=>s.gender==='girl').length,sel:String(y)===selYr}});
   const max=Math.max(1,...rows.map(r=>r.n)),bh=v=>Math.round(v/max*130)+(v?6:0);
   const cur=rows.find(r=>r.sel)||rows[0];
   const bar=rows.slice().reverse().map(r=>`<div title="মোট ${bn(r.n)} · ছাত্র ${bn(r.b)} · ছাত্রী ${bn(r.g)}" style="flex:1;min-width:56px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;border-radius:8px${r.sel?';background:var(--sf,#eef6ff);outline:1px solid var(--bd)':''}"><div style="display:flex;align-items:flex-end;gap:4px;height:140px"><div style="width:18px;height:${bh(r.n)}px;background:#3b82f6;border-radius:4px 4px 0 0"></div><div style="width:18px;height:${bh(r.b)}px;background:#22c55e;border-radius:4px 4px 0 0"></div><div style="width:18px;height:${bh(r.g)}px;background:#ec4899;border-radius:4px 4px 0 0"></div></div><div style="font-size:13px;font-weight:700">${bn(r.y)}</div></div>`).join('');
   return`<div><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><h2 style="margin:0">📊 ভর্তি পরিসংখ্যান (শেষ ৫ বছর)</h2><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div class="mu" style="font-size:12px;display:flex;gap:8px;flex-wrap:wrap"><span><span style="display:inline-block;width:10px;height:10px;background:#3b82f6;border-radius:2px"></span> মোট</span><span><span style="display:inline-block;width:10px;height:10px;background:#22c55e;border-radius:2px"></span> ছাত্র</span><span><span style="display:inline-block;width:10px;height:10px;background:#ec4899;border-radius:2px"></span> ছাত্রী</span></div><select data-sel="statYr" style="max-width:150px;margin:0">${yrs.map(y=>`<option value="${y}"${String(y)===selYr?' selected':''}>${bn(y)}</option>`).join('')}</select></div></div><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><div style="display:flex;align-items:center"><button class="btn" data-a="openAdm" style="margin:0;min-height:56px">➕ নতুন ভর্তি</button></div><div style="flex:1;min-width:260px;border:1px solid var(--bd);border-radius:10px;padding:10px 8px"><div style="display:flex;align-items:flex-end;gap:4px">${bar}</div><div style="text-align:center;font-size:13px;margin-top:6px;white-space:nowrap;overflow-x:auto">নির্বাচিত বছর: <b>${bn(cur.y)}</b> · মোট শিক্ষার্থী: <b>${bn(cur.n)}</b> · ছাত্র: <b>${bn(cur.b)}</b> · ছাত্রী: <b>${bn(cur.g)}</b></div></div><div style="display:flex;align-items:center"><button class="btn" data-a="openXl" style="margin:0;min-height:56px">📥 Excel থেকে শিক্ষার্থী যোগ</button></div></div></div>`;
 }
 function admBrief(){
-  const cy=new Date().getFullYear(),yrs=[cy,cy-1,cy-2,cy-3,cy-4],selYr=String(S.statYr||cy);
-  const L=S.students.filter(s=>String(s.admYear||'')===selYr),b=L.filter(s=>s.gender==='boy').length,g=L.filter(s=>s.gender==='girl').length;
+  const yrs=admYears(),selYr=yrs.includes(String(S.statYr||''))?String(S.statYr):yrs[0];
+  const L=S.students.filter(s=>admYearOf(s)===selYr),b=L.filter(s=>s.gender==='boy').length,g=L.filter(s=>s.gender==='girl').length;
   return`<div class="card"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><h2 style="margin:0">📊 ভর্তি পরিসংখ্যান</h2><div style="font-size:13px;white-space:nowrap;border:1px solid var(--bd);border-radius:8px;padding:6px 10px;background:var(--sf,#f8fafc)">মোট শিক্ষার্থী: <b>${bn(L.length)}</b> · ছাত্র: <b>${bn(b)}</b> · ছাত্রী: <b>${bn(g)}</b></div></div><select data-sel="statYr" style="max-width:150px;margin:0">${yrs.map(y=>`<option value="${y}"${String(y)===selYr?' selected':''}>${bn(y)}</option>`).join('')}</select></div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><button class="btn" data-a="openAdm">➕ নতুন শিক্ষার্থী</button><button class="btn s" data-a="openXl">📥 Excel থেকে শিক্ষার্থী যোগ</button></div></div>`;
 }
 V.students=function(){
