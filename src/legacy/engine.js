@@ -2010,7 +2010,9 @@ function alumniView(){
   extraSub();
   const c=curCls(),L=c?S.students.filter(s=>s.classId===c.id).sort(byRoll):[];
   const A=S.alumni.slice().sort((a,b)=>String(b.passYear).localeCompare(String(a.passYear))||byRoll(a,b));
-  const add=S.isAdmin?`<div class="card noprint" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px"><h2 style="margin:0">➕ অ্যালামনাইতে যোগ</h2><button class="btn" style="margin:0" data-a="alOpen">➕ অ্যালামনাইতে যোগ করুন</button></div>`:'';
+  const sg=L.filter(s=>s.gender==='boy').length,gg=L.filter(s=>s.gender==='girl').length;
+  const sc=(ic,lb,n,cl)=>`<div style="flex:1 1 0;min-width:130px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--bd);border-radius:10px;padding:6px 12px;min-height:56px;background:var(--sf,#f8fafc)"><span style="font-size:22px;line-height:1">${ic}</span><div style="text-align:left;line-height:1.25"><div class="mu" style="font-size:12px">${lb}</div><div style="font-size:18px;font-weight:700;color:${cl}">${bn(n)}</div></div></div>`;
+  const add=`<div class="card noprint" style="display:flex;flex-wrap:wrap;align-items:stretch;gap:8px">${sc('🎓','মোট শিক্ষার্থী',L.length,'#2563eb')}${sc('👦','ছাত্র',sg,'#16a34a')}${sc('👧','ছাত্রী',gg,'#db2777')}</div>`+(S.isAdmin?`<div class="card noprint" style="display:flex;flex-wrap:wrap;justify-content:flex-end"><button class="btn" style="margin:0" data-a="alOpen">➕ অ্যালামনাইতে যোগ করুন</button></div>`:'');
   return add+`<div class="card"><h2>🎓 অ্যালামনাই (${bn(A.length)} জন)</h2>${A.length?`<div class="tw"><table><tr><th>পাশের সাল</th><th class="l">নাম</th><th>শেষ শ্রেণি</th><th>মোবাইল</th>${S.isAdmin?'<th></th>':''}</tr>${A.map(s=>`<tr><td>${bn(esc(s.passYear))}</td><td class="l">${esc(s.name)}</td><td>${esc(s.lastClass)}</td><td>${esc(s.phone||'—')}</td>${S.isAdmin?`<td><button class="btn s" data-a="alBack" data-id="${esc(s.id)}">↩️ ফেরত</button></td>`:''}</tr>`).join('')}</table></div>`:'<p class="mu">এখনো কেউ নেই।</p>'}</div>`;
 }
 document.addEventListener('change',e=>{if(e.target.id==='attDate'){S.attDate=e.target.value;render()}});
