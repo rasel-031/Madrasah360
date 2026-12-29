@@ -29,11 +29,11 @@ const partText=sb=>partKeys(sb).map(k=>PN[k]+' '+bn(sb.parts[k])).join(' + ');
 const normC=c=>{c.subjects=(c.subjects||[]).map(sb=>/[:ঃ：]\s*[\d০-৯.]+\s*$/.test(sb.name)?(p=>({id:sb.id,name:p[0],full:p[1]}))(parseSub(sb.name)):sb);return c};
 const rid=()=>'x'+Math.random().toString(36).slice(2,10);
 const S={classes:[],divisions:[],students:[],marks:{},parts:{},meta:{},tab:'dashboard',academicTab:'classgroups',studentTab:'list',curriculumFilter:'',curriculumEdit:null,optionalGrp:'',optionalStudent:'',optionalFilter:'',cls:'',sub:'',stu:'',edit:null,ask:null,divisionEdit:null,dirty:false,db:null,ready:0};
-const TABS=[['dashboard','📊 ড্যাশবোর্ড'],['list','🧑‍🤝‍🧑 শিক্ষার্থী'],['academic','🎓 একাডেমিক'],['extracurricular','⚽ সহ-পাঠক্রমিক'],['office','🏢 অফিস ব্যবস্থাপনা'],['exam','📝 পরীক্ষা ওভারভিউ'],['examactivity','📋 পরীক্ষা কার্যক্রম'],['resultmanagement','🏆 ফলাফল ব্যবস্থাপনা'],['staff','👥 শিক্ষক / কর্মচারী'],['committee','🏛️ পরিচালনা কমিটি'],['finance','💰 অর্থ ও হিসাব'],['profile','👤 আমার প্রোফাইল']];
+const TABS=[['dashboard','📊 ড্যাশবোর্ড'],['list','🧑‍🤝‍🧑 শিক্ষার্থী'],['academic','🎓 একাডেমিক'],['extracurricular','⚽ সহ-পাঠক্রমিক'],['office','🏢 অফিস ব্যবস্থাপনা'],['formportal','📄 ফরম পোর্টাল'],['exam','📝 পরীক্ষা ওভারভিউ'],['examactivity','📋 পরীক্ষা কার্যক্রম'],['resultmanagement','🏆 ফলাফল ব্যবস্থাপনা'],['staff','👥 শিক্ষক / কর্মচারী'],['committee','🏛️ পরিচালনা কমিটি'],['finance','💰 অর্থ ও হিসাব'],['profile','👤 আমার প্রোফাইল']];
 const RM_TABS={resultmanagement:'🙋 পরীক্ষার্থী হাজিরা',marks:'✏️ নম্বর ইনপুট',pending:'⏳ নম্বর ইনপুট না দেওয়ার তালিকা',result:'🏆 শ্রেণির ফলাফল',single:'🧾 ব্যক্তিগত রেজাল্ট'};
 const EXAM_TABS={routine:'📅 পরীক্ষার রুটিন',hall:'🏫 এক্সাম হল সেটআপ',duty:'🧑‍🏫 কক্ষ পরিদর্শক সেটআপ'};
-const navSub=k=>k!=='examactivity'?'':Object.keys(EXAM_TABS).map(x=>'<button type="button" class="sub'+(S.tab===k&&(S.examTab||'routine')===x?' on':'')+'" data-exam-tab="'+x+'">'+EXAM_TABS[x]+'</button>').join('');
-const NAVG=[['🏫 মূল কার্যক্রম',['dashboard','list','academic','extracurricular','students']],['🧮 মূল্যায়ন',['exam','examactivity','resultmanagement']],['🏢 অফিস ব্যবস্থাপনা',['office']],['🏛️ প্রশাসন ও অর্থ',['staff','committee','finance']]];
+const navSub=()=>'';
+const NAVG=[['🏫 মূল কার্যক্রম',['dashboard','list','academic','extracurricular','students']],['🧮 মূল্যায়ন',['exam','examactivity','resultmanagement']],['🏢 অফিস ব্যবস্থাপনা',['office','formportal']],['🏛️ প্রশাসন ও অর্থ',['staff','committee','finance']]];
 const navHead=(t,i,L)=>{const g=k=>NAVG.find(x=>x[1].includes(k)),c=g(t[0]);return c&&(!i||g(L[i-1][0])!==c)?'<div class="navh">'+c[0]+'</div>':''};
 function grade(p){return p>=80?['A+',5]:p>=70?['A',4]:p>=60?['A-',3.5]:p>=50?['B',3]:p>=40?['C',2]:p>=33?['D',1]:['F',0]}
 function letter(g){return g>=5?'A+':g>=4?'A':g>=3.5?'A-':g>=3?'B':g>=2?'C':g>=1?'D':'F'}
@@ -240,7 +240,23 @@ office(){
   return`<div class="card"><h2>🏢 অফিস ব্যবস্থাপনা</h2><p class="mu">দপ্তর, ডকুমেন্ট, নোটিশ এবং অফিসের দৈনন্দিন কার্যক্রম পরিচালনা করুন।</p><div class="row">
     <button class="btn" data-tab="notice">🔔 নোটিশ</button>
     <button class="btn s" data-tab="routine">📅 রুটিন</button>
+    <button class="btn s" data-tab="formportal">📄 ফরম পোর্টাল</button>
   </div></div>`;
+},
+formportal(){
+  const F=[['admission','📝 ভর্তি ফরম','নতুন শিক্ষার্থীর ভর্তির তথ্য'],['tc','📄 ছাড়পত্র (টি.সি.)','শিক্ষার্থীর ছাড়পত্র'],['cert','🎓 প্রশংসাপত্র','মেধা ও ভালো ফলাফলের সনদ'],['info','🗂️ শিক্ষার্থীর তথ্য ফরম','শিক্ষার্থীর পূর্ণ তথ্য সংগ্রহ'],['att','🗓️ উপস্থিতি তালিকা','দৈনিক শ্রেণি উপস্থিতি শীট']];
+  const cur=F.find(f=>f.id===S.fpf);
+  if(!cur)return`<div class="card"><h2>📄 ফরম পোর্টাল</h2><p class="mu">অফিসের দরকারি ফরম বাছুন। ফরম খুলে প্রিন্ট বা PDF করে নিতে পারবেন।</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px">${F.map(f=>`<button class="btn s" data-a="fpPick" data-id="${f[0]}" style="text-align:left;margin:0;padding:12px"><b>${f[1]}</b><div class="mu" style="font-size:13px;margin-top:2px">${f[2]}</div></button>`).join('')}</div></div>`;
+  const top=t=>`<div style="text-align:center;margin-bottom:12px"><div style="font-size:20px;font-weight:700">দাসপাড়া আলিম মাদ্রাসা</div><div>মান্দা, নওগাঁ</div><div style="font-size:17px;font-weight:700;margin-top:6px">${t}</div></div>`;
+  const row=(l,l2='')=>`<tr><th class="l" style="width:25%">${l}</th><td class="l" style="height:34px">&nbsp;</td>${l2?`<th class="l" style="width:25%">${l2}</th><td class="l">&nbsp;</td>`:''}</tr>`;
+  const sign=labels=>`<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px 16px;margin-top:44px">${labels.map(l=>`<div style="border-top:1px solid var(--tx);padding-top:4px;min-width:160px;text-align:center">${l}</div>`).join('')}</div>`;
+  let body='';
+  if(cur.id==='admission')body=top('ভর্তি ফরম')+`<div class="tw"><table>${row('শিক্ষার্থীর নাম','রোল নং')}${row('পিতার নাম','মাতার নাম')}${row('জন্ম তারিখ','ধর্ম')}${row('শ্রেণি','বিভাগ')}${row('ঠিকানা','মোবাইল')}${row('অভিভাবকের নাম','অভিভাবকের মোবাইল')}${row('পূর্ববর্তী প্রতিষ্ঠান','পূর্ববর্তী ফলাফল')}</table></div>`+sign(['অভিভাবকের স্বাক্ষর','শ্রেণি শিক্ষকের স্বাক্ষর','অধ্যক্ষের স্বাক্ষর ও সিল']);
+  else if(cur.id==='tc')body=top('ছাড়পত্র (টি.সি.)')+`<div class="tw"><table>${row('শিক্ষার্থীর নাম','শ্রেণি')}${row('পিতার নাম','মাতার নাম')}${row('রোল নং','জন্ম তারিখ')}${row('ভর্তির তারিখ','ছাড়পত্রের তারিখ')}${row('শিক্ষাবর্ষ','বিভাগ')}</table></div><p style="margin:14px 0;line-height:1.9">এতদ্বারা প্রত্যয়ন করা যাচ্ছে যে, উপরে উল্লিখিত শিক্ষার্থী এই মাদ্রাসার একজন নিয়মিত শিক্ষার্থী ছিল। তার আচরণ সন্তোষজনক এবং মাদ্রাসার কোনো পাওনা বাকি নেই। এই মর্মে তাকে ছাড়পত্র দেওয়া হলো।</p>`+sign(['শ্রেণি শিক্ষকের স্বাক্ষর','অধ্যক্ষের স্বাক্ষর ও সিল']);
+  else if(cur.id==='cert')body=top('প্রশংসাপত্র')+`<div class="tw"><table>${row('শিক্ষার্থীর নাম','শ্রেণি')}${row('পিতার নাম','মাতার নাম')}${row('রোল নং','শিক্ষাবর্ষ')}${row('বিভাগ','ফলাফল')}</table></div><p style="margin:14px 0;line-height:1.9">এতদ্বারা প্রত্যয়ন করা যাচ্ছে যে, উপরে উল্লিখিত শিক্ষার্থী এই মাদ্রাসায় অধ্যায়নকালে মেধা, নিয়মানুবর্তিতা ও সদাচরণে ভালো ফলাফল করেছে। তার ভবিষ্যৎ জীবন উজ্জ্বল হোক।</p>`+sign(['শ্রেণি শিক্ষকের স্বাক্ষর','অধ্যক্ষের স্বাক্ষর ও সিল']);
+  else if(cur.id==='info')body=top('শিক্ষার্থীর তথ্য ফরম')+`<div class="tw"><table>${row('শিক্ষার্থীর নাম','রোল নং')}${row('পিতার নাম','মাতার নাম')}${row('জন্ম তারিখ','রক্তের গ্রুপ')}${row('জন্ম নিবন্ধন নং','শ্রেণি')}${row('বিভাগ','ধর্ম')}${row('গ্রাম / ডাকঘর','উপজেলা')}${row('জেলা','মোবাইল')}${row('অভিভাবকের নাম','অভিভাবকের মোবাইল')}</table></div>`+sign(['অভিভাবকের স্বাক্ষর','শ্রেণি শিক্ষকের স্বাক্ষর']);
+  else body=top('শ্রেণি উপস্থিতি তালিকা')+`<div class="row"><div><label>শ্রেণি</label><input></div><div><label>তারিখ</label><input></div></div><div class="tw"><table><tr><th>ক্রমিক</th><th>রোল নং</th><th class="l">শিক্ষার্থীর নাম</th><th>উপস্থিত</th><th>মন্তব্য</th></tr>${Array.from({length:20},(_,i)=>`<tr><td>${bn(i+1)}</td><td style="height:26px"></td><td class="l"></td><td></td><td></td></tr>`).join('')}</table></div>`+sign(['শ্রেণি শিক্ষকের স্বাক্ষর','অধ্যক্ষের স্বাক্ষর']);
+  return`<div class="card noprint" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn s" data-a="fpPick" data-id="" style="margin:0">⬅️ সব ফরম</button><button class="btn" data-a="print" style="margin:0">🖨️ প্রিন্ট / PDF</button></div><div class="card">${body}</div>`;
 },
 exam(){
   return`<div class="card"><h2>📝 পরীক্ষা ওভারভিউ</h2><p class="mu">পরীক্ষা সংক্রান্ত ফলাফল ও পরীক্ষার তথ্য পরিচালনা করুন।</p><div class="row">
@@ -1121,7 +1137,7 @@ function render(){
       const tabNames={
         academic:'একাডেমিক',list:'শিক্ষার্থী',extracurricular:'সহ-পাঠক্রমিক',
         classgroups:'শ্রেণি ও বিভাগ',curriculum:'কারিকুলাম ও বিষয়',
-        office:'অফিস ব্যবস্থাপনা',exam:'পরীক্ষা ওভারভিউ',examactivity:'পরীক্ষা কার্যক্রম',
+        office:'অফিস ব্যবস্থাপনা',formportal:'ফরম পোর্টাল',exam:'পরীক্ষা ওভারভিউ',examactivity:'পরীক্ষা কার্যক্রম',
         resultmanagement:'ফলাফল ব্যবস্থাপনা',staff:'শিক্ষক / কর্মচারী',
         committee:'পরিচালনা কমিটি',finance:'অর্থ ও হিসাব',notice:'নোটিশ',
         profile:'প্রোফাইল',admin:'সেটিংস',
@@ -1296,6 +1312,7 @@ document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,id=b.dataset.id;
   try{
+  if(a==='fpPick'){S.fpf=id||'';render();return}
   if(a==='openCurriculumModal'){openCurriculumModal();return}
   if(a==='editCurriculum'){openCurriculumModal(b.dataset.cid,b.dataset.sid);return}
 if(a==='selectCurriculumClass'){S.curriculumFilter=b.dataset.id;render();return}
