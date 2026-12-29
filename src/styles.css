@@ -167,6 +167,8 @@ td input{width:90px;text-align:center;padding:5px}
 .cfo.stu .stu-hb .btn{margin:0;border-radius:8px;min-height:34px;padding:6px 12px;font-size:13px;font-weight:700;background:var(--card);color:var(--bad);border:1.5px solid var(--bad);box-shadow:0 4px 12px -8px color-mix(in srgb,var(--bad) 65%,transparent);transition:background .15s,color .15s,border-color .15s,transform .12s}
 .cfo.stu .stu-hb .btn:hover{background:var(--bad);color:#fff;border-color:var(--bad);filter:none;transform:translateY(-1px)}
 .cfo.stu .stu-hb .btn:active{transform:scale(.97)}
+.cfo.stu .stu-hb .btn.stu-pdf{background:var(--ac);color:#fff;border-color:var(--ac);box-shadow:0 4px 12px -8px color-mix(in srgb,var(--ac) 70%,transparent)}
+.cfo.stu .stu-hb .btn.stu-pdf:hover{background:color-mix(in srgb,var(--ac) 88%,#000);color:#fff;border-color:color-mix(in srgb,var(--ac) 88%,#000);filter:none;transform:translateY(-1px)}
 .cfo.stu .stu-bd{overflow:auto;max-height:70vh;padding:14px 16px}
 .adm-x{position:sticky;top:0;z-index:3;display:flex;justify-content:flex-end;margin:-12px -8px 2px 0}
 .adm-x .btn{margin:0;border-radius:4px;min-height:34px;padding:6px 14px;font-size:14px}

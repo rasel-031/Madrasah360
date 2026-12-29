@@ -1922,11 +1922,10 @@ function openStuView(s){
   document.querySelectorAll('.cfo.stu').forEach(x=>x.remove());
   const o=document.createElement('div');o.className='cfo stu';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
   const R=stuInfoRows(s),c=S.classes.find(x=>x.id===s.classId);
-  o.innerHTML=`<div class="cfb stu-box"><div class="stu-hd"><div class="stu-hl"><div class="stu-ava">👤</div><div><div class="stu-nm">${esc(s.name||'—')}</div><div class="stu-sub">রোল: ${bn(s.roll||'')||'—'} | শ্রেণি: ${c?esc(c.name):'—'}</div></div></div><div class="stu-hb noprint"><button type="button" class="btn s xl-close" id="stuViewPdf">📄 PDF সেভ করুন</button><button type="button" class="btn s xl-close" id="stuViewX">✖️ বন্ধ করুন</button></div></div><div class="stu-bd"><div class="tw"><table>${R.map(r=>`<tr><th class="l">${r[0]}</th><td class="l">${esc(r[1])}</td></tr>`).join('')}</table></div><div class="cfa noprint" style="margin-top:12px"><button type="button" class="btn s" id="stuViewPr">🖨️ প্রিন্ট করুন</button></div></div></div>`;
+  o.innerHTML=`<div class="cfb stu-box"><div class="stu-hd"><div class="stu-hl"><div class="stu-ava">👤</div><div><div class="stu-nm">${esc(s.name||'—')}</div><div class="stu-sub">রোল: ${bn(s.roll||'')||'—'} | শ্রেণি: ${c?esc(c.name):'—'}</div></div></div><div class="stu-hb noprint"><button type="button" class="btn s stu-pdf" id="stuViewPdf">📄 PDF সেভ করুন</button><button type="button" class="btn s xl-close" id="stuViewX">✖️ বন্ধ করুন</button></div></div><div class="stu-bd"><div class="tw"><table>${R.map(r=>`<tr><th class="l">${r[0]}</th><td class="l">${esc(r[1])}</td></tr>`). join('')}</table></div></div></div>`;
   document.body.appendChild(o);
   o.querySelector('#stuViewX').addEventListener('click',()=>o.remove());
   o.querySelector('#stuViewPdf').addEventListener('click',()=>stuInfoPdf(s));
-  o.querySelector('#stuViewPr').addEventListener('click',()=>{const ap=()=>document.body.classList.remove('stuprint');window.addEventListener('afterprint',ap,{once:true});document.body.classList.add('stuprint');window.print();});
 }
 async function stuInfoPdf(s){
   let dl=null;try{dl=await claude.use('downloads')}catch(e){}
