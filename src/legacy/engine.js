@@ -29,7 +29,7 @@ const partText=sb=>partKeys(sb).map(k=>PN[k]+' '+bn(sb.parts[k])).join(' + ');
 const normC=c=>{c.subjects=(c.subjects||[]).map(sb=>/[:ঃ：]\s*[\d০-৯.]+\s*$/.test(sb.name)?(p=>({id:sb.id,name:p[0],full:p[1]}))(parseSub(sb.name)):sb);return c};
 const rid=()=>'x'+Math.random().toString(36).slice(2,10);
 const S={classes:[],divisions:[],students:[],marks:{},parts:{},meta:{},tab:'dashboard',academicTab:'classgroups',studentTab:'list',curriculumFilter:'',curriculumEdit:null,optionalGrp:'',optionalStudent:'',optionalFilter:'',cls:'',sub:'',stu:'',edit:null,ask:null,divisionEdit:null,dirty:false,db:null,ready:0,rcCls:''};
-const TABS=[['dashboard','📊 ড্যাশবোর্ড'],['list','🧑‍🤝‍🧑 শিক্ষার্থী'],['academic','🎓 একাডেমিক'],['extracurricular','⚽ সহ-পাঠক্রমিক'],['office','🏢 অফিস ব্যবস্থাপনা'],['formportal','📄 ফরম পোর্টাল'],['exam','📝 পরীক্ষা ওভারভিউ'],['examactivity','📋 পরীক্ষা কার্যক্রম'],['resultmanagement','🏆 ফলাফল ব্যবস্থাপনা'],['staff','👥 শিক্ষক / কর্মচারী'],['committee','🏛️ পরিচালনা কমিটি'],['finance','💰 অর্থ ও হিসাব'],['profile','👤 আমার প্রোফাইল']];
+const TABS=[['dashboard','📊 ড্যাশবোর্ড'],['list','🧑‍🤝‍🧑 শিক্ষার্থী'],['academic','🎓 একাডেমিক ব্যবস্থাপনা'],['extracurricular','⚽ সহ-পাঠক্রমিক'],['office','🏢 অফিস ব্যবস্থাপনা'],['formportal','📄 ফরম পোর্টাল'],['exam','📝 পরীক্ষা ওভারভিউ'],['examactivity','📋 পরীক্ষা কার্যক্রম'],['resultmanagement','🏆 ফলাফল ব্যবস্থাপনা'],['staff','👥 শিক্ষক / কর্মচারী'],['committee','🏛️ পরিচালনা কমিটি'],['finance','💰 অর্থ ও হিসাব'],['profile','👤 আমার প্রোফাইল']];
 const RM_TABS={resultmanagement:'🙋 পরীক্ষার্থী হাজিরা',marks:'✏️ নম্বর ইনপুট',pending:'⏳ নম্বর ইনপুট না দেওয়ার তালিকা',result:'🏆 শ্রেণির ফলাফল',single:'🧾 ব্যক্তিগত রেজাল্ট'};
 const EXAM_TABS={routine:'📅 পরীক্ষার রুটিন',hall:'🏫 এক্সাম হল সেটআপ',duty:'🧑‍🏫 কক্ষ পরিদর্শক সেটআপ'};
 const navSub=()=>'';
@@ -230,7 +230,7 @@ academic(){
     <div class="card"><h2>📋 শ্রেণি তালিকা</h2>${S.classes.length?S.classes.map(x=>`<div class="row crow" style="align-items:center;border-top:1px solid var(--bd);padding:10px 0"><div><b>${esc(x.name)}</b></div><div class="cacts"><button class="btn s t" data-a="editClass" data-id="${esc(x.id)}">✏️ আপডেট</button><button class="btn d" data-a="delClass" data-id="${esc(x.id)}">🗑️ মুছুন</button></div></div>`).join(''):'<p class="mu">এখনও কোনো শ্রেণি যোগ করা হয়নি।</p>'}</div>
     <div class="card"><h2>📋 বিভাগ তালিকা</h2>${S.divisions.length?S.divisions.map(x=>`<div class="row crow" style="align-items:center;border-top:1px solid var(--bd);padding:10px 0"><div><b>${esc(x.name)}</b></div><div class="cacts"><button class="btn s t" data-a="editDivision" data-id="${esc(x.id)}">✏️ আপডেট</button><button class="btn d" data-a="deleteDivision" data-id="${esc(x.id)}">🗑️ মুছুন</button></div></div>`).join(''):'<p class="mu">এখনও কোনো বিভাগ যোগ করা হয়নি।</p>'}</div>`;
   }
-  return`<div class="card"><h2>🎓 একাডেমিক</h2><div class="academic-tabs" role="tablist">${subtab('classgroups')}${subtab('curriculum')}${subtab('optional')}</div></div>${content}`;
+  return`<div class="card"><h2>🎓 একাডেমিক ব্যবস্থাপনা</h2><div class="academic-tabs" role="tablist">${subtab('classgroups')}${subtab('curriculum')}${subtab('optional')}</div></div>${content}`;
 },
 extracurricular(){
   return`<div class="card"><h2>⚽ সহ-পাঠক্রমিক</h2><p class="mu">ক্রীড়া, সাংস্কৃতিক ও স্কাউটসহ শিক্ষার্থীর অতিরিক্ত কার্যক্রমের তথ্য এখানে পরিচালনা করা হবে।</p><div class="row">
@@ -1279,7 +1279,7 @@ function render(){
       path=[['dashboard','ড্যাশবোর্ড']];
     }else{
       const tabNames={
-        academic:'একাডেমিক',list:'শিক্ষার্থী ব্যবস্থাপনা',extracurricular:'সহ-পাঠক্রমিক',
+        academic:'একাডেমিক ব্যবস্থাপনা',list:'শিক্ষার্থী ব্যবস্থাপনা',extracurricular:'সহ-পাঠক্রমিক',
         classgroups:'শ্রেণি ও বিভাগ',curriculum:'কারিকুলাম ও বিষয়',
         office:'অফিস ব্যবস্থাপনা',formportal:'ফরম পোর্টাল',exam:'পরীক্ষা ওভারভিউ',examactivity:'পরীক্ষা কার্যক্রম',
         resultmanagement:'ফলাফল ব্যবস্থাপনা',staff:'শিক্ষক / কর্মচারী',
