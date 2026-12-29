@@ -644,7 +644,7 @@ function recentStu(){
 function closeModal(){document.querySelectorAll('.cfo.adm,.cfo.xlm').forEach(x=>x.remove());openModalName='';}
 function reopenModal(){if(openModalName==='adm')openAdmModal();else if(openModalName==='xlm')openXlModal();}
 function openAdmModal(){
-  const c=curCls();if(!c)return;
+  const c=curCls()||S.classes[0];if(!c)return;if(S.cls!==c.id)S.cls=c.id;
   document.querySelectorAll('.cfo.adm').forEach(x=>x.remove());openModalName='adm';
   const o=document.createElement('div');
   o.className='cfo noprint adm';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
@@ -656,7 +656,7 @@ function openAdmModal(){
   const f=o.querySelector('#sn');if(f)f.focus();
 }
 function openXlModal(){
-  const c=curCls();if(!c)return;
+  const c=curCls()||S.classes[0];if(!c)return;if(S.cls!==c.id)S.cls=c.id;
   document.querySelectorAll('.cfo.xlm').forEach(x=>x.remove());openModalName='xlm';
   const o=document.createElement('div');
   o.className='cfo noprint xlm';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
@@ -709,9 +709,14 @@ async function xlSave(blob,name){
   let dl=null;try{dl=await claude.use('downloads')}catch(e){}
   if(dl){try{await dl.save({filename:name,data:blob});return}catch(e){}}
   const u=URL.createObjectURL(blob),an=document.createElement('a');an.href=u;an.download=name;document.body.appendChild(an);an.click();setTimeout(()=>{an.remove();URL.revokeObjectURL(u)},4000)}
+function admStats(){
+  const cy=new Date().getFullYear(),yrs=[cy,cy-1,cy-2,cy-3,cy-4],selYr=String(S.statYr||cy);
+  const rows=yrs.map(y=>{const L=S.students.filter(s=>String(s.admYear||'')===String(y));return{y,n:L.length,b:L.filter(s=>s.gender==='boy').length,g:L.filter(s=>s.gender==='girl').length,sel:String(y)===selYr}});
+  return`<div><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><h2 style="margin:0">📊 ভর্তি পরিসংখ্যান (শেষ ৫ বছর)</h2><select data-sel="statYr" style="max-width:150px;margin:0">${yrs.map(y=>`<option value="${y}"${String(y)===selYr?' selected':''}>${bn(y)}</option>`).join('')}</select></div><div class="tw"><table><tr><th>বছর</th><th>মোট শিক্ষার্থী</th><th>ছাত্র</th><th>ছাত্রী</th></tr>${rows.map(r=>`<tr${r.sel?' style="background:var(--sf,#eef6ff);font-weight:700"':''}><td>${bn(r.y)}${r.sel?' ✅':''}</td><td>${bn(r.n)}</td><td>${bn(r.b)}</td><td>${bn(r.g)}</td></tr>`).join('')}</table></div></div>`;
+}
 V.students=function(){
   if(!S.classes.length)return empty('আগে "শ্রেণি ও বিষয়" ট্যাবে শ্রেণি যোগ করুন।');
-  return`<div class="card">${clsSel()}<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><button class="btn" data-a="openAdm">➕ নতুন ভর্তি</button><button class="btn" data-a="openXl">📥 Excel থেকে শিক্ষার্থী যোগ</button></div></div><div class="card">${recentStu()}</div>`;
+  return`<div class="card"><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn" data-a="openAdm">➕ নতুন ভর্তি</button><button class="btn" data-a="openXl">📥 Excel থেকে শিক্ষার্থী যোগ</button></div></div><div class="card">${admStats()}</div><div class="card">${recentStu()}</div>`;
 };
 V.list=function(){
   const labels={enrollment:'📝 ভর্তি ও নিবন্ধন',list:'📋 শিক্ষার্থী প্রোফাইল ও তালিকা',attendance:'✅ শিক্ষার্থী উপস্থিতি',promo:'⬆️ শ্রেণি উন্নীতকরণ'+(promoDue()?' 🔔':''),alumni:'🎓 অ্যালামনাই'};
