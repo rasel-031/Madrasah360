@@ -619,7 +619,7 @@ function xlPv(){
 function xlRefresh(){const p=$('#xlpv');if(p)p.innerHTML=xlPv()}
 function xlForm(){
   const c=curCls();if(!c)return'';
-  return`<p class="mu" style="margin-top:0">ফাইলের সব শিক্ষার্থী যোগ হবে <b>${esc(c.name)}</b> শ্রেণিতে। প্রথম সারিতে কলামের নাম লিখুন (রোল ও শিক্ষার্থীর নাম আবশ্যক; পিতার নাম, মাতার নাম, অভিভাবকের নাম, ঠিকানা, মোবাইল, জন্ম তারিখ, জন্ম নিবন্ধন নম্বর, লিঙ্গ (বালক / বালিকা / অন্যান্য) ঐচ্ছিক)।${isG(c)?' এই শ্রেণির জন্য "বিভাগ" (বিজ্ঞান/মানবিক) ও "৪র্থ বিষয়" কলামও দিন।':''} যে রোল এই শ্রেণিতে আগে থেকে আছে সেটি বাদ যাবে।</p><div class="row"><div><label>ফাইল বাছাই (.xlsx / .csv)</label><input type="file" id="xlf" accept=".xlsx,.csv"${S.isAdmin?'':' disabled'}></div></div><div style="margin-top:4px"><button class="btn s" data-a="xlTpl">⬇️ নমুনা ফাইল (CSV)</button></div><div id="xlpv">${xlPv()}</div>`}
+  return`<p class="mu" style="margin-top:0">ফাইলের সব শিক্ষার্থী যোগ হবে <b>${esc(c.name)}</b> শ্রেণিতে। যে রোল এই শ্রেণিতে আগে থেকে আছে সেটি বাদ যাবে।</p><div class="row"><div><label>ফাইল বাছাই (.xlsx / .csv)</label><input type="file" id="xlf" accept=".xlsx,.csv"${S.isAdmin?'':' disabled'}></div></div><div style="margin-top:4px"><button class="btn s" data-a="xlTpl">⬇️ নমুনা ফাইল (CSV)</button></div><div id="xlpv">${xlPv()}</div>`}
 /* ---- ভর্তি: ইউনিক আইডি, প্রোফাইল % ও সাম্প্রতিক ভর্তিকৃত শিক্ষার্থী ---- */
 let openModalName='';
 const clsNameOf=id=>{const c=S.classes.find(x=>x.id===id);return c?c.name:'—'};
@@ -1758,7 +1758,7 @@ if(a==='selectCurriculumClass'){S.curriculumFilter=b.dataset.id;render();return}
     await xlSave(xlBuild(H,R),'students-class-'+clsTag(c)+(lg?'-'+lg:'')+'.xlsx');toast('Excel ফাইল সেভ হয়েছে।');return}
   if(a==='pgGo'){const T=pgTable();if(!T)return;S.pgm=S.pgm||{};const key=[S.tab,S.cls,S.sub,S.pf,S.pto,S.lg,S.lgn,S.rl,S.stq,S.rg].join('|');S.pgm[key]=Math.max(1,+b.dataset.p||1);applyPager();const w=document.querySelector('.pgr');if(w&&w.getBoundingClientRect().top<0)w.scrollIntoView({block:'center'});return}
   if(a==='xlTpl'){
-    const c=curCls(),H=['রোল','শিক্ষার্থীর নাম','পিতার নাম','মাতার নাম','অভিভাবকের নাম','ঠিকানা / গ্রামের নাম','অভিভাবকের মোবাইল নম্বর','জন্ম তারিখ (দিন/মাস/বছর)','জন্ম নিবন্ধন নম্বর','লিঙ্গ'].concat(c&&isG(c)?['বিভাগ','৪র্থ বিষয়']:[]);
+    const H=['শ্রেণি','বিভাগ','শিক্ষার্থীর নাম','রোল','লিঙ্গ','ভর্তির বছর','জন্ম তারিখ','জন্ম নিবন্ধন নম্বর','পিতার নাম','মাতার নাম','অভিভাবকের নাম','মোবাইল নম্বর','ঠিকানা / গ্রামের নাম'];
     const blob=new Blob(['﻿'+H.join(',')+'\r\n'],{type:'text/csv;charset=utf-8'});
     let dl=null;try{dl=await claude.use('downloads')}catch(e){}
     if(dl){try{await dl.save({filename:'students-template.csv',data:blob});return}catch(e){}}
