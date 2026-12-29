@@ -219,7 +219,7 @@ academic(){
       </div>
       <textarea id="cs" style="display:none"></textarea><textarea id="csS" style="display:none"></textarea><textarea id="csH" style="display:none"></textarea>
       <div id="cmsg" role="status" style="min-height:22px;margin-top:6px;font-weight:600"></div>
-      <button class="btn" data-a="saveClass">💾 সংরক্ষণ</button>${c?' <button class="btn s" data-a="cancelEdit">✖️ বাতিল</button>':''}
+      <button class="btn" data-a="saveClass">💾 শ্রেণি সংরক্ষণ</button>${c?' <button class="btn s" data-a="cancelEdit">✖️ বাতিল</button>':''}
     </div>
     <div class="card"><h2>${de?'✏️ বিভাগ আপডেট':'➕ বিভাগ যোগ করুন'}</h2>
       <div class="row"><div><label>বিভাগের নাম *</label><input id="divisionName" value="${esc(de?.name||'')}" placeholder="যেমন: বিজ্ঞান"></div></div>
