@@ -314,8 +314,6 @@ exam(){
   return`<div class="card fp-list-page"><div class="fp-list-hd"><h2>📝 পরীক্ষা ওভারভিউ</h2><p class="mu">পরীক্ষা সংক্রান্ত রিপোর্ট দেখুন।</p></div>
   <div class="dash-grid" style="margin:12px 0">
     <button type="button" class="dash-stat"><span class="dash-ic">✅</span><b class="dash-num">${bn(total)}</b><span class="dash-lbl">মোট পরীক্ষার্থী</span></button>
-    <button type="button" class="dash-stat"><span class="dash-ic">🟢</span><b class="dash-num">${bn(pres)}</b><span class="dash-lbl">উপস্থিত</span></button>
-    <button type="button" class="dash-stat"><span class="dash-ic">🔴</span><b class="dash-num">${bn(abs)}</b><span class="dash-lbl">অনুপস্থিত</span></button>
   </div></div>`;
 },
 examactivity(){
