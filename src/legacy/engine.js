@@ -190,7 +190,7 @@ dashboard(){
       <span class="dash-pill girl">কর্মচারী<b>${bn(workers)}</b></span>
     </span>
   </button>`;
-  const clsStat=`<button type="button" data-tab="classes" class="dash-stat dash-stu dash-cls">
+  const clsStat=`<button type="button" data-tab="academic" class="dash-stat dash-stu dash-cls">
     <span class="dash-top"><span class="dash-ic">🎓</span><span class="dash-lbl">শ্রেণি ও বিভাগ</span></span>
     <b class="dash-num"><small>মোট-</small>${bn(S.classes.length)}</b>
     <span class="dash-split">
@@ -204,7 +204,7 @@ dashboard(){
   <div class="card" style="border:0;box-shadow:none;padding:0;background:transparent"><p class="mu">মাদ্রাসা ব্যবস্থাপনার সারসংক্ষেপ</p><div class="dash-grid">${statCards}</div></div>
   ${S.classes.length?`<div class="card">${admStats()}</div>`:''}
   <div class="card"><h2>⚡ দ্রুত কার্যক্রম</h2><div class="row">
-    ${S.isAdmin?'<button class="btn" data-tab="students">➕ নতুন শিক্ষার্থী</button><button class="btn s" data-tab="classes">📚 শ্রেণি ও বিষয়</button>':''}
+    ${S.isAdmin?'<button class="btn" data-tab="students">➕ নতুন শিক্ষার্থী</button><button class="btn s" data-tab="academic">📚 শ্রেণি ও বিষয়</button>':''}
     <button class="btn s" data-tab="marks">✏️ নম্বর ইনপুট</button>
     <button class="btn s" data-tab="result">🏆 শ্রেণির ফলাফল</button>
     <button class="btn s" data-tab="routine">📅 পরীক্ষার রুটিন</button>
