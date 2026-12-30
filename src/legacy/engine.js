@@ -31,6 +31,7 @@ const rid=()=>'x'+Math.random().toString(36).slice(2,10);
 const S={classes:[],divisions:[],students:[],marks:{},parts:{},meta:{},tab:'dashboard',academicTab:'classgroups',studentTab:'list',curriculumFilter:'',curriculumEdit:null,optionalGrp:'',optionalStudent:'',optionalFilter:'',optionalCls:'',extraTab:'',cls:'',sub:'',stu:'',edit:null,ask:null,divisionEdit:null,dirty:false,db:null,ready:0,rcCls:''};
 const TABS=[['dashboard','📊 ড্যাশবোর্ড'],['list','🧑‍🤝‍🧑 শিক্ষার্থী'],['academic','🎓 একাডেমিক'],['extracurricular','⚽ সহ-পাঠক্রমিক'],['office','🏢 অফিস ব্যবস্থাপনা'],['formportal','📄 ফরম পোর্টাল'],['exam','📝 পরীক্ষা ওভারভিউ'],['examactivity','📋 পরীক্ষা কার্যক্রম'],['resultmanagement','🏆 ফলাফল ব্যবস্থাপনা'],['staff','👥 শিক্ষক / কর্মচারী'],['committee','🏛️ পরিচালনা কমিটি'],['finance','💰 অর্থ ও হিসাব'],['profile','👤 আমার প্রোফাইল']];
 const EXTRA_G=[{id:'protisthan',ic:'🏛️',t:'প্রতিষ্ঠানের তালিকা',s:'মাদ্রাসার পরিচিতি ও তথ্য'},{id:'grishma',ic:'☀️',t:'গ্রীষ্মকালীন ক্রীড়া',s:'গ্রীষ্মের ক্রীড়া কার্যক্রম'},{id:'shit',ic:'❄️',t:'শীতকালীন ক্রীড়া',s:'শীতের ক্রীড়া কার্যক্রম'},{id:'notun',ic:'🎉',t:'নতুন কুড়ি',s:'নতুন কুড়ি কার্যক্রম'},{id:'onanno',ic:'📌',t:'অন্যান্য',s:'অন্যান্য সহ-পাঠক্রমিক কার্যক্রম'}];
+const FP_F=[{id:'admission',ic:'📝',t:'ভর্তি ফরম',s:'নতুন শিক্ষার্থীর ভর্তির তথ্য'},{id:'tc',ic:'📄',t:'ছাড়পত্র (টি.সি.)',s:'শিক্ষার্থীর ছাড়পত্র'},{id:'cert',ic:'🎓',t:'প্রশংসাপত্র',s:'মেধা ও ভালো ফলাফলের সনদ'},{id:'info',ic:'🗂️',t:'শিক্ষার্থীর তথ্য ফরম',s:'শিক্ষার্থীর পূর্ণ তথ্য সংগ্রহ'},{id:'att',ic:'🗓️',t:'উপস্থিতি তালিকা',s:'দৈনিক শ্রেণি উপস্থিতি শীট'}];
 const RM_TABS={resultmanagement:'🙋 পরীক্ষার্থী হাজিরা',marks:'✏️ নম্বর ইনপুট',pending:'⏳ নম্বর ইনপুট না দেওয়ার তালিকা',result:'🏆 শ্রেণির ফলাফল',single:'🧾 ব্যক্তিগত রেজাল্ট'};
 const EXAM_TABS={routine:'📅 পরীক্ষার রুটিন',hall:'🏫 এক্সাম হল সেটআপ',duty:'🧑‍🏫 কক্ষ পরিদর্শক সেটআপ'};
 const navSub=()=>'';
@@ -251,9 +252,8 @@ office(){
   </div></div>`;
 },
 formportal(){
-  const F=[{id:'admission',ic:'📝',t:'ভর্তি ফরম',s:'নতুন শিক্ষার্থীর ভর্তির তথ্য'},{id:'tc',ic:'📄',t:'ছাড়পত্র (টি.সি.)',s:'শিক্ষার্থীর ছাড়পত্র'},{id:'cert',ic:'🎓',t:'প্রশংসাপত্র',s:'মেধা ও ভালো ফলাফলের সনদ'},{id:'info',ic:'🗂️',t:'শিক্ষার্থীর তথ্য ফরম',s:'শিক্ষার্থীর পূর্ণ তথ্য সংগ্রহ'},{id:'att',ic:'🗓️',t:'উপস্থিতি তালিকা',s:'দৈনিক শ্রেণি উপস্থিতি শীট'}];
-  const cur=F.find(f=>f.id===S.fpf);
-  const cards=`<div class="card${cur?' noprint':''}"><h2>📄 ফরম পোর্টাল</h2><p class="mu">অফিসের দরকারি ফরম বাছুন। ফরম খুলে প্রিন্ট বা PDF করে নিতে পারবেন।</p><div class="fp-cards">${F.map(f=>`<button type="button" class="fp-card${cur&&cur.id===f.id?' active':''}" data-a="fpPick" data-id="${f.id}"><span class="fp-icon">${f.ic}</span><b class="fp-title">${f.t}</b><span class="fp-sub">${f.s}</span></button>`).join('')}</div></div>`;
+  const cur=FP_F.find(f=>f.id===S.fpf);
+  const cards=`<div class="card extra-cards"><h2>📄 ফরম পোর্টাল</h2><p class="mu">অফিসের দরকারি ফরম বাছুন। ফরম খুলে প্রিন্ট বা PDF করে নিতে পারবেন।</p><div class="fp-cards">${FP_F.map(f=>`<button type="button" class="fp-card${cur&&cur.id===f.id?' active':''}" data-a="fpPick" data-id="${f.id}"><span class="fp-icon">${f.ic}</span><b class="fp-title">${f.t}</b><span class="fp-sub">${f.s}</span></button>`).join('')}</div></div>`;
   if(!cur)return cards;
   const top=t=>`<div style="text-align:center;margin-bottom:12px"><div style="font-size:20px;font-weight:700">দাসপাড়া আলিম মাদ্রাসা</div><div>মান্দা, নওগাঁ</div><div style="font-size:17px;font-weight:700;margin-top:6px">${t}</div></div>`;
   const row=(l,l2='')=>`<tr><th class="l" style="width:25%">${l}</th><td class="l" style="height:34px">&nbsp;</td>${l2?`<th class="l" style="width:25%">${l2}</th><td class="l">&nbsp;</td>`:''}</tr>`;
@@ -264,7 +264,7 @@ formportal(){
   else if(cur.id==='cert')body=top('প্রশংসাপত্র')+`<div class="tw"><table>${row('শিক্ষার্থীর নাম','শ্রেণি')}${row('পিতার নাম','মাতার নাম')}${row('রোল নং','শিক্ষাবর্ষ')}${row('বিভাগ','ফলাফল')}</table></div><p style="margin:14px 0;line-height:1.9">এতদ্বারা প্রত্যয়ন করা যাচ্ছে যে, উপরে উল্লিখিত শিক্ষার্থী এই মাদ্রাসায় অধ্যায়নকালে মেধা, নিয়মানুবর্তিতা ও সদাচরণে ভালো ফলাফল করেছে। তার ভবিষ্যৎ জীবন উজ্জ্বল হোক।</p>`+sign(['শ্রেণি শিক্ষকের স্বাক্ষর','অধ্যক্ষের স্বাক্ষর ও সিল']);
   else if(cur.id==='info')body=top('শিক্ষার্থীর তথ্য ফরম')+`<div class="tw"><table>${row('শিক্ষার্থীর নাম','রোল নং')}${row('পিতার নাম','মাতার নাম')}${row('জন্ম তারিখ','রক্তের গ্রুপ')}${row('জন্ম নিবন্ধন নং','শ্রেণি')}${row('বিভাগ','ধর্ম')}${row('গ্রাম / ডাকঘর','উপজেলা')}${row('জেলা','মোবাইল')}${row('অভিভাবকের নাম','অভিভাবকের মোবাইল')}</table></div>`+sign(['অভিভাবকের স্বাক্ষর','শ্রেণি শিক্ষকের স্বাক্ষর']);
   else body=top('শ্রেণি উপস্থিতি তালিকা')+`<div class="row"><div><label>শ্রেণি</label><input></div><div><label>তারিখ</label><input></div></div><div class="tw"><table><tr><th>ক্রমিক</th><th>রোল নং</th><th class="l">শিক্ষার্থীর নাম</th><th>উপস্থিত</th><th>মন্তব্য</th></tr>${Array.from({length:20},(_,i)=>`<tr><td>${bn(i+1)}</td><td style="height:26px"></td><td class="l"></td><td></td><td></td></tr>`).join('')}</table></div>`+sign(['শ্রেণি শিক্ষকের স্বাক্ষর','অধ্যক্ষের স্বাক্ষর']);
-  return cards+`<div class="card noprint" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn" data-a="print" style="margin:0">🖨️ প্রিন্ট / PDF</button></div><div class="card">${body}</div>`;
+  return`<div class="card extra-hd noprint"><h2>${cur.ic} ফরম পোর্টাল <span style="color:var(--mu)">›</span> ${cur.t}</h2><button type="button" class="btn s" data-a="extraBack">⬅️ পিছনে</button></div><div class="card noprint" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn" data-a="print" style="margin:0">🖨️ প্রিন্ট / PDF</button></div><div class="card">${body}</div>`;
 },
 exam(){
   return`<div class="card"><h2>📝 পরীক্ষা ওভারভিউ</h2><p class="mu">পরীক্ষা সংক্রান্ত ফলাফল ও পরীক্ষার তথ্য পরিচালনা করুন।</p><div class="row">
@@ -1299,6 +1299,7 @@ function render(){
       };
       path=[['dashboard','ড্যাশবোর্ড'],[S.tab,tabNames[S.tab]||'বর্তমান পেজ']];
       if(S.tab==='extracurricular'){const eg=EXTRA_G.find(g=>g.id===S.extraTab);if(eg)path.push(['extracurricular',eg.t]);}
+      if(S.tab==='formportal'){const ff=FP_F.find(f=>f.id===S.fpf);if(ff)path.push(['formportal',ff.t]);}
     }
     breadcrumb.innerHTML=path.map(([tab,label],i)=>{
       const last=i===path.length-1;
@@ -1464,8 +1465,8 @@ document.addEventListener('click',async e=>{
   if(academicTab){S.tab='academic';S.academicTab=academicTab.dataset.academicTab;render();return}
   const extraTab=e.target.closest('[data-extra-tab]');
   if(extraTab){S.tab='extracurricular';S.extraTab=extraTab.dataset.extraTab;render();return}
-  if(e.target.closest('[data-a="extraBack"]')){S.extraTab='';render();return}
-  const tb=e.target.closest('[data-tab]');if(tb){S.tab=tb.dataset.tab;if(tb.dataset.tab==='extracurricular')S.extraTab='';S.ask=null;S.stmsg='';S.es=null;S.mask=0;S.cmsg='';S.edit=null;render();return}
+  if(e.target.closest('[data-a="extraBack"]')){S.extraTab='';S.fpf='';render();return}
+  const tb=e.target.closest('[data-tab]');if(tb){S.tab=tb.dataset.tab;if(tb.dataset.tab==='extracurricular')S.extraTab='';if(tb.dataset.tab==='formportal')S.fpf='';S.ask=null;S.stmsg='';S.es=null;S.mask=0;S.cmsg='';S.edit=null;render();return}
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,id=b.dataset.id;
   try{
