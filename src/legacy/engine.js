@@ -314,7 +314,7 @@ exam(){
   return`<div class="card fp-list-page"><div class="fp-list-hd"><h2>📝 পরীক্ষা ওভারভিউ</h2><p class="mu">পরীক্ষা সংক্রান্ত রিপোর্ট দেখুন।</p></div>
   <div class="dash-grid" style="margin:12px 0">
     <button type="button" class="dash-stat dash-stu">
-      <span class="dash-top"><span class="dash-ic">✅</span><span class="dash-lbl">মোট পরীক্ষার্থী</span></span>
+      <span class="dash-top"><span class="dash-ic">📋</span><span class="dash-lbl">পরীক্ষার্থী উপস্থিতি</span></span>
       <b class="dash-num"><small>মোট-</small>${bn(total)}</b>
       <span class="dash-split">
         <span class="dash-pill boy">উপস্থিত<b>${bn(pres)}</b></span>
