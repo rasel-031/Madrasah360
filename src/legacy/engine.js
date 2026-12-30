@@ -1317,10 +1317,7 @@ function render(){
   $('#app').innerHTML=resultTabsBar()+V[S.tab]();
   if(S.tab==='admin'||S.tab==='staff')applyUq();
   applyPager();
-  equalizeStuTabs();
 }
-function equalizeStuTabs(){const w=$('#app .stu-tabs');if(!w)return;const bs=[...w.querySelectorAll('button')];if(!bs.length)return;bs.forEach(b=>b.style.width='');const m=Math.max(...bs.map(b=>b.getBoundingClientRect().width));if(m>0)bs.forEach(b=>b.style.width=m+'px')}
-window.addEventListener('resize',equalizeStuTabs);
 function safeRender(){if(!S.auth)return;const a=document.activeElement;if(a&&a.classList&&(a.classList.contains('mk')||a.classList.contains('pk')||a.classList.contains('pr')||a.closest('.edc'))){S.dirty=true;return}render()}
 const sub=(name,fn)=>{let first=true;S.db.collection(name).onSnapshot(s=>{fn(s);if(first){first=false;S.ready++}safeRender()},()=>{if(first){first=false;S.ready++}safeRender()})};
 
