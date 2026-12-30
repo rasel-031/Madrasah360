@@ -292,7 +292,7 @@ resultmanagement(){
   return`<div class="card fp-list-page"><div class="fp-list-hd"><h2>🏆 ফলাফল ব্যবস্থাপনা</h2><p class="mu">পরীক্ষার্থী হাজিরা, নম্বর ইনপুট ও ফলাফল ব্যবস্থাপনা করুন।</p></div><div class="fp-scroll"><div class="fp-cards" role="tablist">${avail.map(t=>`<button type="button" class="fp-card" data-rm-tab="${t.id}"><span class="fp-icon">${t.ic}</span><b class="fp-title">${t.t}</b><span class="fp-sub">${t.s}</span></button>`).join('')}</div></div></div>`;
 },
 committee(){
-  const T=[{id:'members',ic:'🏛️',t:'সদস্য তালিকা',s:'পরিচালনা কমিটির সদস্যদের তথ্য'},{id:'meetings',ic:'📅',t:'সভাসমূহ',s:'কমিটির সভার নোটিশ ও সিদ্ধান্ত'},{id:'onanno',ic:'📌',t:'অন্যান্য',s:'অন্যান্য কমিটি কার্যক্রম'}];
+  const T=[{id:'members',ic:'🏛️',t:'সদস্য তালিকা',s:'পরিচালনা কমিটির সদস্যদের তথ্য'},{id:'meetings',ic:'📅',t:'সভাসমূহ',s:'কমিটির সভার নোটিশ ও সিদ্ধান্ত'},{id:'regulation',ic:'📜',t:'রেগুলেশন',s:'মাদ্রাসার নিয়মাবলী ও রেগুলেশন'},{id:'onanno',ic:'📌',t:'অন্যান্য',s:'অন্যান্য কমিটি কার্যক্রম'}];
   const cur=T.find(t=>t.id===S.committeeTab);
   const cards=`<div class="card fp-list-page"><div class="fp-list-hd"><h2>🏛️ পরিচালনা কমিটি</h2><p class="mu">পরিচালনা কমিটির সদস্য, পদ, দায়িত্ব ও সভাসমূহ পরিচালনা করুন।</p></div><div class="fp-scroll"><div class="fp-cards" role="tablist">${T.map(t=>`<button type="button" class="fp-card${cur&&cur.id===t.id?' active':''}" data-committee-tab="${t.id}"><span class="fp-icon">${t.ic}</span><b class="fp-title">${t.t}</b><span class="fp-sub">${t.s}</span></button>`).join('')}</div></div></div>`;
   if(!cur)return cards;
@@ -1348,7 +1348,7 @@ function render(){
       if(S.tab==='resultmanagement'&&S.rmAtt)path.push(['resultmanagement','পরীক্ষার্থী হাজিরা']);
       if(S.tab==='resultmanagement'&&S.rmOn)path.push(['resultmanagement','অন্যান্য']);
       if(S.tab==='staff'){const sl={list:'শিক্ষক / কর্মচারী তালিকা',add:'নতুন শিক্ষক / কর্মচারী',onanno:'অন্যান্য'};if(sl[S.staffTab])path.push(['staff',sl[S.staffTab]]);}
-      if(S.tab==='committee'){const cl={members:'সদস্য তালিকা',meetings:'সভাসমূহ',onanno:'অন্যান্য'};if(cl[S.committeeTab])path.push(['committee',cl[S.committeeTab]]);}
+      if(S.tab==='committee'){const cl={members:'সদস্য তালিকা',meetings:'সভাসমূহ',regulation:'রেগুলেশন',onanno:'অন্যান্য'};if(cl[S.committeeTab])path.push(['committee',cl[S.committeeTab]]);}
       if(S.tab==='finance'){const fl={income:'আয়-ব্যয়',due:'বকেয়া',report:'রিপোর্ট',onanno:'অন্যান্য'};if(fl[S.financeTab])path.push(['finance',fl[S.financeTab]]);}
       if(['marks','pending','result','single'].includes(S.tab)){const rnl={marks:'নম্বর ইনপুট',pending:'নম্বর ইনপুট না দেওয়ার তালিকা',result:'শ্রেণির ফলাফল',single:'ব্যক্তিগত রেজাল্ট'};path=[['dashboard','ড্যাশবোর্ড'],['resultmanagement','ফলাফল ব্যবস্থাপনা'],[S.tab,rnl[S.tab]]];}
     }
