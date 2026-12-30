@@ -843,4 +843,4 @@ html.dark .dash-pill.div b{color:#fde68a}
 
 /* Dashboard quick actions as rectangular rounded buttons */
 .dash-qa{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.dash-qa .qa-btn{flex:1 1 170px;margin:0;min-height:46px;border-radius:10px;justify-content:center;text-align:center;padding:10px 14px;font-weight:700;line-height:1.35;white-space:normal}
+.dash-qa .qa-btn{flex:1 1 170px;margin:0;min-height:48px;border-radius:14px;justify-content:center;text-align:center;padding:10px 14px;font-weight:700;line-height:1.35;white-space:normal;border:1.5px solid color-mix(in srgb,var(--ac) 35%,var(--bd));background:var(--card);box-shadow:0 0 0 1px color-mix(in srgb,var(--ac) 8%,transparent)}

@@ -213,15 +213,11 @@ dashboard(){
   <div class="card" style="border:0;box-shadow:none;padding:0;background:transparent"><p class="mu">মাদ্রাসা ব্যবস্থাপনার সারসংক্ষেপ</p><div class="dash-grid">${statCards}</div></div>
   ${S.classes.length?`<div class="card" style="margin-top:18px">${admStats()}</div>`:''}
   <div class="card"><h2>⚡ দ্রুত কার্যক্রম</h2><div class="dash-qa">
-    ${S.isAdmin?'<button class="btn qa-btn" data-tab="students">➕ নতুন শিক্ষার্থী</button><button class="btn qa-btn" data-tab="academic">📚 শ্রেণি ও বিষয়</button>':''}
     <button class="btn qa-btn" data-tab="students">📝 ভর্তি ও নিবন্ধন</button>
     <button class="btn qa-btn" data-academic-tab="optional">🎯 ঐচ্ছিক ও ৪র্থ বিষয় নির্বাচন</button>
     <button class="btn qa-btn" data-office-tab="beton">💰 বেতন শীট</button>
     <button class="btn qa-btn" data-academic-tab="routine">📅 ক্লাস রুটিন</button>
     <button class="btn qa-btn" data-tab="finance">💰 অর্থ ও হিসাব</button>
-    <button class="btn qa-btn" data-tab="marks">✏️ নম্বর ইনপুট</button>
-    <button class="btn qa-btn" data-tab="result">🏆 শ্রেণির ফলাফল</button>
-    <button class="btn qa-btn" data-tab="routine">📅 পরীক্ষার রুটিন</button>
   </div></div>
   </div></div></div>`;
 },
