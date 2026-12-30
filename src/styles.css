@@ -677,5 +677,5 @@ fieldset label{
 @media print{.fp-cards{display:none}}
 .extra-hd{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;margin:6px 0 12px}
 .extra-hd h2{margin:0;font-size:17px;line-height:1.35}
-.extra-hd .btn{margin:0;flex:0 0 auto;padding:7px 14px;font-size:14px}
+.extra-hd .btn{margin:0;flex:0 0 auto;padding:7px 16px;font-size:14px;border-radius:0}
 @media (max-width:520px){.extra-hd{padding:8px 12px}.extra-hd h2{font-size:15px}.extra-hd .btn{padding:6px 10px;font-size:13px}}
