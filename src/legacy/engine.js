@@ -2302,8 +2302,12 @@ function examAttView(){
   const n=rec?L.filter(s=>saved(s)===true).length:0,ab=rec?L.filter(s=>saved(s)===false).length:0;
   const rows=L.map(s=>`<tr><td>${bn(esc(s.roll))}</td><td class="l">${esc(s.name)}</td>${isG(c)?`<td>${DIVN[s.grp]||'—'}</td>`:''}<td><input type="checkbox" class="eatt noprint" data-id="${esc(s.id)}" aria-label="${esc(s.name)} উপস্থিত" style="width:auto"${on(s)?' checked':''}${S.isAdmin?'':' disabled'}><span class="ponly">${saved(s)===null?'':saved(s)?'উপস্থিত':'অনুপস্থিত'}</span></td><td style="min-width:140px"></td></tr>`).join('');
   return`<div class="card noprint"><div class="row"><div>${clsSel()}</div><div><label>বিষয়</label><select data-sel="sub">${c.subjects.map(x=>`<option value="${esc(x.id)}"${x.id===S.sub?' selected':''}>${esc(subLabel(x))}</option>`).join('')}</select></div><div><label>পরীক্ষার তারিখ</label><input type="date" id="exDate" value="${date}" max="${today_()}"></div></div></div>
+  <div class="dash-grid" style="margin:12px 0">
+    <button type="button" class="dash-stat"><span class="dash-ic">✅</span><b class="dash-num">${bn(L.length)}</b><span class="dash-lbl">মোট পরীক্ষার্থী</span></button>
+    <button type="button" class="dash-stat"><span class="dash-ic">🟢</span><b class="dash-num">${bn(n)}</b><span class="dash-lbl">উপস্থিত</span></button>
+    <button type="button" class="dash-stat"><span class="dash-ic">🔴</span><b class="dash-num">${bn(ab)}</b><span class="dash-lbl">অনুপস্থিত</span></button>
+  </div>
   <div class="card"><div class="noprint" style="text-align:right">${PBTN}</div><div style="text-align:center"><b>দাসপাড়া আলিম মাদ্রাসা, মান্দা, নওগাঁ</b><h2>পরীক্ষার্থী হাজিরা${S.meta.exam?' — '+esc(S.meta.exam):''}</h2><p>শ্রেণি: ${esc(c.name)} · বিষয়: ${esc(subLabel(sb))} · তারিখ: ${dmy(date)}</p></div>
-  <p class="mu">${rec?`সংরক্ষিত: উপস্থিত ${bn(n)} জন, অনুপস্থিত ${bn(ab)} জন`:'এই বিষয় ও তারিখের হাজিরা এখনো সংরক্ষণ হয়নি।'}</p>
   ${L.length?`<div class="tw"><table><tr><th>রোল</th><th class="l">পরীক্ষার্থীর নাম</th>${isG(c)?'<th>বিভাগ</th>':''}<th>উপস্থিত</th><th>স্বাক্ষর</th></tr>${rows}</table></div>${S.isAdmin?'<button class="btn" data-a="exAttSave">💾 হাজিরা সংরক্ষণ</button>':''}`:'<p class="mu">এই বিষয়ে কোনো পরীক্ষার্থী নেই। "শিক্ষার্থী" ট্যাব থেকে পরীক্ষার্থী বাছাই করুন।</p>'}</div>`;
 }
 document.addEventListener('change',e=>{
