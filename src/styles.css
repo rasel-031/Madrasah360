@@ -775,3 +775,9 @@ fieldset label{
 #breadcrumb button.bc-current:hover{background:var(--ac);color:#fff}
 #breadcrumb .bc-sep{color:color-mix(in srgb,var(--ac) 60%,var(--bd));font-weight:800;font-size:15px;line-height:1;padding:0 1px;user-select:none}
 @media (max-width:760px){#breadcrumb{min-height:36px;padding:6px 10px;font-size:13px;margin:0 0 6px}#breadcrumb button{padding:4px 8px}}
+
+/* Keep sidebar and content top edges perfectly aligned */
+#layout{align-items:stretch;padding:0;margin:0}
+#layout>nav.noprint{margin:0!important;top:auto!important;align-self:stretch}
+#app{margin:0!important;padding-top:0!important;align-self:stretch}
+#app>:first-child{margin-top:0}
