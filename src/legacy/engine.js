@@ -28,8 +28,9 @@ const partSum=l=>{const o={};l.forEach(sb=>partKeys(sb).forEach(k=>o[k]=(o[k]||0
 const partText=sb=>partKeys(sb).map(k=>PN[k]+' '+bn(sb.parts[k])).join(' + ');
 const normC=c=>{c.subjects=(c.subjects||[]).map(sb=>/[:ঃ：]\s*[\d০-৯.]+\s*$/.test(sb.name)?(p=>({id:sb.id,name:p[0],full:p[1]}))(parseSub(sb.name)):sb);return c};
 const rid=()=>'x'+Math.random().toString(36).slice(2,10);
-const S={classes:[],divisions:[],students:[],marks:{},parts:{},meta:{},tab:'dashboard',academicTab:'classgroups',studentTab:'list',curriculumFilter:'',curriculumEdit:null,optionalGrp:'',optionalStudent:'',optionalFilter:'',optionalCls:'',extraTab:'protisthan',cls:'',sub:'',stu:'',edit:null,ask:null,divisionEdit:null,dirty:false,db:null,ready:0,rcCls:''};
+const S={classes:[],divisions:[],students:[],marks:{},parts:{},meta:{},tab:'dashboard',academicTab:'classgroups',studentTab:'list',curriculumFilter:'',curriculumEdit:null,optionalGrp:'',optionalStudent:'',optionalFilter:'',optionalCls:'',extraTab:'',cls:'',sub:'',stu:'',edit:null,ask:null,divisionEdit:null,dirty:false,db:null,ready:0,rcCls:''};
 const TABS=[['dashboard','📊 ড্যাশবোর্ড'],['list','🧑‍🤝‍🧑 শিক্ষার্থী'],['academic','🎓 একাডেমিক'],['extracurricular','⚽ সহ-পাঠক্রমিক'],['office','🏢 অফিস ব্যবস্থাপনা'],['formportal','📄 ফরম পোর্টাল'],['exam','📝 পরীক্ষা ওভারভিউ'],['examactivity','📋 পরীক্ষা কার্যক্রম'],['resultmanagement','🏆 ফলাফল ব্যবস্থাপনা'],['staff','👥 শিক্ষক / কর্মচারী'],['committee','🏛️ পরিচালনা কমিটি'],['finance','💰 অর্থ ও হিসাব'],['profile','👤 আমার প্রোফাইল']];
+const EXTRA_G=[{id:'protisthan',ic:'🏛️',t:'প্রতিষ্ঠানের তালিকা',s:'মাদ্রাসার পরিচিতি ও তথ্য'},{id:'grishma',ic:'☀️',t:'গ্রীষ্মকালীন ক্রীড়া',s:'গ্রীষ্মের ক্রীড়া কার্যক্রম'},{id:'shit',ic:'❄️',t:'শীতকালীন ক্রীড়া',s:'শীতের ক্রীড়া কার্যক্রম'},{id:'notun',ic:'🎉',t:'নতুন কুড়ি',s:'নতুন কুড়ি কার্যক্রম'},{id:'onanno',ic:'📌',t:'অন্যান্য',s:'অন্যান্য সহ-পাঠক্রমিক কার্যক্রম'}];
 const RM_TABS={resultmanagement:'🙋 পরীক্ষার্থী হাজিরা',marks:'✏️ নম্বর ইনপুট',pending:'⏳ নম্বর ইনপুট না দেওয়ার তালিকা',result:'🏆 শ্রেণির ফলাফল',single:'🧾 ব্যক্তিগত রেজাল্ট'};
 const EXAM_TABS={routine:'📅 পরীক্ষার রুটিন',hall:'🏫 এক্সাম হল সেটআপ',duty:'🧑‍🏫 কক্ষ পরিদর্শক সেটআপ'};
 const navSub=()=>'';
@@ -237,10 +238,10 @@ academic(){
   return`<div class="card"><h2>🎓 একাডেমিক ব্যবস্থাপনা</h2><div class="academic-tabs stu-tabs full" role="tablist">${subtab('classgroups')}${subtab('curriculum')}${subtab('optional')}${subtab('routine')}</div></div>${content}`;
 },
 extracurricular(){
-  const G=[{id:'protisthan',ic:'🏛️',t:'প্রতিষ্ঠানের তালিকা',s:'মাদ্রাসার পরিচিতি ও তথ্য'},{id:'grishma',ic:'☀️',t:'গ্রীষ্মকালীন ক্রীড়া',s:'গ্রীষ্মের ক্রীড়া কার্যক্রম'},{id:'shit',ic:'❄️',t:'শীতকালীন ক্রীড়া',s:'শীতের ক্রীড়া কার্যক্রম'},{id:'notun',ic:'🎉',t:'নতুন কুড়ি',s:'নতুন কুড়ি কার্যক্রম'},{id:'onanno',ic:'📌',t:'অন্যান্য',s:'অন্যান্য সহ-পাঠক্রমিক কার্যক্রম'}];
-  const cur=G.find(g=>g.id===S.extraTab)||G[0];
-  return`<div class="card"><h2>⚽ সহ-পাঠক্রমিক ব্যবস্থাপনা</h2><p class="mu">সহ-পাঠক্রমিক কার্যক্রমের গ্রুপ বাছুন।</p><div class="fp-cards" role="tablist">${G.map(g=>`<button type="button" class="fp-card${cur.id===g.id?' active':''}" data-extra-tab="${g.id}"><span class="fp-icon">${g.ic}</span><b class="fp-title">${g.t}</b><span class="fp-sub">${g.s}</span></button>`).join('')}</div></div>
-  <div class="card"><h2>${cur.ic} ${cur.t}</h2><p class="mu">${cur.t} এখনো যোগ করা হয়নি।</p></div>`;
+  const cur=EXTRA_G.find(g=>g.id===S.extraTab);
+  const cards=`<div class="card"><h2>⚽ সহ-পাঠক্রমিক ব্যবস্থাপনা</h2><p class="mu">সহ-পাঠক্রমিক কার্যক্রমের গ্রুপ বাছুন।</p><div class="fp-cards" role="tablist">${EXTRA_G.map(g=>`<button type="button" class="fp-card${cur&&cur.id===g.id?' active':''}" data-extra-tab="${g.id}"><span class="fp-icon">${g.ic}</span><b class="fp-title">${g.t}</b><span class="fp-sub">${g.s}</span></button>`).join('')}</div></div>`;
+  if(!cur)return cards;
+  return`<div class="card"><div style="margin-bottom:8px"><button class="btn s" data-a="extraBack" style="margin:0">⬅️ সব গ্রুপ</button></div><h2>${cur.ic} সহ-পাঠক্রমিক <span style="color:var(--mu)">›</span> ${cur.t}</h2><p class="mu">${cur.t} এখনো যোগ করা হয়নি।</p></div>`;
 },
 office(){
   return`<div class="card"><h2>🏢 অফিস ব্যবস্থাপনা</h2><p class="mu">দপ্তর, ডকুমেন্ট, নোটিশ এবং অফিসের দৈনন্দিন কার্যক্রম পরিচালনা করুন।</p><div class="row">
@@ -1297,6 +1298,7 @@ function render(){
         result:'শ্রেণির ফলাফল',single:'ব্যক্তিগত রেজাল্ট'
       };
       path=[['dashboard','ড্যাশবোর্ড'],[S.tab,tabNames[S.tab]||'বর্তমান পেজ']];
+      if(S.tab==='extracurricular'){const eg=EXTRA_G.find(g=>g.id===S.extraTab);if(eg)path.push(['extracurricular',eg.t]);}
     }
     breadcrumb.innerHTML=path.map(([tab,label],i)=>{
       const last=i===path.length-1;
@@ -1462,7 +1464,8 @@ document.addEventListener('click',async e=>{
   if(academicTab){S.tab='academic';S.academicTab=academicTab.dataset.academicTab;render();return}
   const extraTab=e.target.closest('[data-extra-tab]');
   if(extraTab){S.tab='extracurricular';S.extraTab=extraTab.dataset.extraTab;render();return}
-  const tb=e.target.closest('[data-tab]');if(tb){S.tab=tb.dataset.tab;S.ask=null;S.stmsg='';S.es=null;S.mask=0;S.cmsg='';S.edit=null;render();return}
+  if(e.target.closest('[data-a="extraBack"]')){S.extraTab='';render();return}
+  const tb=e.target.closest('[data-tab]');if(tb){S.tab=tb.dataset.tab;if(tb.dataset.tab==='extracurricular')S.extraTab='';S.ask=null;S.stmsg='';S.es=null;S.mask=0;S.cmsg='';S.edit=null;render();return}
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,id=b.dataset.id;
   try{
