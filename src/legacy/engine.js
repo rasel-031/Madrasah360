@@ -172,11 +172,11 @@ dashboard(){
   const others=(S.students||[]).length-boys-girls;
   const stat=(icon,label,value,tab)=>`<button type="button" data-tab="${tab}" class="dash-stat"><span class="dash-ic">${icon}</span><b class="dash-num">${bn(value)}</b><span class="dash-lbl">${esc(label)}</span></button>`;
   const stuStat=`<button type="button" data-tab="list" class="dash-stat dash-stu">
-    <span class="dash-top"><span class="dash-ic">🧑‍🎓</span><span class="dash-lbl">শিক্ষার্থী</span></span>
+    <span class="dash-top"><span class="dash-ic">🎒</span><span class="dash-lbl">শিক্ষার্থী</span></span>
     <b class="dash-num"><small>মোট-</small>${bn(S.students.length)}</b>
     <span class="dash-split">
-      <span class="dash-pill boy"><i>👦</i>ছাত্র<b>${bn(boys)}</b></span>
-      <span class="dash-pill girl"><i>👧</i>ছাত্রী<b>${bn(girls)}</b></span>${others?`<span class="dash-pill"><i>👤</i>অন্যান্য<b>${bn(others)}</b></span>`:''}
+      <span class="dash-pill boy">ছাত্র<b>${bn(boys)}</b></span>
+      <span class="dash-pill girl">ছাত্রী<b>${bn(girls)}</b></span>${others?`<span class="dash-pill">অন্যান্য<b>${bn(others)}</b></span>`:''}
     </span>
   </button>`;
   const staffStat=`<button type="button" data-tab="staff" class="dash-stat dash-stu dash-staff">
