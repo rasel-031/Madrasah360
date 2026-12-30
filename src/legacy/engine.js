@@ -198,7 +198,16 @@ dashboard(){
       <span class="dash-pill div"><i>🧩</i>বিভাগ<b>${bn((S.divisions||[]).length)}</b></span>
     </span>
   </button>`;
-  const statCards=clsStat+stuStat+staffStat;
+  const alumniList=S.alumni||[];
+  const alumniStat=`<button type="button" data-student-tab="alumni" class="dash-stat dash-stu dash-al">
+    <span class="dash-top"><span class="dash-ic">🎓</span><span class="dash-lbl">অ্যালামনাই</span></span>
+    <b class="dash-num"><small>মোট-</small>${bn(alumniList.length)}</b>
+    <span class="dash-split">
+      <span class="dash-pill boy">ছাত্র<b>${bn(alumniList.filter(x=>x.gender==='boy').length)}</b></span>
+      <span class="dash-pill girl">ছাত্রী<b>${bn(alumniList.filter(x=>x.gender==='girl').length)}</b></span>
+    </span>
+  </button>`;
+  const statCards=clsStat+stuStat+staffStat+alumniStat;
 
   return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>📊 ড্যাশবোর্ড</h2></div><div class="fp-scroll"><div class="fp-body">
   <div class="card" style="border:0;box-shadow:none;padding:0;background:transparent"><p class="mu">মাদ্রাসা ব্যবস্থাপনার সারসংক্ষেপ</p><div class="dash-grid">${statCards}</div></div>
