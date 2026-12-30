@@ -699,3 +699,5 @@ fieldset label{
 @media print{.fp-list-page{display:block;height:auto;overflow:visible}.fp-list-page .fp-scroll{overflow:visible;height:auto}}
 .acad-page .fp-body>.card{margin:0;border:0;padding:0;border-radius:0;background:transparent}
 .acad-page .fp-body>.class-division-grid>.card{margin:0}
+.stu-page .fp-body{display:flex;flex-direction:column;gap:12px}
+.stu-page .fp-body>.card{margin:0;border:0;padding:0;border-radius:0;background:transparent}
