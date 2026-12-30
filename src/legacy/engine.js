@@ -239,7 +239,7 @@ academic(){
 },
 extracurricular(){
   const cur=EXTRA_G.find(g=>g.id===S.extraTab);
-  const cards=`<div class="card"><h2>⚽ সহ-পাঠক্রমিক ব্যবস্থাপনা</h2><p class="mu">সহ-পাঠক্রমিক কার্যক্রমের গ্রুপ বাছুন।</p><div class="fp-cards" role="tablist">${EXTRA_G.map(g=>`<button type="button" class="fp-card${cur&&cur.id===g.id?' active':''}" data-extra-tab="${g.id}"><span class="fp-icon">${g.ic}</span><b class="fp-title">${g.t}</b><span class="fp-sub">${g.s}</span></button>`).join('')}</div></div>`;
+  const cards=`<div class="card extra-cards"><h2>⚽ সহ-পাঠক্রমিক ব্যবস্থাপনা</h2><p class="mu">সহ-পাঠক্রমিক কার্যক্রমের গ্রুপ বাছুন।</p><div class="fp-cards" role="tablist">${EXTRA_G.map(g=>`<button type="button" class="fp-card${cur&&cur.id===g.id?' active':''}" data-extra-tab="${g.id}"><span class="fp-icon">${g.ic}</span><b class="fp-title">${g.t}</b><span class="fp-sub">${g.s}</span></button>`).join('')}</div></div>`;
   if(!cur)return cards;
   return`<div class="card extra-hd"><h2>${cur.ic} সহ-পাঠক্রমিক <span style="color:var(--mu)">›</span> ${cur.t}</h2><button type="button" class="btn s" data-a="extraBack">⬅️ পিছনে</button></div><div class="card"><p class="mu">${cur.t} এখনো যোগ করা হয়নি।</p></div>`;
 },
