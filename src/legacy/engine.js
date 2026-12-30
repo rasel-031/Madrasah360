@@ -28,7 +28,7 @@ const partSum=l=>{const o={};l.forEach(sb=>partKeys(sb).forEach(k=>o[k]=(o[k]||0
 const partText=sb=>partKeys(sb).map(k=>PN[k]+' '+bn(sb.parts[k])).join(' + ');
 const normC=c=>{c.subjects=(c.subjects||[]).map(sb=>/[:ঃ：]\s*[\d০-৯.]+\s*$/.test(sb.name)?(p=>({id:sb.id,name:p[0],full:p[1]}))(parseSub(sb.name)):sb);return c};
 const rid=()=>'x'+Math.random().toString(36).slice(2,10);
-const S={classes:[],divisions:[],students:[],marks:{},parts:{},meta:{},tab:'dashboard',academicTab:'classgroups',studentTab:'list',curriculumFilter:'',curriculumEdit:null,optionalGrp:'',optionalStudent:'',optionalFilter:'',optionalCls:'',cls:'',sub:'',stu:'',edit:null,ask:null,divisionEdit:null,dirty:false,db:null,ready:0,rcCls:''};
+const S={classes:[],divisions:[],students:[],marks:{},parts:{},meta:{},tab:'dashboard',academicTab:'classgroups',studentTab:'list',curriculumFilter:'',curriculumEdit:null,optionalGrp:'',optionalStudent:'',optionalFilter:'',optionalCls:'',extraTab:'protisthan',cls:'',sub:'',stu:'',edit:null,ask:null,divisionEdit:null,dirty:false,db:null,ready:0,rcCls:''};
 const TABS=[['dashboard','📊 ড্যাশবোর্ড'],['list','🧑‍🤝‍🧑 শিক্ষার্থী'],['academic','🎓 একাডেমিক'],['extracurricular','⚽ সহ-পাঠক্রমিক'],['office','🏢 অফিস ব্যবস্থাপনা'],['formportal','📄 ফরম পোর্টাল'],['exam','📝 পরীক্ষা ওভারভিউ'],['examactivity','📋 পরীক্ষা কার্যক্রম'],['resultmanagement','🏆 ফলাফল ব্যবস্থাপনা'],['staff','👥 শিক্ষক / কর্মচারী'],['committee','🏛️ পরিচালনা কমিটি'],['finance','💰 অর্থ ও হিসাব'],['profile','👤 আমার প্রোফাইল']];
 const RM_TABS={resultmanagement:'🙋 পরীক্ষার্থী হাজিরা',marks:'✏️ নম্বর ইনপুট',pending:'⏳ নম্বর ইনপুট না দেওয়ার তালিকা',result:'🏆 শ্রেণির ফলাফল',single:'🧾 ব্যক্তিগত রেজাল্ট'};
 const EXAM_TABS={routine:'📅 পরীক্ষার রুটিন',hall:'🏫 এক্সাম হল সেটআপ',duty:'🧑‍🏫 কক্ষ পরিদর্শক সেটআপ'};
@@ -237,9 +237,11 @@ academic(){
   return`<div class="card"><h2>🎓 একাডেমিক ব্যবস্থাপনা</h2><div class="academic-tabs stu-tabs full" role="tablist">${subtab('classgroups')}${subtab('curriculum')}${subtab('optional')}${subtab('routine')}</div></div>${content}`;
 },
 extracurricular(){
-  return`<div class="card"><h2>⚽ সহ-পাঠক্রমিক</h2><p class="mu">ক্রীড়া, সাংস্কৃতিক ও স্কাউটসহ শিক্ষার্থীর অতিরিক্ত কার্যক্রমের তথ্য এখানে পরিচালনা করা হবে।</p><div class="row">
-    <button class="btn s" data-tab="list">🧑‍🎓 শিক্ষার্থীর তালিকা</button>
-  </div></div>`;
+  const labels={protisthan:'🏛️ প্রতিষ্ঠানের তালিকা',grishma:'☀️ গ্রীষ্মকালীন ক্রীড়া',shit:'❄️ শীতকালীন ক্রীড়া',notun:'🎉 নতুন কুড়ি',onanno:'📌 অন্যান্য'};
+  const cur=labels[S.extraTab]?S.extraTab:'protisthan';
+  const subtab=button=>`<button type="button" class="${cur===button?'active ':''}" data-extra-tab="${button}">${labels[button]}</button>`;
+  return`<div class="card"><h2>⚽ সহ-পাঠক্রমিক ব্যবস্থাপনা</h2><div class="academic-tabs stu-tabs full" role="tablist">${Object.keys(labels).map(subtab).join('')}</div></div>
+  <div class="card"><h2>${labels[cur]}</h2><p class="mu">${labels[cur]} এখনো যোগ করা হয়নি।</p></div>`;
 },
 office(){
   return`<div class="card"><h2>🏢 অফিস ব্যবস্থাপনা</h2><p class="mu">দপ্তর, ডকুমেন্ট, নোটিশ এবং অফিসের দৈনন্দিন কার্যক্রম পরিচালনা করুন।</p><div class="row">
@@ -1461,6 +1463,8 @@ function askCfm(a,b){
 document.addEventListener('click',async e=>{
   const academicTab=e.target.closest('[data-academic-tab]');
   if(academicTab){S.tab='academic';S.academicTab=academicTab.dataset.academicTab;render();return}
+  const extraTab=e.target.closest('[data-extra-tab]');
+  if(extraTab){S.tab='extracurricular';S.extraTab=extraTab.dataset.extraTab;render();return}
   const tb=e.target.closest('[data-tab]');if(tb){S.tab=tb.dataset.tab;S.ask=null;S.stmsg='';S.es=null;S.mask=0;S.cmsg='';S.edit=null;render();return}
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,id=b.dataset.id;
