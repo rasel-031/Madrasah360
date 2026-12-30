@@ -210,8 +210,8 @@ dashboard(){
   const statCards=clsStat+stuStat+staffStat+alumniStat;
 
   return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>📊 ড্যাশবোর্ড</h2></div><div class="fp-scroll"><div class="fp-body">
-  <div class="card" style="border:0;box-shadow:none;padding:0;background:transparent"><p class="mu" style="margin:0">মাদ্রাসা ব্যবস্থাপনার সারসংক্ষেপ</p><div class="dash-grid">${statCards}</div></div>
-  ${S.classes.length?`<div class="card" style="margin-top:18px">${admStats()}</div>`:''}
+  <div class="card" style="border:0;box-shadow:none;padding:0;background:transparent"><p class="mu" style="margin:-4px 0 0">মাদ্রাসা ব্যবস্থাপনার সারসংক্ষেপ</p><div class="dash-grid">${statCards}</div></div>
+  ${S.classes.length?`<div class="card" style="margin-top:24px">${admStats()}</div>`:''}
   <div class="card"><h2>⚡ দ্রুত কার্যক্রম</h2><div class="dash-qa">
     <button class="btn qa-btn" data-tab="students">📝 ভর্তি ও নিবন্ধন</button>
     <button class="btn qa-btn" data-academic-tab="optional">🎯 ৪র্থ বিষয় নির্বাচন</button>
