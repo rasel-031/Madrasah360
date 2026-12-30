@@ -734,3 +734,12 @@ fieldset label{
 .set-btn:focus-visible{outline:3px solid color-mix(in srgb,var(--bad) 40%,transparent);outline-offset:2px}
 .set-btn span{transition:transform .15s ease}
 .set-btn:hover span{transform:translateX(3px)}
+
+/* Scrollbar hidden by default; shown briefly only while scrolling with wheel/touch */
+*{scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{width:0;height:0}
+html.scroll-on *{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--tx) 30%,transparent) transparent}
+html.scroll-on *::-webkit-scrollbar{width:8px;height:8px}
+html.scroll-on *::-webkit-scrollbar-track{background:transparent}
+html.scroll-on *::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--tx) 28%,transparent);border-radius:999px}
+html.scroll-on *::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--tx) 45%,transparent)}
