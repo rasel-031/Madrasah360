@@ -554,6 +554,20 @@ fieldset label{
   padding:7px 9px;
   margin:0;
 }
+.curriculum-filter.inline{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  width:auto;
+}
+.curriculum-filter.inline label{
+  margin:0;
+  white-space:nowrap;
+}
+.curriculum-filter.inline select{
+  flex:1 1 auto;
+  min-width:0;
+}
 @media (max-width:760px){
   .curriculum-list-header,
   .curriculum-list-actions{
