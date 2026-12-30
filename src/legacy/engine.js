@@ -320,7 +320,7 @@ exam(){
     <button type="button" class="dash-stat dash-stu">
       <span class="dash-top"><span class="dash-ic">📋</span><span class="dash-lbl">পরীক্ষার্থী উপস্থিতি</span></span>
       <b class="dash-num"><small>মোট-</small>${bn(total)}</b>
-      <span class="dash-split" style="flex-wrap:nowrap">
+      <span class="dash-split">
         <span class="dash-pill boy">উপস্থিত<b>${bn(pres)}</b></span>
         <span class="dash-pill girl">অনুপস্থিত<b>${bn(abs)}</b></span>
       </span>
@@ -328,7 +328,7 @@ exam(){
     <button type="button" class="dash-stat dash-stu">
       <span class="dash-top"><span class="dash-ic">❓</span><span class="dash-lbl">প্রশ্ন ট্র্যাকিং</span></span>
       <b class="dash-num"><small>মোট-</small>${bn(totalSubj)}</b>
-      <span class="dash-split" style="flex-wrap:nowrap">
+      <span class="dash-split">
         <span class="dash-pill boy">জমা<b>${bn(0)}</b></span>
         <span class="dash-pill girl">বাকি<b>${bn(totalSubj)}</b></span>
       </span>
@@ -336,7 +336,7 @@ exam(){
     <button type="button" class="dash-stat dash-stu">
       <span class="dash-top"><span class="dash-ic">✏️</span><span class="dash-lbl">নম্বর ইনপুট</span></span>
       <b class="dash-num"><small>মোট-</small>${bn(numTotal)}</b>
-      <span class="dash-split" style="flex-wrap:nowrap">
+      <span class="dash-split">
         <span class="dash-pill boy">দেওয়া হয়েছে<b>${bn(numDone)}</b></span>
         <span class="dash-pill girl">বাকি<b>${bn(numLeft)}</b></span>
       </span>
