@@ -309,11 +309,19 @@ formportal(){
 },
 exam(){
   const recs=S.examAtt||[];
-  let total=0,pres=0,abs=0;
-  recs.forEach(r=>Object.values(r.p||{}).forEach(v=>{total++;if(v)pres++;else abs++}));
+  const stuById=Object.fromEntries((S.students||[]).map(x=>[x.id,x]));
+  let total=0,boys=0,girls=0;
+  recs.forEach(r=>Object.keys(r.p||{}).forEach(id=>{total++;const g=stuById[id]?.gender;if(g==='boy')boys++;else if(g==='girl')girls++}));
   return`<div class="card fp-list-page"><div class="fp-list-hd"><h2>📝 পরীক্ষা ওভারভিউ</h2><p class="mu">পরীক্ষা সংক্রান্ত রিপোর্ট দেখুন।</p></div>
   <div class="dash-grid" style="margin:12px 0">
-    <button type="button" class="dash-stat"><span class="dash-ic">✅</span><b class="dash-num">${bn(total)}</b><span class="dash-lbl">মোট পরীক্ষার্থী</span></button>
+    <button type="button" class="dash-stat dash-stu">
+      <span class="dash-top"><span class="dash-ic">✅</span><span class="dash-lbl">মোট পরীক্ষার্থী</span></span>
+      <b class="dash-num"><small>মোট-</small>${bn(total)}</b>
+      <span class="dash-split">
+        <span class="dash-pill boy">ছাত্র<b>${bn(boys)}</b></span>
+        <span class="dash-pill girl">ছাত্রী<b>${bn(girls)}</b></span>
+      </span>
+    </button>
   </div></div>`;
 },
 examactivity(){
