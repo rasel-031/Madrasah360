@@ -688,3 +688,10 @@ fieldset label{
 .fp-page .fp-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding:10px 14px;border-bottom:1px solid var(--bd)}
 .fp-page .fp-body{padding:14px}
 @media print{.fp-page{display:block;height:auto;min-height:0;overflow:visible}.fp-page .fp-scroll{overflow:visible;height:auto}.fp-page .fp-body{padding:0}}
+.fp-list-page{display:flex;flex-direction:column;height:calc(100% - 6px);min-height:0;padding:0;margin-bottom:0;box-sizing:border-box;overflow:hidden;background:var(--card)}
+.fp-list-page .fp-list-hd{flex:0 0 auto;padding:14px 14px 10px}
+.fp-list-page .fp-list-hd h2{margin:0 0 4px}
+.fp-list-page .fp-list-hd p{margin:0}
+.fp-list-page .fp-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 14px 14px}
+#app>.fp-list-page:first-child{margin-top:6px}
+@media print{.fp-list-page{display:block;height:auto;overflow:visible}.fp-list-page .fp-scroll{overflow:visible;height:auto}}

@@ -253,7 +253,7 @@ office(){
 },
 formportal(){
   const cur=FP_F.find(f=>f.id===S.fpf);
-  const cards=`<div class="card extra-cards"><h2>📄 ফরম পোর্টাল</h2><p class="mu">অফিসের দরকারি ফরম বাছুন। ফরম খুলে প্রিন্ট বা PDF করে নিতে পারবেন।</p><div class="fp-cards">${FP_F.map(f=>`<button type="button" class="fp-card${cur&&cur.id===f.id?' active':''}" data-a="fpPick" data-id="${f.id}"><span class="fp-icon">${f.ic}</span><b class="fp-title">${f.t}</b><span class="fp-sub">${f.s}</span></button>`).join('')}</div></div>`;
+  const cards=`<div class="card fp-list-page"><div class="fp-list-hd"><h2>📄 ফরম পোর্টাল</h2><p class="mu">অফিসের দরকারি ফরম বাছুন। ফরম খুলে প্রিন্ট বা PDF করে নিতে পারবেন।</p></div><div class="fp-scroll"><div class="fp-cards" role="tablist">${FP_F.map(f=>`<button type="button" class="fp-card${cur&&cur.id===f.id?' active':''}" data-a="fpPick" data-id="${f.id}"><span class="fp-icon">${f.ic}</span><b class="fp-title">${f.t}</b><span class="fp-sub">${f.s}</span></button>`).join('')}</div></div></div>`;
   if(!cur)return cards;
   const top=t=>`<div style="text-align:center;margin-bottom:12px"><div style="font-size:20px;font-weight:700">দাসপাড়া আলিম মাদ্রাসা</div><div>মান্দা, নওগাঁ</div><div style="font-size:17px;font-weight:700;margin-top:6px">${t}</div></div>`;
   const row=(l,l2='')=>`<tr><th class="l" style="width:25%">${l}</th><td class="l" style="height:34px">&nbsp;</td>${l2?`<th class="l" style="width:25%">${l2}</th><td class="l">&nbsp;</td>`:''}</tr>`;
