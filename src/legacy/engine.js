@@ -1,10 +1,11 @@
 import LOGO from '../assets/logo.js';
+import {tr,translateDom} from './i18n.js';
 
 
 document.querySelectorAll('img.lg').forEach(x=>{x.src=LOGO});
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const bn=n=>S.lang==='en'?String(n):String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const en=s=>String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
 function parseSub(x){const N='[\\d০-৯]+(?:\\.[\\d০-৯]+)?',m=String(x).trim().match(new RegExp('^(.*?)\\s*[:ঃ：]\\s*('+N+'(?:\\s*\\+\\s*'+N+'){0,2})(?:\\s*[:ঃ：]\\s*(ঐচ্ছিক|অতিরিক্ত|opt|\\*))?\\s*$'));if(!m)return[String(x).trim(),100,false,null];
   const v=m[2].split('+').map(n=>parseFloat(en(n.trim()))||0),sum=v.reduce((a,b)=>a+b,0);
@@ -1373,6 +1374,7 @@ function render(){
   $('#app').innerHTML=__b;
   if(S.tab==='admin'||S.tab==='staff')applyUq();
   applyPager();
+  trAll();
 }
 function safeRender(){if(!S.auth)return;const a=document.activeElement;if(a&&a.classList&&(a.classList.contains('mk')||a.classList.contains('pk')||a.classList.contains('pr')||a.closest('.edc'))){S.dirty=true;return}render()}
 const sub=(name,fn)=>{let first=true;S.db.collection(name).onSnapshot(s=>{fn(s);if(first){first=false;S.ready++}safeRender()},()=>{if(first){first=false;S.ready++}safeRender()})};
@@ -1957,7 +1959,11 @@ async function delStu(id){
   S.db.collection('routine').onSnapshot(s=>{S.routine=s.docs.map(d=>Object.assign({id:d.id},d.data()));if(S.auth&&S.tab==='examactivity')safeRender()},()=>{});
 })();
 const nb=()=>{document.querySelectorAll('button').forEach(b=>{if(b.children.length)return;const m=b.textContent.match(/^(\S+) (.+)$/);if(m&&!/^[ঀ-৿A-Za-z0-9]/.test(m[1]))b.textContent=m[1]+' '+m[2]})};
-new MutationObserver(nb).observe(document.body,{childList:true,subtree:true});
+let __trBusy=false;
+const trAll=()=>{if(S.lang!=='en'||__trBusy)return;__trBusy=true;try{translateDom(document.body);if(document.title&&/[\u0980-\u09FF]/.test(document.title))document.title=tr(document.title)}finally{__trBusy=false}};
+new MutationObserver(()=>{nb();trAll()}).observe(document.body,{childList:true,subtree:true,characterData:true});
+window.__tr=tr;
+{const _al=window.alert.bind(window);window.alert=m=>_al(tr(String(m)))}
 nb();
 render();
 
@@ -1967,7 +1973,7 @@ render();
   try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')R.dataset.theme=t}catch(e){}
   window.__isDark=dark;
   window.__setTheme=t=>{R.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}render()};
-  window.__setLang=l=>{S.lang=l==='en'?'en':'bn';try{localStorage.setItem('lang',S.lang)}catch(e){}setHead();render()};
+  window.__setLang=l=>{S.lang=l==='en'?'en':'bn';try{localStorage.setItem('lang',S.lang)}catch(e){}setHead();render();if(S.lang==='en')trAll();else render()};
   setHead();
 })();
 
