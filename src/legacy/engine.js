@@ -28,7 +28,7 @@ const partSum=l=>{const o={};l.forEach(sb=>partKeys(sb).forEach(k=>o[k]=(o[k]||0
 const partText=sb=>partKeys(sb).map(k=>PN[k]+' '+bn(sb.parts[k])).join(' + ');
 const normC=c=>{c.subjects=(c.subjects||[]).map(sb=>/[:ঃ：]\s*[\d০-৯.]+\s*$/.test(sb.name)?(p=>({id:sb.id,name:p[0],full:p[1]}))(parseSub(sb.name)):sb);return c};
 const rid=()=>'x'+Math.random().toString(36).slice(2,10);
-const S={classes:[],divisions:[],students:[],marks:{},parts:{},meta:{},tab:'dashboard',academicTab:'classgroups',studentTab:'list',curriculumFilter:'',curriculumEdit:null,optionalGrp:'',optionalStudent:'',optionalFilter:'',cls:'',sub:'',stu:'',edit:null,ask:null,divisionEdit:null,dirty:false,db:null,ready:0,rcCls:''};
+const S={classes:[],divisions:[],students:[],marks:{},parts:{},meta:{},tab:'dashboard',academicTab:'classgroups',studentTab:'list',curriculumFilter:'',curriculumEdit:null,optionalGrp:'',optionalStudent:'',optionalFilter:'',optionalCls:'',cls:'',sub:'',stu:'',edit:null,ask:null,divisionEdit:null,dirty:false,db:null,ready:0,rcCls:''};
 const TABS=[['dashboard','📊 ড্যাশবোর্ড'],['list','🧑‍🤝‍🧑 শিক্ষার্থী'],['academic','🎓 একাডেমিক'],['extracurricular','⚽ সহ-পাঠক্রমিক'],['office','🏢 অফিস ব্যবস্থাপনা'],['formportal','📄 ফরম পোর্টাল'],['exam','📝 পরীক্ষা ওভারভিউ'],['examactivity','📋 পরীক্ষা কার্যক্রম'],['resultmanagement','🏆 ফলাফল ব্যবস্থাপনা'],['staff','👥 শিক্ষক / কর্মচারী'],['committee','🏛️ পরিচালনা কমিটি'],['finance','💰 অর্থ ও হিসাব'],['profile','👤 আমার প্রোফাইল']];
 const RM_TABS={resultmanagement:'🙋 পরীক্ষার্থী হাজিরা',marks:'✏️ নম্বর ইনপুট',pending:'⏳ নম্বর ইনপুট না দেওয়ার তালিকা',result:'🏆 শ্রেণির ফলাফল',single:'🧾 ব্যক্তিগত রেজাল্ট'};
 const EXAM_TABS={routine:'📅 পরীক্ষার রুটিন',hall:'🏫 এক্সাম হল সেটআপ',duty:'🧑‍🏫 কক্ষ পরিদর্শক সেটআপ'};
@@ -189,13 +189,13 @@ academic(){
   if(S.academicTab==='routine'){
     content=`<div class="card"><h2>📅 ক্লাস রুটিন</h2><p class="mu">ক্লাস রুটিন এখনো যোগ করা হয়নি।</p></div>`;
   }else if(S.academicTab==='optional'){
-    const c=curCls();
+    const c=S.classes.find(x=>x.id===S.optionalCls);
     const opts=c?(c.subjects||[]).filter(s=>s.opt&&(!S.optionalGrp||!s.grp||s.grp===S.optionalGrp)):[];
-    const selected=clsStuAll().find(s=>s.id===S.optionalStudent);
-    const rollStudents=clsStuAll().filter(s=>!S.optionalGrp||s.grp===S.optionalGrp);
+    const rollStudents=S.students.filter(s=>s.classId===S.optionalCls&&(!S.optionalGrp||s.grp===S.optionalGrp)).sort(byRoll);
+    const selected=rollStudents.find(s=>s.id===S.optionalStudent);
     content=`<div class="card"><h2>🎯 ঐচ্ছিক ও ৪র্থ বিষয় নির্বাচন</h2>
       <div class="row">
-        <div>${clsSel()}</div>
+        <div><label>শ্রেণি</label><select data-sel="optionalCls"><option value="">শ্রেণি বাছাই করুন</option>${S.classes.map(x=>`<option value="${esc(x.id)}"${S.optionalCls===x.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
         <div><label>বিভাগ</label><select data-sel="optionalGrp">${customDivisionOptions(S.optionalGrp||'',true,'সব বিভাগ')}</select></div>
         <div><label>রোল নম্বর</label><select data-sel="optionalStudent"><option value="">রোল বাছাই করুন</option>${rollStudents.map(s=>`<option value="${esc(s.id)}"${S.optionalStudent===s.id?' selected':''}>${bn(s.roll||'')} - ${esc(s.name)}</option>`).join('')}</select></div>
         <div><label>শিক্ষার্থীর নাম</label><input value="${esc(selected?.name||'')}" readonly placeholder="রোল বাছলে নাম আসবে"></div>
@@ -1330,7 +1330,7 @@ document.addEventListener('change',async e=>{
     try{const rest=Object.assign({},student);delete rest.id;rest.opt4=t.value;await S.db.doc('students/'+student.id).set(rest);toast('ঐচ্ছিক/৪র্থ বিষয় সংরক্ষণ হয়েছে।')}catch(err){alert('সংরক্ষণ হয়নি: '+(err&&err.message||'অনুমতি নেই'))}
     return}
   if(t.dataset.sel==='pto'){S.pto=t.value;render();return}
-  if(t.dataset.sel){S[t.dataset.sel]=t.value;if(t.dataset.sel==='cls'){S.sub='';S.stu='';S.rl='';S.lg='';S.optionalStudent=''}if(t.dataset.sel==='optionalGrp')S.optionalStudent='';if(t.dataset.sel==='lg')S.rl='';render();return}
+  if(t.dataset.sel){S[t.dataset.sel]=t.value;if(t.dataset.sel==='cls'){S.sub='';S.stu='';S.rl='';S.lg='';S.optionalStudent=''}if(t.dataset.sel==='optionalGrp'||t.dataset.sel==='optionalCls')S.optionalStudent='';if(t.dataset.sel==='lg')S.rl='';render();return}
   if(t.dataset.meta){if(!S.isAdmin)return;await S.db.doc('meta/info').set(Object.assign({},S.meta,{[t.dataset.meta]:t.value}));return}
   if(t.classList.contains('mk')){
     const c=curCls(),sb=c.subjects.find(x=>x.id===S.sub),id=t.dataset.stu+'_'+sb.id,v=t.value.trim();
