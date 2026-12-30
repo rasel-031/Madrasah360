@@ -176,14 +176,16 @@ dashboard(){
     ['🔔','নোটিশ',(S.notices||[]).length,'notice']
   ];
   const statCards=cards.map(([icon,label,value,tab])=>`<button type="button" data-tab="${tab}" style="border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:18px;text-align:center;cursor:pointer;min-height:112px"><span style="display:block;font-size:26px;margin-bottom:4px">${icon}</span><b style="display:block;font-size:22px;color:var(--ac)">${bn(value)}</b><span class="mu">${esc(label)}</span></button>`).join('');
-  return`<div class="card"><h2>📊 ড্যাশবোর্ড</h2><p class="mu">মাদ্রাসা ব্যবস্থাপনার সারসংক্ষেপ</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">${statCards}</div></div>
+  return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>📊 ড্যাশবোর্ড</h2></div><div class="fp-scroll"><div class="fp-body">
+  <div class="card" style="border:0;box-shadow:none;padding:0;background:transparent"><p class="mu">মাদ্রাসা ব্যবস্থাপনার সারসংক্ষেপ</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">${statCards}</div></div>
   ${S.classes.length?`<div class="card">${admStats()}</div>`:''}
   <div class="card"><h2>⚡ দ্রুত কার্যক্রম</h2><div class="row">
     ${S.isAdmin?'<button class="btn" data-tab="students">➕ নতুন শিক্ষার্থী</button><button class="btn s" data-tab="classes">📚 শ্রেণি ও বিষয়</button>':''}
     <button class="btn s" data-tab="marks">✏️ নম্বর ইনপুট</button>
     <button class="btn s" data-tab="result">🏆 শ্রেণির ফলাফল</button>
     <button class="btn s" data-tab="routine">📅 পরীক্ষার রুটিন</button>
-  </div></div>`;
+  </div></div>
+  </div></div></div>`;
 },
 academic(){
   const T=[{id:'classgroups',ic:'🏫',t:'শ্রেণি ও বিভাগ',s:'শ্রেণি ও বিভাগ যোগ, আপডেট ও তালিকা'},{id:'curriculum',ic:'📚',t:'কারিকুলাম ও বিষয়',s:'শ্রেণিভিত্তিক বিষয় তালিকা ও যোগ'},{id:'optional',ic:'🎯',t:'ঐচ্ছিক ও ৪র্থ বিষয় নির্বাচন',s:'শিক্ষার্থীর ঐচ্ছিক বিষয় নির্বাচন'},{id:'routine',ic:'📅',t:'ক্লাস রুটিন',s:'দৈনন্দিন ক্লাস রুটিন'},{id:'onanno',ic:'📌',t:'অন্যান্য',s:'অন্যান্য একাডেমিক কার্যক্রম'}];
