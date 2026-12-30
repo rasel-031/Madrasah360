@@ -167,14 +167,26 @@ const empty=t=>`<div class="card"><p>${t}</p></div>`;
 const V={
 dashboard(){
   const staffCount=typeof people==='function'?people().length:((S.users||[]).length);
+  const boys=(S.students||[]).filter(x=>x.gender==='boy').length;
+  const girls=(S.students||[]).filter(x=>x.gender==='girl').length;
+  const others=(S.students||[]).length-boys-girls;
   const cards=[
-    ['🎓','শ্রেণি',S.classes.length,'classes'],
-    ['🧑‍🎓','শিক্ষার্থী',S.students.length,'list'],
-    ['👨‍🏫','শিক্ষক / কর্মচারী',staffCount,'staff']
+    ['🎓','শ্রেণি',S.classes.length,'classes',''],
+    ['👨‍🏫','শিক্ষক / কর্মচারী',staffCount,'staff','']
   ];
-  const statCards=cards.map(([icon,label,value,tab])=>`<button type="button" data-tab="${tab}" style="border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:18px;text-align:center;cursor:pointer;min-height:112px"><span style="display:block;font-size:26px;margin-bottom:4px">${icon}</span><b style="display:block;font-size:22px;color:var(--ac)">${bn(value)}</b><span class="mu">${esc(label)}</span></button>`).join('');
+  const stat=([icon,label,value,tab])=>`<button type="button" data-tab="${tab}" class="dash-stat"><span class="dash-ic">${icon}</span><b class="dash-num">${bn(value)}</b><span class="dash-lbl">${esc(label)}</span></button>`;
+  const stuStat=`<button type="button" data-tab="list" class="dash-stat dash-stu">
+    <span class="dash-top"><span class="dash-ic">🧑‍🎓</span><span class="dash-lbl">শিক্ষার্থী</span></span>
+    <b class="dash-num">${bn(S.students.length)}<small>মোট</small></b>
+    <span class="dash-split">
+      <span class="dash-pill boy"><i>👦</i>ছাত্র<b>${bn(boys)}</b></span>
+      <span class="dash-pill girl"><i>👧</i>ছাত্রী<b>${bn(girls)}</b></span>${others?`<span class="dash-pill"><i>👤</i>অন্যান্য<b>${bn(others)}</b></span>`:''}
+    </span>
+  </button>`;
+  const statCards=stat(cards[0])+stuStat+stat(cards[1]);
+
   return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>📊 ড্যাশবোর্ড</h2></div><div class="fp-scroll"><div class="fp-body">
-  <div class="card" style="border:0;box-shadow:none;padding:0;background:transparent"><p class="mu">মাদ্রাসা ব্যবস্থাপনার সারসংক্ষেপ</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">${statCards}</div></div>
+  <div class="card" style="border:0;box-shadow:none;padding:0;background:transparent"><p class="mu">মাদ্রাসা ব্যবস্থাপনার সারসংক্ষেপ</p><div class="dash-grid">${statCards}</div></div>
   ${S.classes.length?`<div class="card">${admStats()}</div>`:''}
   <div class="card"><h2>⚡ দ্রুত কার্যক্রম</h2><div class="row">
     ${S.isAdmin?'<button class="btn" data-tab="students">➕ নতুন শিক্ষার্থী</button><button class="btn s" data-tab="classes">📚 শ্রেণি ও বিষয়</button>':''}

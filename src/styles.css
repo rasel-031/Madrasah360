@@ -798,3 +798,28 @@ fieldset label{
 
 /* Sidebar slightly higher from top */
 #layout>nav.noprint{margin-top:6px!important;height:calc(100% - 6px)!important;max-height:calc(100% - 6px)!important}
+
+/* Modern smart dashboard stat cards with student breakdown */
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.dash-stat{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid color-mix(in srgb,var(--ac) 18%,var(--bd));background:linear-gradient(150deg,color-mix(in srgb,var(--ac) 9%,var(--card)),var(--card) 62%);color:var(--tx);border-radius:16px;padding:16px 18px;text-align:left;cursor:pointer;min-height:124px;box-shadow:0 10px 24px -20px color-mix(in srgb,var(--ac) 70%,transparent),inset 0 1px 0 color-mix(in srgb,#fff 45%,transparent);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.dash-stat:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ac) 45%,var(--bd));box-shadow:0 14px 26px -18px color-mix(in srgb,var(--ac) 70%,transparent)}
+.dash-stat:active{transform:translateY(0) scale(.99)}
+.dash-ic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;font-size:21px;background:color-mix(in srgb,var(--ac) 12%,var(--bg));border:1px solid color-mix(in srgb,var(--ac) 16%,var(--bd));margin-bottom:6px}
+.dash-num{display:flex;align-items:baseline;gap:6px;font-size:28px;font-weight:800;line-height:1.1;color:var(--ac);letter-spacing:.2px}
+.dash-num small{font-size:12px;font-weight:600;color:var(--mu);letter-spacing:0}
+.dash-lbl{font-size:13.5px;font-weight:600;color:var(--mu)}
+.dash-stu{background:linear-gradient(150deg,color-mix(in srgb,var(--ac) 14%,var(--card)),var(--card) 65%)}
+.dash-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.dash-top .dash-ic{margin-bottom:0}
+.dash-top .dash-lbl{font-size:14px;font-weight:700;color:var(--tx)}
+.dash-split{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;width:100%}
+.dash-pill{display:inline-flex;align-items:center;gap:5px;flex:1 1 84px;min-width:0;padding:5px 8px;border-radius:9px;font-size:12px;font-weight:600;background:var(--bg);border:1px solid var(--bd);color:var(--mu);white-space:nowrap}
+.dash-pill i{font-style:normal;font-size:13px;line-height:1}
+.dash-pill b{margin-left:auto;font-size:13px;font-weight:800;color:var(--tx)}
+.dash-pill.boy{background:color-mix(in srgb,#3b82f6 10%,var(--card));border-color:color-mix(in srgb,#3b82f6 24%,var(--bd));color:#2563eb}
+.dash-pill.girl{background:color-mix(in srgb,#ec4899 10%,var(--card));border-color:color-mix(in srgb,#ec4899 24%,var(--bd));color:#db2777}
+.dash-pill.boy b{color:#1d4ed8}
+.dash-pill.girl b{color:#be185d}
+html.dark .dash-pill.boy{color:#93c5fd}
+html.dark .dash-pill.girl{color:#f9a8d4}
+@media (max-width:480px){.dash-grid{grid-template-columns:1fr 1fr;gap:10px}.dash-stat{padding:14px;min-height:112px;border-radius:14px}.dash-num{font-size:24px}.dash-ic{width:36px;height:36px;font-size:19px}}
