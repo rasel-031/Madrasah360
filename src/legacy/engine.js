@@ -183,7 +183,15 @@ dashboard(){
     <span class="dash-top"><span class="dash-ic">👨‍🏫</span><span class="dash-lbl">শিক্ষক / কর্মচারী</span></span>
     <b class="dash-num"><small>মোট-</small>${bn(staffCount)}</b>
   </button>`;
-  const statCards=stat('🎓','শ্রেণি',S.classes.length,'classes')+stuStat+staffStat;
+  const clsStat=`<button type="button" data-tab="classes" class="dash-stat dash-stu dash-cls">
+    <span class="dash-top"><span class="dash-ic">🎓</span><span class="dash-lbl">শ্রেণি ও বিভাগ</span></span>
+    <b class="dash-num"><small>মোট-</small>${bn(S.classes.length)}</b>
+    <span class="dash-split">
+      <span class="dash-pill cls"><i>🏫</i>শ্রেণি<b>${bn(S.classes.length)}</b></span>
+      <span class="dash-pill div"><i>🧩</i>বিভাগ<b>${bn((S.divisions||[]).length)}</b></span>
+    </span>
+  </button>`;
+  const statCards=clsStat+stuStat+staffStat;
 
   return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>📊 ড্যাশবোর্ড</h2></div><div class="fp-scroll"><div class="fp-body">
   <div class="card" style="border:0;box-shadow:none;padding:0;background:transparent"><p class="mu">মাদ্রাসা ব্যবস্থাপনার সারসংক্ষেপ</p><div class="dash-grid">${statCards}</div></div>
