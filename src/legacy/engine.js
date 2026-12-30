@@ -337,7 +337,7 @@ exam(){
       <span class="dash-top"><span class="dash-ic">✏️</span><span class="dash-lbl">নম্বর ইনপুট</span></span>
       <b class="dash-num"><small>মোট-</small>${bn(numTotal)}</b>
       <span class="dash-split">
-        <span class="dash-pill boy">দেওয়া হয়েছে<b>${bn(numDone)}</b></span>
+        <span class="dash-pill boy">দেওয়া<b>${bn(numDone)}</b></span>
         <span class="dash-pill girl">বাকি<b>${bn(numLeft)}</b></span>
       </span>
     </button>
