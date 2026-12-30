@@ -823,3 +823,7 @@ fieldset label{
 html.dark .dash-pill.boy{color:#93c5fd}
 html.dark .dash-pill.girl{color:#f9a8d4}
 @media (max-width:480px){.dash-grid{grid-template-columns:1fr 1fr;gap:10px}.dash-stat{padding:14px;min-height:112px;border-radius:14px}.dash-num{font-size:24px}.dash-ic{width:36px;height:36px;font-size:19px}}
+
+/* মোট- style label in dashboard cards */
+.dash-num small{font-size:13px;font-weight:700;color:var(--mu)}
+.dash-staff{background:linear-gradient(150deg,color-mix(in srgb,var(--ac) 12%,var(--card)),var(--card) 65%)}

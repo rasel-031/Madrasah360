@@ -170,20 +170,20 @@ dashboard(){
   const boys=(S.students||[]).filter(x=>x.gender==='boy').length;
   const girls=(S.students||[]).filter(x=>x.gender==='girl').length;
   const others=(S.students||[]).length-boys-girls;
-  const cards=[
-    ['🎓','শ্রেণি',S.classes.length,'classes',''],
-    ['👨‍🏫','শিক্ষক / কর্মচারী',staffCount,'staff','']
-  ];
-  const stat=([icon,label,value,tab])=>`<button type="button" data-tab="${tab}" class="dash-stat"><span class="dash-ic">${icon}</span><b class="dash-num">${bn(value)}</b><span class="dash-lbl">${esc(label)}</span></button>`;
+  const stat=(icon,label,value,tab)=>`<button type="button" data-tab="${tab}" class="dash-stat"><span class="dash-ic">${icon}</span><b class="dash-num">${bn(value)}</b><span class="dash-lbl">${esc(label)}</span></button>`;
   const stuStat=`<button type="button" data-tab="list" class="dash-stat dash-stu">
     <span class="dash-top"><span class="dash-ic">🧑‍🎓</span><span class="dash-lbl">শিক্ষার্থী</span></span>
-    <b class="dash-num">${bn(S.students.length)}<small>মোট</small></b>
+    <b class="dash-num"><small>মোট-</small>${bn(S.students.length)}</b>
     <span class="dash-split">
       <span class="dash-pill boy"><i>👦</i>ছাত্র<b>${bn(boys)}</b></span>
       <span class="dash-pill girl"><i>👧</i>ছাত্রী<b>${bn(girls)}</b></span>${others?`<span class="dash-pill"><i>👤</i>অন্যান্য<b>${bn(others)}</b></span>`:''}
     </span>
   </button>`;
-  const statCards=stat(cards[0])+stuStat+stat(cards[1]);
+  const staffStat=`<button type="button" data-tab="staff" class="dash-stat dash-stu dash-staff">
+    <span class="dash-top"><span class="dash-ic">👨‍🏫</span><span class="dash-lbl">শিক্ষক / কর্মচারী</span></span>
+    <b class="dash-num"><small>মোট-</small>${bn(staffCount)}</b>
+  </button>`;
+  const statCards=stat('🎓','শ্রেণি',S.classes.length,'classes')+stuStat+staffStat;
 
   return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>📊 ড্যাশবোর্ড</h2></div><div class="fp-scroll"><div class="fp-body">
   <div class="card" style="border:0;box-shadow:none;padding:0;background:transparent"><p class="mu">মাদ্রাসা ব্যবস্থাপনার সারসংক্ষেপ</p><div class="dash-grid">${statCards}</div></div>
