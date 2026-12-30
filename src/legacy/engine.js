@@ -311,7 +311,6 @@ exam(){
   const recs=S.examAtt||[];
   let total=0,pres=0,abs=0;
   recs.forEach(r=>Object.values(r.p||{}).forEach(v=>{total++;if(v)pres++;else abs++}));
-  return`<div class="card fp-list-page"><div class="fp-list-hd"><h2>📝 পরীক্ষা ওভারভিউ</h2><p class="mu">পরীক্ষা সংক্রান্ত রিপোর্ট দেখুন।</p></div>
   const totalSubj=(S.classes||[]).reduce((a,c)=>a+(c.subjects||[]).length,0);
   return`<div class="card fp-list-page"><div class="fp-list-hd"><h2>📝 পরীক্ষা ওভারভিউ</h2><p class="mu">পরীক্ষা সংক্রান্ত রিপোর্ট দেখুন।</p></div>
   <div class="dash-grid" style="margin:12px 0">
