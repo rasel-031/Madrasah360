@@ -28,7 +28,7 @@ const partSum=l=>{const o={};l.forEach(sb=>partKeys(sb).forEach(k=>o[k]=(o[k]||0
 const partText=sb=>partKeys(sb).map(k=>PN[k]+' '+bn(sb.parts[k])).join(' + ');
 const normC=c=>{c.subjects=(c.subjects||[]).map(sb=>/[:ঃ：]\s*[\d০-৯.]+\s*$/.test(sb.name)?(p=>({id:sb.id,name:p[0],full:p[1]}))(parseSub(sb.name)):sb);return c};
 const rid=()=>'x'+Math.random().toString(36).slice(2,10);
-const S={classes:[],divisions:[],students:[],marks:{},parts:{},meta:{},tab:'dashboard',academicTab:'',studentTab:'',curriculumFilter:'',curriculumEdit:null,optionalGrp:'',optionalStudent:'',optionalFilter:'',optionalCls:'',extraTab:'',officeTab:'',examTab:'',noticeTab:'',staffTab:'',committeeTab:'',financeTab:'',rmAtt:0,cls:'',sub:'',stu:'',edit:null,ask:null,divisionEdit:null,dirty:false,db:null,ready:0,rcCls:''};
+const S={classes:[],divisions:[],students:[],marks:{},parts:{},meta:{},tab:'dashboard',academicTab:'',studentTab:'',curriculumFilter:'',curriculumEdit:null,optionalGrp:'',optionalStudent:'',optionalFilter:'',optionalCls:'',extraTab:'',officeTab:'',examTab:'',staffTab:'',committeeTab:'',financeTab:'',rmAtt:0,cls:'',sub:'',stu:'',edit:null,ask:null,divisionEdit:null,dirty:false,db:null,ready:0,rcCls:''};
 const TABS=[['dashboard','📊 ড্যাশবোর্ড'],['list','🧑‍🤝‍🧑 শিক্ষার্থী'],['academic','🎓 একাডেমিক'],['extracurricular','⚽ সহ-পাঠক্রমিক'],['office','🏢 অফিস ব্যবস্থাপনা'],['formportal','📄 ফরম পোর্টাল'],['exam','📝 পরীক্ষা ওভারভিউ'],['examactivity','📋 পরীক্ষা কার্যক্রম'],['resultmanagement','🏆 ফলাফল ব্যবস্থাপনা'],['staff','👥 শিক্ষক / কর্মচারী'],['committee','🏛️ পরিচালনা কমিটি'],['finance','💰 অর্থ ও হিসাব'],['profile','👤 আমার প্রোফাইল']];
 const EXTRA_G=[{id:'protisthan',ic:'🏛️',t:'প্রতিষ্ঠানের তালিকা',s:'মাদ্রাসার পরিচিতি ও তথ্য'},{id:'grishma',ic:'☀️',t:'গ্রীষ্মকালীন ক্রীড়া',s:'গ্রীষ্মের ক্রীড়া কার্যক্রম'},{id:'shit',ic:'❄️',t:'শীতকালীন ক্রীড়া',s:'শীতের ক্রীড়া কার্যক্রম'},{id:'notun',ic:'🎉',t:'নতুন কুড়ি',s:'নতুন কুড়ি কার্যক্রম'},{id:'onanno',ic:'📌',t:'অন্যান্য',s:'অন্যান্য সহ-পাঠক্রমিক কার্যক্রম'}];
 const FP_F=[{id:'admission',ic:'📝',t:'ভর্তি ফরম',s:'নতুন শিক্ষার্থীর ভর্তির তথ্য'},{id:'tc',ic:'📄',t:'ছাড়পত্র (টি.সি.)',s:'শিক্ষার্থীর ছাড়পত্র'},{id:'cert',ic:'🎓',t:'প্রশংসাপত্র',s:'মেধা ও ভালো ফলাফলের সনদ'},{id:'info',ic:'🗂️',t:'শিক্ষার্থীর তথ্য ফরম',s:'শিক্ষার্থীর পূর্ণ তথ্য সংগ্রহ'},{id:'att',ic:'🗓️',t:'উপস্থিতি তালিকা',s:'দৈনিক শ্রেণি উপস্থিতি শীট'}];
@@ -939,13 +939,7 @@ V.notice=function(){
   const en_=ad&&S.ne?S.notices.find(n=>n.id===S.ne):null;
   const add=ad?`<div class="card edc"><h2>${en_?'✏️ নোটিশ আপডেট':'➕ নতুন নোটিশ'}</h2><label>শিরোনাম *</label><input id="nt" autocomplete="off" value="${en_?esc(en_.title):''}"><label>বিস্তারিত *</label><textarea id="nb" style="min-height:90px">${en_?esc(en_.text):''}</textarea><div id="nmsg" class="fail" style="min-height:22px;margin-top:6px"></div><button class="btn" data-a="addNotice">${en_?'💾 আপডেট সংরক্ষণ করুন':'📢 নোটিশ প্রকাশ করুন'}</button>${en_?' <button class="btn" data-a="cancelNotice">বাতিল</button>':''}</div>`:'';
   const list=`<div class="card"><h2>📢 নোটিশ বোর্ড</h2>${S.notices.length?S.notices.map(n=>`<div style="border-top:1px solid var(--bd);padding:10px 0"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>${esc(n.title)}</b>${ad?`<span style="display:inline-flex;gap:6px;flex:0 0 auto"><button class="btn s t" data-a="editNotice" data-id="${esc(n.id)}">✏️ আপডেট</button><button class="btn d" data-a="delNotice" data-id="${esc(n.id)}">${S.ask===n.id?'⚠️ নিশ্চিত?':'🗑️ মুছুন'}</button></span>`:''}</div><div class="mu">${fmtMs(n.created)}</div><div style="white-space:pre-wrap;margin-top:4px">${esc(n.text)}</div></div>`).join(''):'<p class="mu">কোনো নোটিশ নেই।</p>'}</div>`;
-  const T=[{id:'board',ic:'📢',t:'নোটিশ বোর্ড',s:'প্রকাশিত সব নোটিশের তালিকা'}].concat(ad?[{id:'add',ic:'➕',t:'নতুন নোটিশ',s:'নতুন নোটিশ প্রকাশ করুন'}]:[]).concat([{id:'info',ic:'🔔',t:'গুরুত্বপূর্ণ তারিখ',s:'ফলাফল প্রকাশ ও নম্বর ইনপুটের শেষ তারিখ'}]);
-  if(!ad&&S.noticeTab==='add')S.noticeTab='';
-  const cur=T.find(t=>t.id===S.noticeTab);
-  const cards=`<div class="card fp-list-page"><div class="fp-list-hd"><h2>🔔 নোটিশ</h2><p class="mu">নোটিশ বোর্ড, নতুন নোটিশ ও গুরুত্বপূর্ণ তারিখ পরিচালনা করুন।</p></div><div class="fp-scroll"><div class="fp-cards" role="tablist">${T.map(t=>`<button type="button" class="fp-card${cur&&cur.id===t.id?' active':''}" data-notice-tab="${t.id}"><span class="fp-icon">${t.ic}</span><b class="fp-title">${t.t}</b><span class="fp-sub">${t.s}</span></button>`).join('')}</div></div></div>`;
-  if(!cur)return cards;
-  const body=cur.id==='info'?info:cur.id==='add'?add:list;
-  return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>${cur.ic} নোটিশ <span style="color:var(--mu)">›</span> ${cur.t}</h2><button type="button" class="btn s" data-a="noticeBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body">${body}</div></div></div>`;
+  return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>🔔 নোটিশ</h2></div><div class="fp-scroll"><div class="fp-body">${info}${add}${list}</div></div></div>`;
 };
 const _vm2=V.marks;V.marks=function(){const h=_vm2();if(S.isAdmin)return incBox()+h;const mb=incBox()+missBox();if(!pastDeadline())return mb+h;return mb+'<div class="card"><p class="fail">⛔ নম্বর ইনপুটের শেষ তারিখ ('+bn(esc(fmtDate(S.meta.inputEnd)))+') পার হয়ে গেছে। এখন আর নম্বর দেওয়া যাবে না।</p></div>'+h.replace(/class="mk"/g,'class="mk" disabled')};
 const _vm3=V.marks;V.marks=function(){const h=_vm3();const re=/(<div class="card">)(<h2>[^<]*— পূর্ণমান)/;if(!re.test(h))return h;return h.replace(re,'$1<div class="noprint" style="float:right;margin:0 0 6px 10px"><button class="btn" style="margin:0" data-a="resPdf" data-k="marks">📄 PDF সেভ করুন</button></div>$2')};
@@ -1335,7 +1329,6 @@ function render(){
       if(S.tab==='list'&&S.studentTab){const sl={enrollment:'ভর্তি ও নিবন্ধন',list:'শিক্ষার্থী প্রোফাইল ও তালিকা',attendance:'শিক্ষার্থী উপস্থিতি',promo:'শ্রেণি উন্নীতকরণ',alumni:'অ্যালামনাই',onanno:'অন্যান্য'};if(sl[S.studentTab])path.push(['list',sl[S.studentTab]]);}
       if(S.tab==='examactivity'&&S.examTab){const el={routine:'পরীক্ষার রুটিন',hall:'এক্সাম হল সেটআপ',duty:'কক্ষ পরিদর্শক সেটআপ'};if(el[S.examTab])path.push(['examactivity',el[S.examTab]]);}
       if(S.tab==='resultmanagement'&&S.rmAtt)path.push(['resultmanagement','পরীক্ষার্থী হাজিরা']);
-      if(S.tab==='notice'){const nl={board:'নোটিশ বোর্ড',add:S.ne?'নোটিশ আপডেট':'নতুন নোটিশ',info:'গুরুত্বপূর্ণ তারিখ'};if(nl[S.noticeTab])path.push(['notice',nl[S.noticeTab]]);}
       if(S.tab==='staff'){const sl={list:'শিক্ষক / কর্মচারী তালিকা',add:'নতুন শিক্ষক / কর্মচারী'};if(sl[S.staffTab])path.push(['staff',sl[S.staffTab]]);}
       if(S.tab==='committee'){const cl={members:'সদস্য তালিকা',meetings:'সভাসমূহ'};if(cl[S.committeeTab])path.push(['committee',cl[S.committeeTab]]);}
       if(S.tab==='finance'){const fl={income:'আয়-ব্যয়',due:'বকেয়া',report:'রিপোর্ট'};if(fl[S.financeTab])path.push(['finance',fl[S.financeTab]]);}
@@ -1506,15 +1499,12 @@ function askCfm(a,b){
 document.addEventListener('click',async e=>{
   const academicTab=e.target.closest('[data-academic-tab]');
   if(academicTab){S.tab='academic';S.academicTab=academicTab.dataset.academicTab;render();return}
-  const noticeTab=e.target.closest('[data-notice-tab]');
-  if(noticeTab){S.tab='notice';S.noticeTab=noticeTab.dataset.noticeTab;S.ne=null;render();return}
   const staffTab=e.target.closest('[data-staff-tab]');
   if(staffTab){S.tab='staff';S.staffTab=staffTab.dataset.staffTab;S.es=null;render();return}
   const committeeTab=e.target.closest('[data-committee-tab]');
   if(committeeTab){S.tab='committee';S.committeeTab=committeeTab.dataset.committeeTab;render();return}
   const financeTab=e.target.closest('[data-finance-tab]');
   if(financeTab){S.tab='finance';S.financeTab=financeTab.dataset.financeTab;render();return}
-  if(e.target.closest('[data-a="noticeBack"]')){S.noticeTab='';S.ne=null;render();return}
   if(e.target.closest('[data-a="staffBack"]')){S.staffTab='';S.es=null;render();return}
   if(e.target.closest('[data-a="committeeBack"]')){S.committeeTab='';render();return}
   if(e.target.closest('[data-a="financeBack"]')){S.financeTab='';render();return}
@@ -1530,7 +1520,7 @@ document.addEventListener('click',async e=>{
   if(e.target.closest('[data-a="rmBack"]')){S.tab='resultmanagement';S.rmAtt=0;render();return}
   if(e.target.closest('[data-a="examBack"]')){S.examTab='';render();return}
   if(e.target.closest('[data-a="officeBack"]')){S.officeTab='';render();return}
-  const tb=e.target.closest('[data-tab]');if(tb){S.tab=tb.dataset.tab;if(tb.dataset.tab==='extracurricular')S.extraTab='';if(tb.dataset.tab==='formportal')S.fpf='';if(tb.dataset.tab==='office')S.officeTab='';if(tb.dataset.tab==='academic')S.academicTab='';if(tb.dataset.tab==='list')S.studentTab='';if(tb.dataset.tab==='examactivity')S.examTab='';if(tb.dataset.tab==='resultmanagement')S.rmAtt=0;if(tb.dataset.tab==='notice')S.noticeTab='';if(tb.dataset.tab==='staff')S.staffTab='';if(tb.dataset.tab==='committee')S.committeeTab='';if(tb.dataset.tab==='finance')S.financeTab='';S.ask=null;S.stmsg='';S.es=null;S.mask=0;S.cmsg='';S.edit=null;render();return}
+  const tb=e.target.closest('[data-tab]');if(tb){S.tab=tb.dataset.tab;if(tb.dataset.tab==='extracurricular')S.extraTab='';if(tb.dataset.tab==='formportal')S.fpf='';if(tb.dataset.tab==='office')S.officeTab='';if(tb.dataset.tab==='academic')S.academicTab='';if(tb.dataset.tab==='list')S.studentTab='';if(tb.dataset.tab==='examactivity')S.examTab='';if(tb.dataset.tab==='resultmanagement')S.rmAtt=0;if(tb.dataset.tab==='staff')S.staffTab='';if(tb.dataset.tab==='committee')S.committeeTab='';if(tb.dataset.tab==='finance')S.financeTab='';S.ask=null;S.stmsg='';S.es=null;S.mask=0;S.cmsg='';S.edit=null;render();return}
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,id=b.dataset.id;
   try{
@@ -1656,10 +1646,10 @@ if(a==='selectCurriculumClass'){S.curriculumFilter=b.dataset.id;render();return}
   if(a==='addNotice'){
     const t=$('#nt').value.trim(),x=$('#nb').value.trim(),m=$('#nmsg');
     if(!t||!x){m.textContent='শিরোনাম ও বিস্তারিত দুটোই দিন।';return}
-    if(S.ne){const o=S.notices.find(n=>n.id===S.ne);if(o){await S.db.doc('notices/'+S.ne).set({title:t,text:x,created:o.created||Date.now(),updated:Date.now()});S.ne=null;S.noticeTab='board';render();toast('✅ নোটিশ আপডেট হয়েছে।');return}S.ne=null}
-    await S.db.doc('notices/'+rid()).set({title:t,text:x,created:Date.now()});S.noticeTab='board';render();return}
-  if(a==='editNotice'){S.ne=id;S.ask=null;S.noticeTab='add';render();window.scrollTo(0,0);return}
-  if(a==='cancelNotice'){S.ne=null;S.noticeTab='board';render();return}
+    if(S.ne){const o=S.notices.find(n=>n.id===S.ne);if(o){await S.db.doc('notices/'+S.ne).set({title:t,text:x,created:o.created||Date.now(),updated:Date.now()});S.ne=null;render();toast('✅ নোটিশ আপডেট হয়েছে।');return}S.ne=null}
+    await S.db.doc('notices/'+rid()).set({title:t,text:x,created:Date.now()});render();return}
+  if(a==='editNotice'){S.ne=id;S.ask=null;render();window.scrollTo(0,0);return}
+  if(a==='cancelNotice'){S.ne=null;render();return}
   if(a==='delNotice'){
     if(S.ask!==id){S.ask=id;render();return}
     await S.db.doc('notices/'+id).delete();S.ask=null;return}
