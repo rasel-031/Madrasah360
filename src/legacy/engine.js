@@ -809,7 +809,7 @@ V.students=function(){
   return`${admBrief()}<div class="card">${recentStu()}</div>`;
 };
 V.list=function(){
-  const T=[{id:'enrollment',ic:'📝',t:'ভর্তি ও নিবন্ধন',s:'নতুন শিক্ষার্থীর ভর্তি ও নিবন্ধন'},{id:'list',ic:'📋',t:'শিক্ষার্থী প্রোফাইল ও তালিকা',s:'সব শিক্ষার্থীর তালিকা, খোঁজা ও আপডেট'},{id:'attendance',ic:'✅',t:'শিক্ষার্থী উপস্থিতি',s:'দৈনিক শিক্ষার্থী উপস্থিতি'},{id:'promo',ic:'⬆️',t:'শ্রেণি উন্নীতকরণ',s:'শিক্ষার্থীকে পরের শ্রেণিতে নেওয়া'},{id:'alumni',ic:'🎓',t:'অ্যালামনাই',s:'পাস করা শিক্ষার্থীর তালিকা'}];
+  const T=[{id:'enrollment',ic:'📝',t:'ভর্তি ও নিবন্ধন',s:'নতুন শিক্ষার্থীর ভর্তি ও নিবন্ধন'},{id:'list',ic:'📋',t:'শিক্ষার্থী প্রোফাইল ও তালিকা',s:'সব শিক্ষার্থীর তালিকা, খোঁজা ও আপডেট'},{id:'attendance',ic:'✅',t:'শিক্ষার্থী উপস্থিতি',s:'দৈনিক শিক্ষার্থী উপস্থিতি'},{id:'promo',ic:'⬆️',t:'শ্রেণি উন্নীতকরণ',s:'শিক্ষার্থীকে পরের শ্রেণিতে নেওয়া'},{id:'alumni',ic:'🎓',t:'অ্যালামনাই',s:'পাস করা শিক্ষার্থীর তালিকা'},{id:'onanno',ic:'📌',t:'অন্যান্য',s:'অন্যান্য শিক্ষার্থী কার্যক্রম'}];
   if(!S.isAdmin&&(S.studentTab==='enrollment'||S.studentTab==='promo'))S.studentTab='';
   const avail=T.filter(t=>S.isAdmin||(t.id!=='enrollment'&&t.id!=='promo'));
   const cur=avail.find(t=>t.id===S.studentTab);
@@ -820,6 +820,7 @@ V.list=function(){
   if(cur.id==='promo')return pg(V.promo());
   if(cur.id==='attendance')return pg(attView());
   if(cur.id==='alumni')return pg(alumniView());
+  if(cur.id==='onanno')return pg(`<div class="card"><h2>📌 অন্যান্য</h2><p class="mu">অন্যান্য এখনো যোগ করা হয়নি।</p></div>`);
   const c=curCls();if(!c)return pg(empty('আগে শ্রেণি যোগ করুন।'));
   const lg=listGrp(c),all=listStu(c),rl=all.find(s=>s.id===S.rl)?S.rl:'',L=rl?all.filter(s=>s.id===rl):all;
   const sg=L.filter(s=>s.gender==='boy').length,gg=L.filter(s=>s.gender==='girl').length;
@@ -1309,7 +1310,7 @@ function render(){
       if(S.tab==='formportal'){const ff=FP_F.find(f=>f.id===S.fpf);if(ff)path.push(['formportal',ff.t]);}
       if(S.tab==='office'){const og=OFF_G.find(g=>g.id===S.officeTab);if(og)path.push(['office',og.t]);}
       if(S.tab==='academic'){const al={classgroups:'শ্রেণি ও বিভাগ',curriculum:'কারিকুলাম ও বিষয়',optional:'ঐচ্ছিক ও ৪র্থ বিষয় নির্বাচন',routine:'ক্লাস রুটিন',onanno:'অন্যান্য'};if(al[S.academicTab])path.push(['academic',al[S.academicTab]]);}
-      if(S.tab==='list'&&S.studentTab){const sl={enrollment:'ভর্তি ও নিবন্ধন',list:'শিক্ষার্থী প্রোফাইল ও তালিকা',attendance:'শিক্ষার্থী উপস্থিতি',promo:'শ্রেণি উন্নীতকরণ',alumni:'অ্যালামনাই'};if(sl[S.studentTab])path.push(['list',sl[S.studentTab]]);}
+      if(S.tab==='list'&&S.studentTab){const sl={enrollment:'ভর্তি ও নিবন্ধন',list:'শিক্ষার্থী প্রোফাইল ও তালিকা',attendance:'শিক্ষার্থী উপস্থিতি',promo:'শ্রেণি উন্নীতকরণ',alumni:'অ্যালামনাই',onanno:'অন্যান্য'};if(sl[S.studentTab])path.push(['list',sl[S.studentTab]]);}
     }
     breadcrumb.innerHTML=path.map(([tab,label],i)=>{
       const last=i===path.length-1;
