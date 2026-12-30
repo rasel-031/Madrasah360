@@ -1952,11 +1952,6 @@ new MutationObserver(nb).observe(document.body,{childList:true,subtree:true});
 nb();
 render();
 
-// স্ক্রলবার: শুধু মাউসের চাকা বা টাচে স্ক্রল করার সময় দেখা যায়
-(()=>{const R=document.documentElement;let t=null;const show=()=>{R.classList.add('scroll-on');clearTimeout(t);t=setTimeout(()=>R.classList.remove('scroll-on'),900)};
-  addEventListener('wheel',show,{passive:true});addEventListener('touchmove',show,{passive:true});addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key))show()});
-})();
-
 // লাইট / ডার্ক মোড (পছন্দ এই ডিভাইসে মনে রাখা হয়; বাটন সেটিংস পাতায়)
 (()=>{const R=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
   const dark=()=>R.dataset.theme?R.dataset.theme==='dark':mq.matches;
