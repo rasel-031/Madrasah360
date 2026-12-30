@@ -316,7 +316,7 @@ exam(){
   (S.students||[]).forEach(st=>{const c=S.classes.find(x=>x.id===st.classId);if(!c)return;stSubs(st,c).forEach(sb=>{numTotal++;if(entered(st.id,sb))numDone++})});
   const numLeft=numTotal-numDone;
   return`<div class="card fp-list-page"><div class="fp-list-hd"><h2>📝 পরীক্ষা ওভারভিউ</h2><p class="mu">পরীক্ষা সংক্রান্ত রিপোর্ট দেখুন।</p></div>
-  <div class="dash-grid" style="margin:12px auto;max-width:none;padding:0 24px">
+  <div class="dash-grid" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;padding:0 24px;margin:12px auto;max-width:none">
     <button type="button" class="dash-stat dash-stu">
       <span class="dash-top"><span class="dash-ic">📋</span><span class="dash-lbl">পরীক্ষার্থী উপস্থিতি</span></span>
       <b class="dash-num"><small>মোট-</small>${bn(total)}</b>
