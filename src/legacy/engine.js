@@ -1388,7 +1388,7 @@ function cfInfo(a,id,b=null){
 function openCurriculumModal(cid='',sid=''){
   const c=cid?(S.classes.find(x=>x.id===cid)||null):null;
   const s=c&&sid?c.subjects.find(x=>x.id===sid):null;
-  const classOptions=S.classes.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
+  const classOptions=S.classes.map(x=>`<option value="${esc(x.id)}"${c&&x.id===c.id?' selected':''}>${esc(x.name)}</option>`).join('');
   const cq=s?.parts?.cq??50,mcq=s?.parts?.mcq??25,pr=s?.parts?.pr??25;
   const o=document.createElement('div');
   o.className='cfo noprint';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
