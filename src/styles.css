@@ -791,3 +791,7 @@ fieldset label{
 /* Breadcrumb slightly lower below top navbar */
 .wrap>#breadcrumb{margin-top:12px!important}
 @media (max-width:760px){.wrap>#breadcrumb{margin-top:10px!important}}
+
+/* Sidebar starts slightly lower and ends at same bottom */
+#layout>nav.noprint{margin-top:12px!important;height:calc(100% - 12px)!important;max-height:calc(100% - 12px)!important}
+@media (max-width:760px){#layout>nav.noprint{margin-top:0!important;height:auto!important;max-height:none!important}}
