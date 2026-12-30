@@ -19,7 +19,6 @@ export default function App() {
           দাসপাড়া আলিম মাদ্রাসা{' '}
           <span className="yrow">
             <span id="yr" className="yr"></span>
-            <button className="ab" id="thm" type="button">🌙 ডার্ক মোড</button>
           </span>
           <span id="today" className="today"></span>
         </h1>
