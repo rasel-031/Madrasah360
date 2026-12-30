@@ -1,11 +1,10 @@
 import LOGO from '../assets/logo.js';
-import {tr,translateDom} from './i18n.js';
 
 
 document.querySelectorAll('img.lg').forEach(x=>{x.src=LOGO});
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const bn=n=>S.lang==='en'?String(n):String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const en=s=>String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
 function parseSub(x){const N='[\\d০-৯]+(?:\\.[\\d০-৯]+)?',m=String(x).trim().match(new RegExp('^(.*?)\\s*[:ঃ：]\\s*('+N+'(?:\\s*\\+\\s*'+N+'){0,2})(?:\\s*[:ঃ：]\\s*(ঐচ্ছিক|অতিরিক্ত|opt|\\*))?\\s*$'));if(!m)return[String(x).trim(),100,false,null];
   const v=m[2].split('+').map(n=>parseFloat(en(n.trim()))||0),sum=v.reduce((a,b)=>a+b,0);
@@ -29,21 +28,16 @@ const partSum=l=>{const o={};l.forEach(sb=>partKeys(sb).forEach(k=>o[k]=(o[k]||0
 const partText=sb=>partKeys(sb).map(k=>PN[k]+' '+bn(sb.parts[k])).join(' + ');
 const normC=c=>{c.subjects=(c.subjects||[]).map(sb=>/[:ঃ：]\s*[\d০-৯.]+\s*$/.test(sb.name)?(p=>({id:sb.id,name:p[0],full:p[1]}))(parseSub(sb.name)):sb);return c};
 const rid=()=>'x'+Math.random().toString(36).slice(2,10);
-const S={lang:(()=>{try{return localStorage.getItem('lang')==='en'?'en':'bn'}catch(x){return 'bn'}})(),classes:[],divisions:[],students:[],marks:{},parts:{},meta:{},tab:'dashboard',academicTab:'',studentTab:'',curriculumFilter:'',curriculumEdit:null,optionalGrp:'',optionalStudent:'',optionalFilter:'',optionalCls:'',extraTab:'',officeTab:'',examTab:'',staffTab:'',committeeTab:'',financeTab:'',rmAtt:0,rmOn:0,cls:'',sub:'',stu:'',edit:null,ask:null,divisionEdit:null,dirty:false,db:null,ready:0,rcCls:''};
+const S={classes:[],divisions:[],students:[],marks:{},parts:{},meta:{},tab:'dashboard',academicTab:'',studentTab:'',curriculumFilter:'',curriculumEdit:null,optionalGrp:'',optionalStudent:'',optionalFilter:'',optionalCls:'',extraTab:'',officeTab:'',examTab:'',staffTab:'',committeeTab:'',financeTab:'',rmAtt:0,rmOn:0,cls:'',sub:'',stu:'',edit:null,ask:null,divisionEdit:null,dirty:false,db:null,ready:0,rcCls:''};
 const TABS=[['dashboard','📊 ড্যাশবোর্ড'],['list','🧑‍🤝‍🧑 শিক্ষার্থী'],['academic','🎓 একাডেমিক'],['extracurricular','⚽ সহ-পাঠক্রমিক'],['office','🏢 অফিস ব্যবস্থাপনা'],['formportal','📄 ফরম পোর্টাল'],['exam','📝 পরীক্ষা ওভারভিউ'],['examactivity','📋 পরীক্ষা কার্যক্রম'],['resultmanagement','🏆 ফলাফল ব্যবস্থাপনা'],['staff','👥 শিক্ষক / কর্মচারী'],['committee','🏛️ পরিচালনা কমিটি'],['finance','💰 অর্থ ও হিসাব'],['profile','👤 আমার প্রোফাইল']];
 const EXTRA_G=[{id:'protisthan',ic:'🏛️',t:'প্রতিষ্ঠানের তালিকা',s:'প্রতিষ্ঠান পরিচিতি ও তথ্য'},{id:'grishma',ic:'☀️',t:'গ্রীষ্মকালীন ক্রীড়া',s:'গ্রীষ্মের ক্রীড়া কার্যক্রম'},{id:'shit',ic:'❄️',t:'শীতকালীন ক্রীড়া',s:'শীতের ক্রীড়া কার্যক্রম'},{id:'notun',ic:'🎉',t:'নতুন কুড়ি',s:'নতুন কুড়ি কার্যক্রম'},{id:'onanno',ic:'📌',t:'অন্যান্য',s:'অন্যান্য সহ-পাঠক্রমিক কার্যক্রম'}];
 const FP_F=[{id:'admission',ic:'📝',t:'ভর্তি ফরম',s:'নতুন শিক্ষার্থীর ভর্তির তথ্য'},{id:'tc',ic:'📄',t:'ছাড়পত্র (টি.সি.)',s:'শিক্ষার্থীর ছাড়পত্র'},{id:'cert',ic:'🎓',t:'প্রশংসাপত্র',s:'মেধা ও ভালো ফলাফলের সনদ'},{id:'info',ic:'🗂️',t:'শিক্ষার্থীর তথ্য ফরম',s:'শিক্ষার্থীর পূর্ণ তথ্য সংগ্রহ'},{id:'att',ic:'🗓️',t:'উপস্থিতি তালিকা',s:'দৈনিক শ্রেণি উপস্থিতি শীট'},{id:'onanno',ic:'📌',t:'অন্যান্য',s:'অন্যান্য ফরম ও দরকারি কাগজ'}];
 const OFF_G=[{id:'beton',ic:'💰',t:'বেতন শীট',s:'শিক্ষক/কর্মচারীদের মাসিক বেতন শীট'},{id:'niyog',ic:'📜',t:'নিয়োগপত্র',s:'নতুন শিক্ষক/কর্মচারীর নিয়োগপত্র'},{id:'joining',ic:'📝',t:'যোগদানপত্র',s:'নতুন শিক্ষক/কর্মচারীর যোগদানপত্র'},{id:'chuti',ic:'🗓️',t:'ছুটির আবেদন',s:'ছুটির আবেদন ফরম'},{id:'onanno',ic:'📌',t:'অন্যান্য',s:'অন্যান্য অফিস কার্যক্রম'}];
 const RM_TABS={resultmanagement:'🙋 পরীক্ষার্থী হাজিরা',marks:'✏️ নম্বর ইনপুট',pending:'⏳ নম্বর ইনপুট না দেওয়ার তালিকা',result:'🏆 শ্রেণির ফলাফল',single:'🧾 ব্যক্তিগত রেজাল্ট'};
 const EXAM_TABS={routine:'📅 পরীক্ষার রুটিন',hall:'🏫 এক্সাম হল সেটআপ',duty:'🧑‍🏫 কক্ষ পরিদর্শক সেটআপ'};
-const EN_TAB={dashboard:'Dashboard',list:'Students',academic:'Academic',extracurricular:'Co-curricular',office:'Office Management',formportal:'Form Portal',exam:'Exam Overview',examactivity:'Exam Activity',resultmanagement:'Result Management',staff:'Teachers / Staff',committee:'Governing Committee',finance:'Finance & Accounts',profile:'My Profile'};
-const EN_BC={'ড্যাশবোর্ড':'Dashboard','একাডেমিক':'Academic','শিক্ষার্থী ব্যবস্থাপনা':'Student Management','সহ-পাঠক্রমিক':'Co-curricular','অফিস ব্যবস্থাপনা':'Office Management','ফরম পোর্টাল':'Form Portal','পরীক্ষা ওভারভিউ':'Exam Overview','পরীক্ষা কার্যক্রম':'Exam Activity','ফলাফল ব্যবস্থাপনা':'Result Management','শিক্ষক / কর্মচারী':'Teachers / Staff','অর্থ ও হিসাব ব্যবস্থাপনা':'Finance & Accounts Management','শিক্ষক / কর্মচারী ব্যবস্থাপনা':'Teachers / Staff Management','পরিচালনা কমিটি':'Governing Committee','অর্থ ও হিসাব':'Finance & Accounts','নোটিশ':'Notice','প্রোফাইল':'Profile','সেটিংস':'Settings','অন্যান্য':'Others','শ্রেণি ও বিভাগ':'Classes & Sections','কারিকুলাম ও বিষয়':'Curriculum & Subjects','ঐচ্ছিক ও ৪র্থ বিষয় নির্বাচন':'Optional & 4th Subject','ক্লাস রুটিন':'Class Routine','ভর্তি ও নিবন্ধন':'Admission & Registration','শিক্ষার্থী প্রোফাইল ও তালিকা':'Student List','শিক্ষার্থী উপস্থিতি':'Student Attendance','শ্রেণি উন্নীতকরণ':'Promotion','অ্যালামনাই':'Alumni','পরীক্ষার রুটিন':'Exam Routine','এক্সাম হল সেটআপ':'Exam Hall Setup','কক্ষ পরিদর্শক সেটআপ':'Room Invigilator Setup','পরীক্ষার্থী হাজিরা':'Exam Attendance','সদস্য তালিকা':'Member List','সভাসমূহ':'Meetings','শিক্ষক / কর্মচারী তালিকা':'Teachers / Staff List','নতুন শিক্ষক / কর্মচারী':'New Teacher / Staff','আয়-ব্যয়':'Income & Expense','বকেয়া':'Dues','রিপোর্ট':'Report','পরীক্ষার ফি':'Exam Fee','🏫 মূল কার্যক্রম':'🏫 Main','🧮 মূল্যায়ন':'🧮 Evaluation','🏢 অফিস ব্যবস্থাপনা':'🏢 Office','🏛️ প্রশাসন ও অর্থ':'🏛️ Admin & Finance'};
-const lc=l=>S.lang==='en'?(EN_BC[l]||l):l;
-const tabLbl=t=>S.lang==='en'&&EN_TAB[t[0]]?t[1].split(' ')[0]+' '+EN_TAB[t[0]]:t[1];
-const setHead=()=>{document.documentElement.lang=S.lang;};
 const navSub=()=>'';
 const NAVG=[['🏫 মূল কার্যক্রম',['dashboard','list','academic','extracurricular','students']],['🧮 মূল্যায়ন',['exam','examactivity','resultmanagement']],['🏢 অফিস ব্যবস্থাপনা',['office','formportal']],['🏛️ প্রশাসন ও অর্থ',['staff','committee','finance']]];
-const navHead=(t,i,L)=>{const g=k=>NAVG.find(x=>x[1].includes(k)),c=g(t[0]);return c&&(!i||g(L[i-1][0])!==c)?'<div class="navh">'+lc(c[0])+'</div>':''};
+const navHead=(t,i,L)=>{const g=k=>NAVG.find(x=>x[1].includes(k)),c=g(t[0]);return c&&(!i||g(L[i-1][0])!==c)?'<div class="navh">'+c[0]+'</div>':''};
 function grade(p){return p>=80?['A+',5]:p>=70?['A',4]:p>=60?['A-',3.5]:p>=50?['B',3]:p>=40?['C',2]:p>=33?['D',1]:['F',0]}
 function letter(g){return g>=5?'A+':g>=4?'A':g>=3.5?'A-':g>=3?'B':g>=2?'C':g>=1?'D':'F'}
 const curCls=()=>S.classes.find(c=>c.id===S.cls);
@@ -407,14 +401,12 @@ document.addEventListener('input',e=>{
 document.addEventListener('input',e=>{if(e.target.id==='un'||e.target.id==='ud')delete e.target.dataset.auto});
 function userForm(title){return`<div class="card edc"><h2>${title}</h2><div class="mu" style="margin-bottom:10px"><b>নিয়ম:</b><ol style="margin:4px 0 4px;padding-left:20px"><li>আগে “➕ নতুন শিক্ষক / কর্মচারী যোগ করুন” থেকে নাম, পদবি, মোবাইল নম্বর, শ্রেণি ও বিষয় যোগ করুন।</li><li>তারপর এখানে সেই মোবাইল নম্বর লিখুন। নাম ও পদবি নিজে থেকে বসে যাবে।</li><li>পাসওয়ার্ড দিন (কমপক্ষে ৬ অক্ষর), তারপর “➕ ইউজার তৈরি করুন” চাপুন।</li></ol><span class="fail" style="color:var(--bad);font-weight:600">শিক্ষক / কর্মচারীর তালিকায় নেই এমন নম্বরে অ্যাকাউন্ট খোলা যাবে না। (তালিকায় মোবাইল নম্বর না থাকলে আপডেট করুন)</span></div><div class="row"><div><label>মোবাইল নম্বর *</label><input id="ue" required type="tel" inputmode="tel" placeholder="০১XXXXXXXXX" autocomplete="off"></div><div><label>পাসওয়ার্ড *</label><input id="up" required type="text" autocomplete="off"></div></div><div class="row"><div><label>ব্যবহারকারীর নাম *</label><input id="un" required autocomplete="off"></div><div><label>পদবি *</label><input id="ud" required placeholder="যেমন: প্রভাষক" autocomplete="off"></div></div><div id="umsg" style="min-height:22px;margin-top:6px;font-weight:600;color:${S.umok?'var(--ac)':'var(--bad)'}">${esc(S.umsg||'')}</div><button class="btn" data-a="addUser">➕ ইউজার তৈরি করুন</button></div>`}
 V.admin=function(){
-  const en=S.lang==='en',dark=window.__isDark?window.__isDark():false;
-  const tx=(b,e)=>en?e:b;
+  const dark=window.__isDark?window.__isDark():false;
   const head=(ic,t)=>`<div class="set-head"><span class="set-ic">${ic}</span><h2>${t}</h2></div>`;
-  return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>${tx('⚙️ সেটিংস','⚙️ Settings')}</h2></div><div class="fp-scroll"><div class="fp-body">
-  <div class="card set-card">${head('🎨',tx('থিম','Theme'))}<p class="mu">${tx('লাইট বা ডার্ক মোড বাছুন। এই ডিভাইসে মনে রাখা হবে।','Choose light or dark mode. Saved on this device.')}</p><div class="seg" role="group">${dark?`<button type="button" data-a="setTheme" data-v="light" aria-pressed="false">☀️ ${tx('লাইট','Light')}</button><button type="button" class="on" data-a="setTheme" data-v="dark" aria-pressed="true">🌙 ${tx('ডার্ক','Dark')}</button>`:`<button type="button" class="on" data-a="setTheme" data-v="light" aria-pressed="true">☀️ ${tx('লাইট','Light')}</button><button type="button" data-a="setTheme" data-v="dark" aria-pressed="false">🌙 ${tx('ডার্ক','Dark')}</button>`}</div></div>
-  <div class="card set-card">${head('🌐',tx('ভাষা','Language'))}<p class="mu">${tx('বাংলা বা ইংরেজি ভাষা বাছুন।','Choose Bangla or English.')}</p><div class="seg" role="group">${en?`<button type="button" data-a="setLang" data-v="bn" aria-pressed="false">🇧🇩 বাংলা</button><button type="button" class="on" data-a="setLang" data-v="en" aria-pressed="true">🇬🇧 English</button>`:`<button type="button" class="on" data-a="setLang" data-v="bn" aria-pressed="true">🇧🇩 বাংলা</button><button type="button" data-a="setLang" data-v="en" aria-pressed="false">🇬🇧 English</button>`}</div></div>
-  <div class="card set-card">${head('🪪',tx('অ্যাকাউন্ট','Account'))}<p class="mu">${tx('এখানে শুধু সুপার অ্যাডমিন অ্যাক্সেস ব্যবহার করতে পারবেন।','Only the super admin can use this area.')}</p><div class="set-info"><div class="set-kv"><span>${tx('অ্যাকাউন্ট','Account')}</span><b>${esc(S.admEmail||SUPER_ADMIN_EMAIL)}</b></div><div class="set-kv"><span>${tx('ভূমিকা','Role')}</span><b class="set-badge">🔐 ${tx('সুপার অ্যাডমিন','Super Admin')}</b></div></div></div>
-  <div class="card set-card">${head('🚪',tx('সেশন','Session'))}<p class="mu">${tx('এই ডিভাইস থেকে লগআউট করুন।','Log out from this device.')}</p><button type="button" class="set-btn" data-a="logout">🚪 ${tx('লগআউট','Logout')}<span aria-hidden="true">→</span></button></div>
+  return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>⚙️ সেটিংস</h2></div><div class="fp-scroll"><div class="fp-body">
+  <div class="card set-card">${head('🎨','থিম')}<p class="mu">লাইট বা ডার্ক মোড বাছুন। এই ডিভাইসে মনে রাখা হবে।</p><div class="seg" role="group">${dark?`<button type="button" data-a="setTheme" data-v="light" aria-pressed="false">☀️ লাইট</button><button type="button" class="on" data-a="setTheme" data-v="dark" aria-pressed="true">🌙 ডার্ক</button>`:`<button type="button" class="on" data-a="setTheme" data-v="light" aria-pressed="true">☀️ লাইট</button><button type="button" data-a="setTheme" data-v="dark" aria-pressed="false">🌙 ডার্ক</button>`}</div></div>
+  <div class="card set-card">${head('🪪','অ্যাকাউন্ট')}<p class="mu">এখানে শুধু সুপার অ্যাডমিন অ্যাক্সেস ব্যবহার করতে পারবেন।</p><div class="set-info"><div class="set-kv"><span>অ্যাকাউন্ট</span><b>${esc(S.admEmail||SUPER_ADMIN_EMAIL)}</b></div><div class="set-kv"><span>ভূমিকা</span><b class="set-badge">🔐 সুপার অ্যাডমিন</b></div></div></div>
+  <div class="card set-card">${head('🚪','সেশন')}<p class="mu">এই ডিভাইস থেকে লগআউট করুন।</p><button type="button" class="set-btn" data-a="logout">🚪 লগআউট<span aria-hidden="true">→</span></button></div>
   </div></div></div>`;
 };
 const mobOf=u=>u.mobile||(isMob(u.email)?u.email:'');
@@ -1354,18 +1346,17 @@ function render(){
     }
     breadcrumb.innerHTML=path.map(([tab,label],i)=>{
       const last=i===path.length-1;
-      const item=last?'<button type="button" class="bc-current" aria-current="page" data-tab="'+esc(tab)+'">'+esc(lc(label))+'</button>':'<button type="button" data-tab="'+esc(tab)+'">'+esc(lc(label))+'</button>';
+      const item=last?'<button type="button" class="bc-current" aria-current="page" data-tab="'+esc(tab)+'">'+esc(label)+'</button>':'<button type="button" data-tab="'+esc(tab)+'">'+esc(label)+'</button>';
       return i?'<span class="bc-sep">&gt;</span>'+item:item;
     }).join('');
   }
-  $('#yr').textContent=(S.lang==='en'?'Academic Year ':'শিক্ষাবর্ষ ')+bn(new Date().getFullYear());
-  {const en=S.lang==='en';const t=(id,txt)=>{const el=$('#'+id);if(el)el.textContent=txt};t('adm',en?'⚙️ Settings':'⚙️ সেটিংস');t('pfb',en?'👤 My Profile':'👤 আমার প্রোফাইল');const lo=document.querySelector('[data-a="logout"]');if(lo)lo.textContent=en?'🚪 Logout':'🚪 লগআউট';}
+  $('#yr').textContent='শিক্ষাবর্ষ '+bn(new Date().getFullYear());
   if(!S.isAdmin&&['admin','students','promo','pending','staff','staffadd'].includes(S.tab))S.tab='list';
   $('#adm').style.display=S.isAdmin?'':'none';
   {const p=$('#pfb');if(p){p.style.display=S.isAdmin?'none':'';p.classList.toggle('on',S.tab==='profile')}}
   fillProfile();
   const sidebarKeys=new Set(NAVG.flatMap(g=>g[1]));
-  $('#nav').innerHTML=TABS.filter(t=>sidebarKeys.has(t[0])&&(S.isAdmin||!['profile','staff','staffadd'].includes(t[0]))).map((t,i,L)=>navHead(t,i,L)+`<button data-tab="${t[0]}" class="${S.tab===t[0]||(t[0]==='resultmanagement'&&RM_TABS[S.tab])?'on':''}">${tabLbl(t).replace(' ',' ')}${t[0]==='pending'&&allDone()!==null?(allDone()?'<span style="margin-left:8px">✅</span>':'<span title="যতগুলো শ্রেণিতে নম্বর বাকি" style="display:inline-block;margin-left:8px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#e53935;color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center;vertical-align:middle">'+bn(incClasses().length)+'</span>'):''}${t[0]==='promo'&&promoDue()?'<span title="নতুন বছর" style="margin-left:8px">🔔</span>':''}${t[0]==='marks'&&missCount()?'<span style="position:absolute;top:-6px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#e53935;color:#fff;font-size:11px;font-weight:700;line-height:19px;text-align:center;box-shadow:0 0 0 2px var(--bg)">'+(missCount()>99?'১০০+':bn(missCount()))+'</span>':''}</button>`+navSub(t[0])).join('');
+  $('#nav').innerHTML=TABS.filter(t=>sidebarKeys.has(t[0])&&(S.isAdmin||!['profile','staff','staffadd'].includes(t[0]))).map((t,i,L)=>navHead(t,i,L)+`<button data-tab="${t[0]}" class="${S.tab===t[0]||(t[0]==='resultmanagement'&&RM_TABS[S.tab])?'on':''}">${t[1].replace(' ',' ')}${t[0]==='pending'&&allDone()!==null?(allDone()?'<span style="margin-left:8px">✅</span>':'<span title="যতগুলো শ্রেণিতে নম্বর বাকি" style="display:inline-block;margin-left:8px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#e53935;color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center;vertical-align:middle">'+bn(incClasses().length)+'</span>'):''}${t[0]==='promo'&&promoDue()?'<span title="নতুন বছর" style="margin-left:8px">🔔</span>':''}${t[0]==='marks'&&missCount()?'<span style="position:absolute;top:-6px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#e53935;color:#fff;font-size:11px;font-weight:700;line-height:19px;text-align:center;box-shadow:0 0 0 2px var(--bg)">'+(missCount()>99?'১০০+':bn(missCount()))+'</span>':''}</button>`+navSub(t[0])).join('');
   if(!S.db){$('#app').innerHTML=empty('ডাটাবেস চালু করা যায়নি। ইন্টারনেট সংযোগ দেখে পেজ রিলোড করুন (Firebase-এ Anonymous সাইন-ইন চালু আছে কিনা দেখুন)।');return}
   if(S.ready<4){$('#app').innerHTML='<p class="mu">লোড হচ্ছে…</p>';return}
   let __b=V[S.tab]();
@@ -1374,7 +1365,6 @@ function render(){
   $('#app').innerHTML=__b;
   if(S.tab==='admin'||S.tab==='staff')applyUq();
   applyPager();
-  trAll();
 }
 function safeRender(){if(!S.auth)return;const a=document.activeElement;if(a&&a.classList&&(a.classList.contains('mk')||a.classList.contains('pk')||a.classList.contains('pr')||a.closest('.edc'))){S.dirty=true;return}render()}
 const sub=(name,fn)=>{let first=true;S.db.collection(name).onSnapshot(s=>{fn(s);if(first){first=false;S.ready++}safeRender()},()=>{if(first){first=false;S.ready++}safeRender()})};
@@ -1546,7 +1536,6 @@ document.addEventListener('click',async e=>{
   try{
   if(a==='stuView'||a==='alView'){const s=(a==='alView'?S.alumni:S.students).find(x=>x.id===id);if(s)openStuView(s,a==='alView');return}
   if(a==='setTheme'){if(window.__setTheme)window.__setTheme(b.dataset.v==='dark'?'dark':'light');return}
-  if(a==='setLang'){if(window.__setLang)window.__setLang(b.dataset.v==='en'?'en':'bn');return}
   if(a==='fpPick'){S.fpf=id||'';render();return}
   if(a==='openAdm'){openAdmModal();return}
   if(a==='openXl'){openXlModal();return}
@@ -1959,11 +1948,7 @@ async function delStu(id){
   S.db.collection('routine').onSnapshot(s=>{S.routine=s.docs.map(d=>Object.assign({id:d.id},d.data()));if(S.auth&&S.tab==='examactivity')safeRender()},()=>{});
 })();
 const nb=()=>{document.querySelectorAll('button').forEach(b=>{if(b.children.length)return;const m=b.textContent.match(/^(\S+) (.+)$/);if(m&&!/^[ঀ-৿A-Za-z0-9]/.test(m[1]))b.textContent=m[1]+' '+m[2]})};
-let __trBusy=false;
-const trAll=()=>{if(S.lang!=='en'||__trBusy)return;__trBusy=true;try{translateDom(document.body);if(document.title&&/[\u0980-\u09FF]/.test(document.title))document.title=tr(document.title)}finally{__trBusy=false}};
-new MutationObserver(()=>{nb();trAll()}).observe(document.body,{childList:true,subtree:true,characterData:true});
-window.__tr=tr;
-{const _al=window.alert.bind(window);window.alert=m=>_al(tr(String(m)))}
+new MutationObserver(nb).observe(document.body,{childList:true,subtree:true});
 nb();
 render();
 
@@ -1978,8 +1963,6 @@ render();
   try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')R.dataset.theme=t}catch(e){}
   window.__isDark=dark;
   window.__setTheme=t=>{R.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}render()};
-  window.__setLang=l=>{S.lang=l==='en'?'en':'bn';try{localStorage.setItem('lang',S.lang)}catch(e){}setHead();render();if(S.lang==='en')trAll();else render()};
-  setHead();
 })();
 
 // আজকের তারিখ (ডিভাইসের সময় অনুযায়ী) — ইংরেজি, বাংলা ও হিজরি
