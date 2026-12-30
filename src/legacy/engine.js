@@ -28,7 +28,7 @@ const partSum=l=>{const o={};l.forEach(sb=>partKeys(sb).forEach(k=>o[k]=(o[k]||0
 const partText=sb=>partKeys(sb).map(k=>PN[k]+' '+bn(sb.parts[k])).join(' + ');
 const normC=c=>{c.subjects=(c.subjects||[]).map(sb=>/[:ঃ：]\s*[\d০-৯.]+\s*$/.test(sb.name)?(p=>({id:sb.id,name:p[0],full:p[1]}))(parseSub(sb.name)):sb);return c};
 const rid=()=>'x'+Math.random().toString(36).slice(2,10);
-const S={classes:[],divisions:[],students:[],marks:{},parts:{},meta:{},tab:'dashboard',academicTab:'',studentTab:'',curriculumFilter:'',curriculumEdit:null,optionalGrp:'',optionalStudent:'',optionalFilter:'',optionalCls:'',extraTab:'',officeTab:'',examTab:'',rmAtt:0,cls:'',sub:'',stu:'',edit:null,ask:null,divisionEdit:null,dirty:false,db:null,ready:0,rcCls:''};
+const S={classes:[],divisions:[],students:[],marks:{},parts:{},meta:{},tab:'dashboard',academicTab:'',studentTab:'',curriculumFilter:'',curriculumEdit:null,optionalGrp:'',optionalStudent:'',optionalFilter:'',optionalCls:'',extraTab:'',officeTab:'',examTab:'',noticeTab:'',staffTab:'',committeeTab:'',financeTab:'',rmAtt:0,cls:'',sub:'',stu:'',edit:null,ask:null,divisionEdit:null,dirty:false,db:null,ready:0,rcCls:''};
 const TABS=[['dashboard','📊 ড্যাশবোর্ড'],['list','🧑‍🤝‍🧑 শিক্ষার্থী'],['academic','🎓 একাডেমিক'],['extracurricular','⚽ সহ-পাঠক্রমিক'],['office','🏢 অফিস ব্যবস্থাপনা'],['formportal','📄 ফরম পোর্টাল'],['exam','📝 পরীক্ষা ওভারভিউ'],['examactivity','📋 পরীক্ষা কার্যক্রম'],['resultmanagement','🏆 ফলাফল ব্যবস্থাপনা'],['staff','👥 শিক্ষক / কর্মচারী'],['committee','🏛️ পরিচালনা কমিটি'],['finance','💰 অর্থ ও হিসাব'],['profile','👤 আমার প্রোফাইল']];
 const EXTRA_G=[{id:'protisthan',ic:'🏛️',t:'প্রতিষ্ঠানের তালিকা',s:'মাদ্রাসার পরিচিতি ও তথ্য'},{id:'grishma',ic:'☀️',t:'গ্রীষ্মকালীন ক্রীড়া',s:'গ্রীষ্মের ক্রীড়া কার্যক্রম'},{id:'shit',ic:'❄️',t:'শীতকালীন ক্রীড়া',s:'শীতের ক্রীড়া কার্যক্রম'},{id:'notun',ic:'🎉',t:'নতুন কুড়ি',s:'নতুন কুড়ি কার্যক্রম'},{id:'onanno',ic:'📌',t:'অন্যান্য',s:'অন্যান্য সহ-পাঠক্রমিক কার্যক্রম'}];
 const FP_F=[{id:'admission',ic:'📝',t:'ভর্তি ফরম',s:'নতুন শিক্ষার্থীর ভর্তির তথ্য'},{id:'tc',ic:'📄',t:'ছাড়পত্র (টি.সি.)',s:'শিক্ষার্থীর ছাড়পত্র'},{id:'cert',ic:'🎓',t:'প্রশংসাপত্র',s:'মেধা ও ভালো ফলাফলের সনদ'},{id:'info',ic:'🗂️',t:'শিক্ষার্থীর তথ্য ফরম',s:'শিক্ষার্থীর পূর্ণ তথ্য সংগ্রহ'},{id:'att',ic:'🗓️',t:'উপস্থিতি তালিকা',s:'দৈনিক শ্রেণি উপস্থিতি শীট'}];
@@ -271,11 +271,8 @@ formportal(){
   return`<div class="card fp-page"><div class="extra-hd noprint"><h2>${cur.ic} ফরম পোর্টাল <span style="color:var(--mu)">›</span> ${cur.t}</h2><button type="button" class="btn s" data-a="extraBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-tools noprint"><button class="btn" data-a="print" style="margin:0">🖨️ প্রিন্ট / PDF</button></div><div class="fp-body">${body}</div></div></div>`;
 },
 exam(){
-  return`<div class="card"><h2>📝 পরীক্ষা ওভারভিউ</h2><p class="mu">পরীক্ষা সংক্রান্ত ফলাফল ও পরীক্ষার তথ্য পরিচালনা করুন।</p><div class="row">
-    <button class="btn" data-tab="routine">📅 পরীক্ষার রুটিন</button>
-    <button class="btn s" data-tab="result">🏆 শ্রেণির ফলাফল</button>
-    <button class="btn s" data-tab="single">🧾 ব্যক্তিগত রেজাল্ট</button>
-  </div></div>`;
+  const T=[{id:'routine',ic:'📅',t:'পরীক্ষার রুটিন',s:'দাখিল ও আলিম পরীক্ষার রুটিন'},{id:'result',ic:'🏆',t:'শ্রেণির ফলাফল',s:'শ্রেণিভিত্তিক ফলাফল ও PDF'},{id:'single',ic:'🧾',t:'ব্যক্তিগত রেজাল্ট',s:'একজন শিক্ষার্থীর ফলাফল'}];
+  return`<div class="card fp-list-page"><div class="fp-list-hd"><h2>📝 পরীক্ষা ওভারভিউ</h2><p class="mu">পরীক্ষা সংক্রান্ত রুটিন ও ফলাফল দেখুন।</p></div><div class="fp-scroll"><div class="fp-cards" role="tablist">${T.map(t=>`<button type="button" class="fp-card" data-tab="${t.id}"><span class="fp-icon">${t.ic}</span><b class="fp-title">${t.t}</b><span class="fp-sub">${t.s}</span></button>`).join('')}</div></div></div>`;
 },
 examactivity(){
   return examActivityView();
@@ -287,10 +284,18 @@ resultmanagement(){
   return`<div class="card fp-list-page"><div class="fp-list-hd"><h2>🏆 ফলাফল ব্যবস্থাপনা</h2><p class="mu">পরীক্ষার্থী হাজিরা, নম্বর ইনপুট ও ফলাফল ব্যবস্থাপনা করুন।</p></div><div class="fp-scroll"><div class="fp-cards" role="tablist">${avail.map(t=>`<button type="button" class="fp-card" data-rm-tab="${t.id}"><span class="fp-icon">${t.ic}</span><b class="fp-title">${t.t}</b><span class="fp-sub">${t.s}</span></button>`).join('')}</div></div></div>`;
 },
 committee(){
-  return`<div class="card"><h2>🏛️ পরিচালনা কমিটি</h2><p class="mu">পরিচালনা কমিটির সদস্য, পদ, দায়িত্ব ও সভাসমূহ এখানে পরিচালনা করা হবে।</p></div>`;
+  const T=[{id:'members',ic:'🏛️',t:'সদস্য তালিকা',s:'পরিচালনা কমিটির সদস্যদের তথ্য'},{id:'meetings',ic:'📅',t:'সভাসমূহ',s:'কমিটির সভার নোটিশ ও সিদ্ধান্ত'}];
+  const cur=T.find(t=>t.id===S.committeeTab);
+  const cards=`<div class="card fp-list-page"><div class="fp-list-hd"><h2>🏛️ পরিচালনা কমিটি</h2><p class="mu">পরিচালনা কমিটির সদস্য, পদ, দায়িত্ব ও সভাসমূহ পরিচালনা করুন।</p></div><div class="fp-scroll"><div class="fp-cards" role="tablist">${T.map(t=>`<button type="button" class="fp-card${cur&&cur.id===t.id?' active':''}" data-committee-tab="${t.id}"><span class="fp-icon">${t.ic}</span><b class="fp-title">${t.t}</b><span class="fp-sub">${t.s}</span></button>`).join('')}</div></div></div>`;
+  if(!cur)return cards;
+  return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>🏛️ পরিচালনা কমিটি <span style="color:var(--mu)">›</span> ${cur.ic} ${cur.t}</h2><button type="button" class="btn s" data-a="committeeBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body"><p class="mu">${cur.t} এখনো যোগ করা হয়নি।</p></div></div></div>`;
 },
 finance(){
-  return`<div class="card"><h2>💰 অর্থ ও হিসাব</h2><p class="mu">মাদ্রাসার আয়-ব্যয়, বকেয়া, বেতন ও হিসাব রিপোর্ট এখানে পরিচালনা করা হবে।</p></div>`;
+  const T=[{id:'income',ic:'🧾',t:'আয়-ব্যয়',s:'মাদ্রাসার দৈনিক আয় ও ব্যয়ের হিসাব'},{id:'due',ic:'⏳',t:'বকেয়া',s:'শিক্ষার্থীর বকেয়া ফি'},{id:'report',ic:'📊',t:'রিপোর্ট',s:'আর্থিক হিসাব রিপোর্ট'}];
+  const cur=T.find(t=>t.id===S.financeTab);
+  const cards=`<div class="card fp-list-page"><div class="fp-list-hd"><h2>💰 অর্থ ও হিসাব</h2><p class="mu">মাদ্রাসার আয়-ব্যয়, বকেয়া, বেতন ও হিসাব রিপোর্ট পরিচালনা করুন।</p></div><div class="fp-scroll"><div class="fp-cards" role="tablist">${T.map(t=>`<button type="button" class="fp-card${cur&&cur.id===t.id?' active':''}" data-finance-tab="${t.id}"><span class="fp-icon">${t.ic}</span><b class="fp-title">${t.t}</b><span class="fp-sub">${t.s}</span></button>`).join('')}</div></div></div>`;
+  if(!cur)return cards;
+  return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>💰 অর্থ ও হিসাব <span style="color:var(--mu)">›</span> ${cur.ic} ${cur.t}</h2><button type="button" class="btn s" data-a="financeBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body"><p class="mu">${cur.t} এখনো যোগ করা হয়নি।</p></div></div></div>`;
 },
 classes(){
   const e=S.classes.find(c=>c.id===S.edit);
@@ -394,7 +399,7 @@ document.addEventListener('input',e=>{
 document.addEventListener('input',e=>{if(e.target.id==='un'||e.target.id==='ud')delete e.target.dataset.auto});
 function userForm(title){return`<div class="card edc"><h2>${title}</h2><div class="mu" style="margin-bottom:10px"><b>নিয়ম:</b><ol style="margin:4px 0 4px;padding-left:20px"><li>আগে “➕ নতুন শিক্ষক / কর্মচারী যোগ করুন” থেকে নাম, পদবি, মোবাইল নম্বর, শ্রেণি ও বিষয় যোগ করুন।</li><li>তারপর এখানে সেই মোবাইল নম্বর লিখুন। নাম ও পদবি নিজে থেকে বসে যাবে।</li><li>পাসওয়ার্ড দিন (কমপক্ষে ৬ অক্ষর), তারপর “➕ ইউজার তৈরি করুন” চাপুন।</li></ol><span class="fail" style="color:var(--bad);font-weight:600">শিক্ষক / কর্মচারীর তালিকায় নেই এমন নম্বরে অ্যাকাউন্ট খোলা যাবে না। (তালিকায় মোবাইল নম্বর না থাকলে আপডেট করুন)</span></div><div class="row"><div><label>মোবাইল নম্বর *</label><input id="ue" required type="tel" inputmode="tel" placeholder="০১XXXXXXXXX" autocomplete="off"></div><div><label>পাসওয়ার্ড *</label><input id="up" required type="text" autocomplete="off"></div></div><div class="row"><div><label>ব্যবহারকারীর নাম *</label><input id="un" required autocomplete="off"></div><div><label>পদবি *</label><input id="ud" required placeholder="যেমন: প্রভাষক" autocomplete="off"></div></div><div id="umsg" style="min-height:22px;margin-top:6px;font-weight:600;color:${S.umok?'var(--ac)':'var(--bad)'}">${esc(S.umsg||'')}</div><button class="btn" data-a="addUser">➕ ইউজার তৈরি করুন</button></div>`}
 V.admin=function(){
-  return`<div class="card"><h2>⚙️ সেটিংস</h2><p class="mu">এখানে শুধু সুপার অ্যাডমিন অ্যাক্সেস ব্যবহার করতে পারবেন।</p><div class="row"><div><label>অ্যাকাউন্ট</label><input value="${esc(S.admEmail||SUPER_ADMIN_EMAIL)}" disabled></div><div><label>ভূমিকা</label><input value="সুপার অ্যাডমিন" disabled></div></div></div>`;
+  return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>⚙️ সেটিংস</h2></div><div class="fp-scroll"><div class="fp-body"><div class="card"><h2>⚙️ সেটিংস</h2><p class="mu">এখানে শুধু সুপার অ্যাডমিন অ্যাক্সেস ব্যবহার করতে পারবেন।</p><div class="row"><div><label>অ্যাকাউন্ট</label><input value="${esc(S.admEmail||SUPER_ADMIN_EMAIL)}" disabled></div><div><label>ভূমিকা</label><input value="সুপার অ্যাডমিন" disabled></div></div></div></div></div></div>`;
 };
 const mobOf=u=>u.mobile||(isMob(u.email)?u.email:'');
 // তালিকা = লগইন ইউজার + শুধু তালিকায় যোগ করা শিক্ষক/কর্মচারী (একই মোবাইল/ইমেইল হলে একবারই)
@@ -416,10 +421,16 @@ function staffEdit(){
 V.staffadd=function(){return S.isAdmin?staffForm():''};
 V.staff=function(){
   if(!S.isAdmin)return'';
+  const T=[{id:'list',ic:'👥',t:'শিক্ষক / কর্মচারী তালিকা',s:'সব শিক্ষক ও কর্মচারীর তথ্য, খোঁজা ও আপডেট'},{id:'add',ic:'➕',t:'নতুন শিক্ষক / কর্মচারী',s:'নতুন শিক্ষক বা কর্মচারী যোগ করুন'}];
+  const cur=T.find(t=>t.id===S.staffTab);
+  const cards=`<div class="card fp-list-page"><div class="fp-list-hd"><h2>👥 শিক্ষক / কর্মচারী</h2><p class="mu">শিক্ষক ও কর্মচারীর তালিকা, নতুন যোগ ও তথ্য আপডেট পরিচালনা করুন।</p></div><div class="fp-scroll"><div class="fp-cards" role="tablist">${T.map(t=>`<button type="button" class="fp-card${cur&&cur.id===t.id?' active':''}" data-staff-tab="${t.id}"><span class="fp-icon">${t.ic}</span><b class="fp-title">${t.t}</b><span class="fp-sub">${t.s}</span></button>`).join('')}</div></div></div>`;
+  if(!cur)return cards;
+  const pg=b=>`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>👥 শিক্ষক / কর্মচারী <span style="color:var(--mu)">›</span> ${cur.ic} ${cur.t}</h2><button type="button" class="btn s" data-a="staffBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body">${b}</div></div></div>`;
+  if(cur.id==='add')return pg(staffForm());
   const P=people();
   const body=P.map((x,i)=>{const u=x.u,R=assignRows(u),n=Math.max(1,R.length),r0=R[0]||{n:'—',cs:'—'},rs=n>1?` rowspan="${n}"`:'';
     return`<tbody data-q="${esc(en([u.tname,x.mob,x.mail].join(' ')).toLowerCase())}"><tr><td${rs}>${bn(i+1)}</td><td class="l"${rs}>${esc(u.tname||'—')}</td><td${rs}>${esc(u.desig||'—')}</td><td class="l">${esc(r0.n)}</td><td class="l">${esc(r0.cs)}</td><td${rs}>${x.mob?bn(esc(x.mob)):'—'}</td><td class="l"${rs}>${esc(x.mail||'—')}</td><td${rs} style="white-space:nowrap;font-weight:600;color:${x.own?'var(--bad)':'var(--ac)'}">${x.own?'❌ অ্যাকাউন্ট নেই':'✅ অ্যাকাউন্ট আছে'}</td><td class="noprint"${rs} style="white-space:nowrap"><button class="btn s t" data-a="editStaff" data-id="${esc(u.id)}">✏️ আপডেট</button></td><td class="noprint"${rs} style="white-space:nowrap"><button class="btn d" data-a="delStaff" data-id="${esc(u.id)}">${S.ask===u.id?(x.own?'⚠️ নিশ্চিত?':'⚠️ অ্যাকাউন্টসহ মুছবেন?'):'🗑️ মুছুন'}</button></td><td class="noprint"${rs}><input type="checkbox" class="sdlk" data-id="${esc(u.id)}"${S.ssel[u.id]?' checked':''}></td></tr>${R.slice(1).map(r=>`<tr><td class="l">${esc(r.n)}</td><td class="l">${esc(r.cs)}</td></tr>`).join('')}</tbody>`}).join('');
-  return`${staffEdit()}<div class="card edc"><h2>🔍 শিক্ষক খুঁজুন (মোবাইল নম্বর, ইমেইল বা নাম)</h2><input id="stq" type="search" placeholder="নাম, মোবাইল নম্বর বা ইমেইল লিখুন" value="${esc(S.stq||'')}" autocomplete="off"></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px"><h2 style="margin:0;min-width:0">👥 শিক্ষক / কর্মচারীর তালিকা <span style="white-space:nowrap">(মোট-${bn(P.length)} জন)</span></h2><div class="noprint" style="display:flex;gap:8px"><button class="btn" style="margin:0" data-tab="staffadd">➕ নতুন শিক্ষক / কর্মচারী যোগ করুন</button>${P.length?'<button class="btn noprint" style="margin:0;flex:0 0 auto;white-space:nowrap" data-a="resPdf" data-k="staff">📄 PDF সেভ করুন</button>':''}</div></div>${P.length?`<div class="noprint" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px"><span class="sdbar" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px">${sBarInner(P.filter(x=>S.ssel[x.u.id]).length)}</span><span class="mu" style="font-size:13px">শেষ কলামের টিক দিয়ে বাছুন; সবাইকে মুছতে হেডারের "সব মুছুন" টিক দিন।</span></div>`:''}${P.length?`<div class="tw"><table><tr><th>ক্রমিক নং</th><th class="l">শিক্ষক / কর্মচারীর নাম</th><th>পদবি</th><th class="l">বিষয়</th><th class="l">শ্রেণি</th><th>মোবাইল নম্বর</th><th class="l">ইমেইল</th><th>অ্যাকাউন্ট</th><th class="noprint"></th><th class="noprint"></th><th class="noprint" title="সব শিক্ষক / কর্মচারী মুছার জন্য বাছুন"><label style="cursor:pointer;white-space:nowrap;font-weight:600;display:inline-flex;align-items:center;gap:4px"><input type="checkbox" class="sdlall"${P.every(x=>S.ssel[x.u.id])?' checked':''}> সব মুছুন</label></th></tr>${body}</table></div><p id="unone" class="mu" style="display:none">এই নাম/মোবাইল/ইমেইলে কাউকে পাওয়া যায়নি।</p>`:'<p class="mu">এখনও কোনো শিক্ষক / কর্মচারী যোগ করা হয়নি। “নতুন শিক্ষক / কর্মচারী যোগ করুন” বাটন থেকে যোগ করুন।</p>'}</div>`;
+  return pg(staffEdit()+`<div class="card edc"><h2>🔍 শিক্ষক খুঁজুন (মোবাইল নম্বর, ইমেইল বা নাম)</h2><input id="stq" type="search" placeholder="নাম, মোবাইল নম্বর বা ইমেইল লিখুন" value="${esc(S.stq||'')}" autocomplete="off"></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px"><h2 style="margin:0;min-width:0">👥 শিক্ষক / কর্মচারীর তালিকা <span style="white-space:nowrap">(মোট-${bn(P.length)} জন)</span></h2><div class="noprint" style="display:flex;gap:8px"><button class="btn" style="margin:0" data-tab="staffadd">➕ নতুন শিক্ষক / কর্মচারী যোগ করুন</button>${P.length?'<button class="btn noprint" style="margin:0;flex:0 0 auto;white-space:nowrap" data-a="resPdf" data-k="staff">📄 PDF সেভ করুন</button>':''}</div></div>${P.length?`<div class="noprint" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px"><span class="sdbar" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px">${sBarInner(P.filter(x=>S.ssel[x.u.id]).length)}</span><span class="mu" style="font-size:13px">শেষ কলামের টিক দিয়ে বাছুন; সবাইকে মুছতে হেডারের "সব মুছুন" টিক দিন।</span></div>`:''}${P.length?`<div class="tw"><table><tr><th>ক্রমিক নং</th><th class="l">শিক্ষক / কর্মচারীর নাম</th><th>পদবি</th><th class="l">বিষয়</th><th class="l">শ্রেণি</th><th>মোবাইল নম্বর</th><th class="l">ইমেইল</th><th>অ্যাকাউন্ট</th><th class="noprint"></th><th class="noprint"></th><th class="noprint" title="সব শিক্ষক / কর্মচারী মুছার জন্য বাছুন"><label style="cursor:pointer;white-space:nowrap;font-weight:600;display:inline-flex;align-items:center;gap:4px"><input type="checkbox" class="sdlall"${P.every(x=>S.ssel[x.u.id])?' checked':''}> সব মুছুন</label></th></tr>${body}</table></div><p id="unone" class="mu" style="display:none">এই নাম/মোবাইল/ইমেইলে কাউকে পাওয়া যায়নি।</p>`:'<p class="mu">এখনও কোনো শিক্ষক / কর্মচারী যোগ করা হয়নি। “নতুন শিক্ষক / কর্মচারী যোগ করুন” বাটন থেকে যোগ করুন।</p>'}</div>`);
 };
 const clsKey=(name,div)=>{let v=en(String(name||'')).normalize('NFC').toLowerCase().replace(/শ্রেণি|শ্রেণী|class/g,'').replace(/[\s.\-_—–:()（）\u200c\u200d]+/g,'');
   const m=v.match(new RegExp('^0*(\\d{1,2})(ম|য়|র্থ|ষ্ঠ|শ|st|nd|rd|th)?$'.normalize('NFC')));
@@ -928,7 +939,13 @@ V.notice=function(){
   const en_=ad&&S.ne?S.notices.find(n=>n.id===S.ne):null;
   const add=ad?`<div class="card edc"><h2>${en_?'✏️ নোটিশ আপডেট':'➕ নতুন নোটিশ'}</h2><label>শিরোনাম *</label><input id="nt" autocomplete="off" value="${en_?esc(en_.title):''}"><label>বিস্তারিত *</label><textarea id="nb" style="min-height:90px">${en_?esc(en_.text):''}</textarea><div id="nmsg" class="fail" style="min-height:22px;margin-top:6px"></div><button class="btn" data-a="addNotice">${en_?'💾 আপডেট সংরক্ষণ করুন':'📢 নোটিশ প্রকাশ করুন'}</button>${en_?' <button class="btn" data-a="cancelNotice">বাতিল</button>':''}</div>`:'';
   const list=`<div class="card"><h2>📢 নোটিশ বোর্ড</h2>${S.notices.length?S.notices.map(n=>`<div style="border-top:1px solid var(--bd);padding:10px 0"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>${esc(n.title)}</b>${ad?`<span style="display:inline-flex;gap:6px;flex:0 0 auto"><button class="btn s t" data-a="editNotice" data-id="${esc(n.id)}">✏️ আপডেট</button><button class="btn d" data-a="delNotice" data-id="${esc(n.id)}">${S.ask===n.id?'⚠️ নিশ্চিত?':'🗑️ মুছুন'}</button></span>`:''}</div><div class="mu">${fmtMs(n.created)}</div><div style="white-space:pre-wrap;margin-top:4px">${esc(n.text)}</div></div>`).join(''):'<p class="mu">কোনো নোটিশ নেই।</p>'}</div>`;
-  return info+add+list;
+  const T=[{id:'board',ic:'📢',t:'নোটিশ বোর্ড',s:'প্রকাশিত সব নোটিশের তালিকা'}].concat(ad?[{id:'add',ic:'➕',t:'নতুন নোটিশ',s:'নতুন নোটিশ প্রকাশ করুন'}]:[]).concat([{id:'info',ic:'🔔',t:'গুরুত্বপূর্ণ তারিখ',s:'ফলাফল প্রকাশ ও নম্বর ইনপুটের শেষ তারিখ'}]);
+  if(!ad&&S.noticeTab==='add')S.noticeTab='';
+  const cur=T.find(t=>t.id===S.noticeTab);
+  const cards=`<div class="card fp-list-page"><div class="fp-list-hd"><h2>🔔 নোটিশ</h2><p class="mu">নোটিশ বোর্ড, নতুন নোটিশ ও গুরুত্বপূর্ণ তারিখ পরিচালনা করুন।</p></div><div class="fp-scroll"><div class="fp-cards" role="tablist">${T.map(t=>`<button type="button" class="fp-card${cur&&cur.id===t.id?' active':''}" data-notice-tab="${t.id}"><span class="fp-icon">${t.ic}</span><b class="fp-title">${t.t}</b><span class="fp-sub">${t.s}</span></button>`).join('')}</div></div></div>`;
+  if(!cur)return cards;
+  const body=cur.id==='info'?info:cur.id==='add'?add:list;
+  return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>🔔 নোটিশ <span style="color:var(--mu)">›</span> ${cur.ic} ${cur.t}</h2><button type="button" class="btn s" data-a="noticeBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body">${body}</div></div></div>`;
 };
 const _vm2=V.marks;V.marks=function(){const h=_vm2();if(S.isAdmin)return incBox()+h;const mb=incBox()+missBox();if(!pastDeadline())return mb+h;return mb+'<div class="card"><p class="fail">⛔ নম্বর ইনপুটের শেষ তারিখ ('+bn(esc(fmtDate(S.meta.inputEnd)))+') পার হয়ে গেছে। এখন আর নম্বর দেওয়া যাবে না।</p></div>'+h.replace(/class="mk"/g,'class="mk" disabled')};
 const _vm3=V.marks;V.marks=function(){const h=_vm3();const re=/(<div class="card">)(<h2>[^<]*— পূর্ণমান)/;if(!re.test(h))return h;return h.replace(re,'$1<div class="noprint" style="float:right;margin:0 0 6px 10px"><button class="btn" style="margin:0" data-a="resPdf" data-k="marks">📄 PDF সেভ করুন</button></div>$2')};
@@ -1264,7 +1281,8 @@ document.addEventListener('click',e=>{if(!e.target.closest('#pfw')){const p=$('#
 V.profile=function(){
   const m=S.isAdmin?null:meUser();
   const row=(l,v)=>`<tr><th class="l" style="width:200px">${l}</th><td class="l">${esc(v||'—')}</td></tr>`;
-  return`<div class="card"><h2>👤 আমার প্রোফাইল</h2><div class="tw"><table>${S.isAdmin?row('নাম','অ্যাডমিন')+row('ইমেইল',S.admEmail||ADMIN_EMAIL)+row('ভূমিকা','অ্যাডমিন'):(m?row('নাম',m.tname)+row('পদবি',m.desig)+row('বিষয় ও শ্রেণি',assignTxt(m))+row('ইমেইল/মোবাইল',m.email)+row('ভূমিকা','ইউজার'):'<tr><td class="mu">লোড হচ্ছে…</td></tr>')}</table></div></div>`;
+  const body=`<div class="card"><h2>👤 আমার তথ্য</h2><div class="tw"><table>${S.isAdmin?row('নাম','অ্যাডমিন')+row('ইমেইল',S.admEmail||ADMIN_EMAIL)+row('ভূমিকা','অ্যাডমিন'):(m?row('নাম',m.tname)+row('পদবি',m.desig)+row('বিষয় ও শ্রেণি',assignTxt(m))+row('ইমেইল/মোবাইল',m.email)+row('ভূমিকা','ইউজার'):'<tr><td class="mu">লোড হচ্ছে…</td></tr>')}</table></div></div>`;
+  return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>👤 আমার প্রোফাইল</h2></div><div class="fp-scroll"><div class="fp-body">${body}</div></div></div>`;
 };
 function fillProfile(){return;
   const m=S.isAdmin?null:meUser();
@@ -1278,6 +1296,7 @@ const promoDue=()=>!!S.isAdmin&&S.ready>=4&&new Date().getFullYear()>(Number(S.m
 function render(){
   if(S.tab==='routine'){S.examTab='routine';S.tab='examactivity'}
   if(S.tab==='students'||S.tab==='promo'){S.studentTab=S.tab==='promo'?'promo':'enrollment';S.tab='list'}
+  if(S.tab==='staffadd'){S.staffTab='add';S.tab='staff'}
   fix();
   const h1=$('#hdr');
   const breadcrumb=$('#breadcrumb');
@@ -1316,6 +1335,10 @@ function render(){
       if(S.tab==='list'&&S.studentTab){const sl={enrollment:'ভর্তি ও নিবন্ধন',list:'শিক্ষার্থী প্রোফাইল ও তালিকা',attendance:'শিক্ষার্থী উপস্থিতি',promo:'শ্রেণি উন্নীতকরণ',alumni:'অ্যালামনাই',onanno:'অন্যান্য'};if(sl[S.studentTab])path.push(['list',sl[S.studentTab]]);}
       if(S.tab==='examactivity'&&S.examTab){const el={routine:'পরীক্ষার রুটিন',hall:'এক্সাম হল সেটআপ',duty:'কক্ষ পরিদর্শক সেটআপ'};if(el[S.examTab])path.push(['examactivity',el[S.examTab]]);}
       if(S.tab==='resultmanagement'&&S.rmAtt)path.push(['resultmanagement','পরীক্ষার্থী হাজিরা']);
+      if(S.tab==='notice'){const nl={board:'নোটিশ বোর্ড',add:S.ne?'নোটিশ আপডেট':'নতুন নোটিশ',info:'গুরুত্বপূর্ণ তারিখ'};if(nl[S.noticeTab])path.push(['notice',nl[S.noticeTab]]);}
+      if(S.tab==='staff'){const sl={list:'শিক্ষক / কর্মচারী তালিকা',add:'নতুন শিক্ষক / কর্মচারী'};if(sl[S.staffTab])path.push(['staff',sl[S.staffTab]]);}
+      if(S.tab==='committee'){const cl={members:'সদস্য তালিকা',meetings:'সভাসমূহ'};if(cl[S.committeeTab])path.push(['committee',cl[S.committeeTab]]);}
+      if(S.tab==='finance'){const fl={income:'আয়-ব্যয়',due:'বকেয়া',report:'রিপোর্ট'};if(fl[S.financeTab])path.push(['finance',fl[S.financeTab]]);}
       if(['marks','pending','result','single'].includes(S.tab)){const rnl={marks:'নম্বর ইনপুট',pending:'নম্বর ইনপুট না দেওয়ার তালিকা',result:'শ্রেণির ফলাফল',single:'ব্যক্তিগত রেজাল্ট'};path=[['dashboard','ড্যাশবোর্ড'],['resultmanagement','ফলাফল ব্যবস্থাপনা'],[S.tab,rnl[S.tab]]];}
     }
     breadcrumb.innerHTML=path.map(([tab,label],i)=>{
@@ -1483,6 +1506,18 @@ function askCfm(a,b){
 document.addEventListener('click',async e=>{
   const academicTab=e.target.closest('[data-academic-tab]');
   if(academicTab){S.tab='academic';S.academicTab=academicTab.dataset.academicTab;render();return}
+  const noticeTab=e.target.closest('[data-notice-tab]');
+  if(noticeTab){S.tab='notice';S.noticeTab=noticeTab.dataset.noticeTab;S.ne=null;render();return}
+  const staffTab=e.target.closest('[data-staff-tab]');
+  if(staffTab){S.tab='staff';S.staffTab=staffTab.dataset.staffTab;S.es=null;render();return}
+  const committeeTab=e.target.closest('[data-committee-tab]');
+  if(committeeTab){S.tab='committee';S.committeeTab=committeeTab.dataset.committeeTab;render();return}
+  const financeTab=e.target.closest('[data-finance-tab]');
+  if(financeTab){S.tab='finance';S.financeTab=financeTab.dataset.financeTab;render();return}
+  if(e.target.closest('[data-a="noticeBack"]')){S.noticeTab='';S.ne=null;render();return}
+  if(e.target.closest('[data-a="staffBack"]')){S.staffTab='';S.es=null;render();return}
+  if(e.target.closest('[data-a="committeeBack"]')){S.committeeTab='';render();return}
+  if(e.target.closest('[data-a="financeBack"]')){S.financeTab='';render();return}
   const extraTab=e.target.closest('[data-extra-tab]');
   if(extraTab){S.tab='extracurricular';S.extraTab=extraTab.dataset.extraTab;render();return}
   if(e.target.closest('[data-a="extraBack"]')){S.extraTab='';S.fpf='';render();return}
@@ -1495,7 +1530,7 @@ document.addEventListener('click',async e=>{
   if(e.target.closest('[data-a="rmBack"]')){S.tab='resultmanagement';S.rmAtt=0;render();return}
   if(e.target.closest('[data-a="examBack"]')){S.examTab='';render();return}
   if(e.target.closest('[data-a="officeBack"]')){S.officeTab='';render();return}
-  const tb=e.target.closest('[data-tab]');if(tb){S.tab=tb.dataset.tab;if(tb.dataset.tab==='extracurricular')S.extraTab='';if(tb.dataset.tab==='formportal')S.fpf='';if(tb.dataset.tab==='office')S.officeTab='';if(tb.dataset.tab==='academic')S.academicTab='';if(tb.dataset.tab==='list')S.studentTab='';if(tb.dataset.tab==='examactivity')S.examTab='';if(tb.dataset.tab==='resultmanagement')S.rmAtt=0;S.ask=null;S.stmsg='';S.es=null;S.mask=0;S.cmsg='';S.edit=null;render();return}
+  const tb=e.target.closest('[data-tab]');if(tb){S.tab=tb.dataset.tab;if(tb.dataset.tab==='extracurricular')S.extraTab='';if(tb.dataset.tab==='formportal')S.fpf='';if(tb.dataset.tab==='office')S.officeTab='';if(tb.dataset.tab==='academic')S.academicTab='';if(tb.dataset.tab==='list')S.studentTab='';if(tb.dataset.tab==='examactivity')S.examTab='';if(tb.dataset.tab==='resultmanagement')S.rmAtt=0;if(tb.dataset.tab==='notice')S.noticeTab='';if(tb.dataset.tab==='staff')S.staffTab='';if(tb.dataset.tab==='committee')S.committeeTab='';if(tb.dataset.tab==='finance')S.financeTab='';S.ask=null;S.stmsg='';S.es=null;S.mask=0;S.cmsg='';S.edit=null;render();return}
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,id=b.dataset.id;
   try{
@@ -1621,10 +1656,10 @@ if(a==='selectCurriculumClass'){S.curriculumFilter=b.dataset.id;render();return}
   if(a==='addNotice'){
     const t=$('#nt').value.trim(),x=$('#nb').value.trim(),m=$('#nmsg');
     if(!t||!x){m.textContent='শিরোনাম ও বিস্তারিত দুটোই দিন।';return}
-    if(S.ne){const o=S.notices.find(n=>n.id===S.ne);if(o){await S.db.doc('notices/'+S.ne).set({title:t,text:x,created:o.created||Date.now(),updated:Date.now()});S.ne=null;render();toast('✅ নোটিশ আপডেট হয়েছে।');return}S.ne=null}
-    await S.db.doc('notices/'+rid()).set({title:t,text:x,created:Date.now()});render();return}
-  if(a==='editNotice'){S.ne=id;S.ask=null;render();window.scrollTo(0,0);return}
-  if(a==='cancelNotice'){S.ne=null;render();return}
+    if(S.ne){const o=S.notices.find(n=>n.id===S.ne);if(o){await S.db.doc('notices/'+S.ne).set({title:t,text:x,created:o.created||Date.now(),updated:Date.now()});S.ne=null;S.noticeTab='board';render();toast('✅ নোটিশ আপডেট হয়েছে।');return}S.ne=null}
+    await S.db.doc('notices/'+rid()).set({title:t,text:x,created:Date.now()});S.noticeTab='board';render();return}
+  if(a==='editNotice'){S.ne=id;S.ask=null;S.noticeTab='add';render();window.scrollTo(0,0);return}
+  if(a==='cancelNotice'){S.ne=null;S.noticeTab='board';render();return}
   if(a==='delNotice'){
     if(S.ask!==id){S.ask=id;render();return}
     await S.db.doc('notices/'+id).delete();S.ask=null;return}
