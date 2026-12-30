@@ -237,11 +237,10 @@ academic(){
   return`<div class="card"><h2>🎓 একাডেমিক ব্যবস্থাপনা</h2><div class="academic-tabs stu-tabs full" role="tablist">${subtab('classgroups')}${subtab('curriculum')}${subtab('optional')}${subtab('routine')}</div></div>${content}`;
 },
 extracurricular(){
-  const labels={protisthan:'🏛️ প্রতিষ্ঠানের তালিকা',grishma:'☀️ গ্রীষ্মকালীন ক্রীড়া',shit:'❄️ শীতকালীন ক্রীড়া',notun:'🎉 নতুন কুড়ি',onanno:'📌 অন্যান্য'};
-  const cur=labels[S.extraTab]?S.extraTab:'protisthan';
-  const subtab=button=>`<button type="button" class="${cur===button?'active ':''}" data-extra-tab="${button}">${labels[button]}</button>`;
-  return`<div class="card"><h2>⚽ সহ-পাঠক্রমিক ব্যবস্থাপনা</h2><div class="academic-tabs stu-tabs full" role="tablist">${Object.keys(labels).map(subtab).join('')}</div></div>
-  <div class="card"><h2>${labels[cur]}</h2><p class="mu">${labels[cur]} এখনো যোগ করা হয়নি।</p></div>`;
+  const G=[{id:'protisthan',ic:'🏛️',t:'প্রতিষ্ঠানের তালিকা',s:'মাদ্রাসার পরিচিতি ও তথ্য'},{id:'grishma',ic:'☀️',t:'গ্রীষ্মকালীন ক্রীড়া',s:'গ্রীষ্মের ক্রীড়া কার্যক্রম'},{id:'shit',ic:'❄️',t:'শীতকালীন ক্রীড়া',s:'শীতের ক্রীড়া কার্যক্রম'},{id:'notun',ic:'🎉',t:'নতুন কুড়ি',s:'নতুন কুড়ি কার্যক্রম'},{id:'onanno',ic:'📌',t:'অন্যান্য',s:'অন্যান্য সহ-পাঠক্রমিক কার্যক্রম'}];
+  const cur=G.find(g=>g.id===S.extraTab)||G[0];
+  return`<div class="card"><h2>⚽ সহ-পাঠক্রমিক ব্যবস্থাপনা</h2><p class="mu">সহ-পাঠক্রমিক কার্যক্রমের গ্রুপ বাছুন।</p><div class="fp-cards" role="tablist">${G.map(g=>`<button type="button" class="fp-card${cur.id===g.id?' active':''}" data-extra-tab="${g.id}"><span class="fp-icon">${g.ic}</span><b class="fp-title">${g.t}</b><span class="fp-sub">${g.s}</span></button>`).join('')}</div></div>
+  <div class="card"><h2>${cur.ic} ${cur.t}</h2><p class="mu">${cur.t} এখনো যোগ করা হয়নি।</p></div>`;
 },
 office(){
   return`<div class="card"><h2>🏢 অফিস ব্যবস্থাপনা</h2><p class="mu">দপ্তর, ডকুমেন্ট, নোটিশ এবং অফিসের দৈনন্দিন কার্যক্রম পরিচালনা করুন।</p><div class="row">
