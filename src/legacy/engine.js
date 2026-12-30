@@ -179,9 +179,16 @@ dashboard(){
       <span class="dash-pill girl">ছাত্রী<b>${bn(girls)}</b></span>${others?`<span class="dash-pill">অন্যান্য<b>${bn(others)}</b></span>`:''}
     </span>
   </button>`;
+  const staffList=(typeof people==='function'?people():[]).map(x=>x.u);
+  const teachers=staffList.filter(u=>/শিক্ষক|শিক্ষিকা|প্রভাষক|মৌলভী|মাওলানা|হাফেজ|প্রধান|আরবি|ইসলাম/.test(String(u.desig||''))).length;
+  const workers=staffCount-teachers;
   const staffStat=`<button type="button" data-tab="staff" class="dash-stat dash-stu dash-staff">
     <span class="dash-top"><span class="dash-ic">👨‍🏫</span><span class="dash-lbl">শিক্ষক / কর্মচারী</span></span>
     <b class="dash-num"><small>মোট-</small>${bn(staffCount)}</b>
+    <span class="dash-split">
+      <span class="dash-pill boy">শিক্ষক<b>${bn(teachers)}</b></span>
+      <span class="dash-pill girl">কর্মচারী<b>${bn(workers)}</b></span>
+    </span>
   </button>`;
   const clsStat=`<button type="button" data-tab="classes" class="dash-stat dash-stu dash-cls">
     <span class="dash-top"><span class="dash-ic">🎓</span><span class="dash-lbl">শ্রেণি ও বিভাগ</span></span>
