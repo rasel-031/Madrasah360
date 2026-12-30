@@ -28,7 +28,7 @@ const partSum=l=>{const o={};l.forEach(sb=>partKeys(sb).forEach(k=>o[k]=(o[k]||0
 const partText=sb=>partKeys(sb).map(k=>PN[k]+' '+bn(sb.parts[k])).join(' + ');
 const normC=c=>{c.subjects=(c.subjects||[]).map(sb=>/[:ঃ：]\s*[\d০-৯.]+\s*$/.test(sb.name)?(p=>({id:sb.id,name:p[0],full:p[1]}))(parseSub(sb.name)):sb);return c};
 const rid=()=>'x'+Math.random().toString(36).slice(2,10);
-const S={classes:[],divisions:[],students:[],marks:{},parts:{},meta:{},tab:'dashboard',academicTab:'',studentTab:'',curriculumFilter:'',curriculumEdit:null,optionalGrp:'',optionalStudent:'',optionalFilter:'',optionalCls:'',extraTab:'',officeTab:'',cls:'',sub:'',stu:'',edit:null,ask:null,divisionEdit:null,dirty:false,db:null,ready:0,rcCls:''};
+const S={classes:[],divisions:[],students:[],marks:{},parts:{},meta:{},tab:'dashboard',academicTab:'',studentTab:'',curriculumFilter:'',curriculumEdit:null,optionalGrp:'',optionalStudent:'',optionalFilter:'',optionalCls:'',extraTab:'',officeTab:'',examTab:'',rmAtt:0,cls:'',sub:'',stu:'',edit:null,ask:null,divisionEdit:null,dirty:false,db:null,ready:0,rcCls:''};
 const TABS=[['dashboard','📊 ড্যাশবোর্ড'],['list','🧑‍🤝‍🧑 শিক্ষার্থী'],['academic','🎓 একাডেমিক'],['extracurricular','⚽ সহ-পাঠক্রমিক'],['office','🏢 অফিস ব্যবস্থাপনা'],['formportal','📄 ফরম পোর্টাল'],['exam','📝 পরীক্ষা ওভারভিউ'],['examactivity','📋 পরীক্ষা কার্যক্রম'],['resultmanagement','🏆 ফলাফল ব্যবস্থাপনা'],['staff','👥 শিক্ষক / কর্মচারী'],['committee','🏛️ পরিচালনা কমিটি'],['finance','💰 অর্থ ও হিসাব'],['profile','👤 আমার প্রোফাইল']];
 const EXTRA_G=[{id:'protisthan',ic:'🏛️',t:'প্রতিষ্ঠানের তালিকা',s:'মাদ্রাসার পরিচিতি ও তথ্য'},{id:'grishma',ic:'☀️',t:'গ্রীষ্মকালীন ক্রীড়া',s:'গ্রীষ্মের ক্রীড়া কার্যক্রম'},{id:'shit',ic:'❄️',t:'শীতকালীন ক্রীড়া',s:'শীতের ক্রীড়া কার্যক্রম'},{id:'notun',ic:'🎉',t:'নতুন কুড়ি',s:'নতুন কুড়ি কার্যক্রম'},{id:'onanno',ic:'📌',t:'অন্যান্য',s:'অন্যান্য সহ-পাঠক্রমিক কার্যক্রম'}];
 const FP_F=[{id:'admission',ic:'📝',t:'ভর্তি ফরম',s:'নতুন শিক্ষার্থীর ভর্তির তথ্য'},{id:'tc',ic:'📄',t:'ছাড়পত্র (টি.সি.)',s:'শিক্ষার্থীর ছাড়পত্র'},{id:'cert',ic:'🎓',t:'প্রশংসাপত্র',s:'মেধা ও ভালো ফলাফলের সনদ'},{id:'info',ic:'🗂️',t:'শিক্ষার্থীর তথ্য ফরম',s:'শিক্ষার্থীর পূর্ণ তথ্য সংগ্রহ'},{id:'att',ic:'🗓️',t:'উপস্থিতি তালিকা',s:'দৈনিক শ্রেণি উপস্থিতি শীট'}];
@@ -281,7 +281,10 @@ examactivity(){
   return examActivityView();
 },
 resultmanagement(){
-  return examAttView();
+  if(S.rmAtt)return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>🏆 ফলাফল ব্যবস্থাপনা <span style="color:var(--mu)">›</span> 🙋 পরীক্ষার্থী হাজিরা</h2><button type="button" class="btn s" data-a="rmBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body">${examAttView()}</div></div></div>`;
+  const T=[{id:'att',ic:'🙋',t:'পরীক্ষার্থী হাজিরা',s:'পরীক্ষার উপস্থিতি তালিকা'},{id:'marks',ic:'✏️',t:'নম্বর ইনপুট',s:'শ্রেণি ও বিষয়ভিত্তিক নম্বর এন্ট্রি'},{id:'pending',ic:'⏳',t:'নম্বর ইনপুট না দেওয়ার তালিকা',s:'কোন বিষয়ের নম্বর বাকি আছে'},{id:'result',ic:'🏆',t:'শ্রেণির ফলাফল',s:'শ্রেণিভিত্তিক ফলাফল ও PDF'},{id:'single',ic:'🧾',t:'ব্যক্তিগত রেজাল্ট',s:'একজন শিক্ষার্থীর ফলাফল'}];
+  const avail=T.filter(t=>S.isAdmin||t.id!=='pending');
+  return`<div class="card fp-list-page"><div class="fp-list-hd"><h2>🏆 ফলাফল ব্যবস্থাপনা</h2><p class="mu">পরীক্ষার্থী হাজিরা, নম্বর ইনপুট ও ফলাফল ব্যবস্থাপনা করুন।</p></div><div class="fp-scroll"><div class="fp-cards" role="tablist">${avail.map(t=>`<button type="button" class="fp-card" data-rm-tab="${t.id}"><span class="fp-icon">${t.ic}</span><b class="fp-title">${t.t}</b><span class="fp-sub">${t.s}</span></button>`).join('')}</div></div></div>`;
 },
 committee(){
   return`<div class="card"><h2>🏛️ পরিচালনা কমিটি</h2><p class="mu">পরিচালনা কমিটির সদস্য, পদ, দায়িত্ব ও সভাসমূহ এখানে পরিচালনা করা হবে।</p></div>`;
@@ -1311,6 +1314,9 @@ function render(){
       if(S.tab==='office'){const og=OFF_G.find(g=>g.id===S.officeTab);if(og)path.push(['office',og.t]);}
       if(S.tab==='academic'){const al={classgroups:'শ্রেণি ও বিভাগ',curriculum:'কারিকুলাম ও বিষয়',optional:'ঐচ্ছিক ও ৪র্থ বিষয় নির্বাচন',routine:'ক্লাস রুটিন',onanno:'অন্যান্য'};if(al[S.academicTab])path.push(['academic',al[S.academicTab]]);}
       if(S.tab==='list'&&S.studentTab){const sl={enrollment:'ভর্তি ও নিবন্ধন',list:'শিক্ষার্থী প্রোফাইল ও তালিকা',attendance:'শিক্ষার্থী উপস্থিতি',promo:'শ্রেণি উন্নীতকরণ',alumni:'অ্যালামনাই',onanno:'অন্যান্য'};if(sl[S.studentTab])path.push(['list',sl[S.studentTab]]);}
+      if(S.tab==='examactivity'&&S.examTab){const el={routine:'পরীক্ষার রুটিন',hall:'এক্সাম হল সেটআপ',duty:'কক্ষ পরিদর্শক সেটআপ'};if(el[S.examTab])path.push(['examactivity',el[S.examTab]]);}
+      if(S.tab==='resultmanagement'&&S.rmAtt)path.push(['resultmanagement','পরীক্ষার্থী হাজিরা']);
+      if(['marks','pending','result','single'].includes(S.tab)){const rnl={marks:'নম্বর ইনপুট',pending:'নম্বর ইনপুট না দেওয়ার তালিকা',result:'শ্রেণির ফলাফল',single:'ব্যক্তিগত রেজাল্ট'};path=[['dashboard','ড্যাশবোর্ড'],['resultmanagement','ফলাফল ব্যবস্থাপনা'],[S.tab,rnl[S.tab]]];}
     }
     breadcrumb.innerHTML=path.map(([tab,label],i)=>{
       const last=i===path.length-1;
@@ -1327,7 +1333,10 @@ function render(){
   $('#nav').innerHTML=TABS.filter(t=>sidebarKeys.has(t[0])&&(S.isAdmin||!['profile','staff','staffadd'].includes(t[0]))).map((t,i,L)=>navHead(t,i,L)+`<button data-tab="${t[0]}" class="${S.tab===t[0]||(t[0]==='resultmanagement'&&RM_TABS[S.tab])?'on':''}">${t[1].replace(' ',' ')}${t[0]==='pending'&&allDone()!==null?(allDone()?'<span style="margin-left:8px">✅</span>':'<span title="যতগুলো শ্রেণিতে নম্বর বাকি" style="display:inline-block;margin-left:8px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#e53935;color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center;vertical-align:middle">'+bn(incClasses().length)+'</span>'):''}${t[0]==='promo'&&promoDue()?'<span title="নতুন বছর" style="margin-left:8px">🔔</span>':''}${t[0]==='marks'&&missCount()?'<span style="position:absolute;top:-6px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#e53935;color:#fff;font-size:11px;font-weight:700;line-height:19px;text-align:center;box-shadow:0 0 0 2px var(--bg)">'+(missCount()>99?'১০০+':bn(missCount()))+'</span>':''}</button>`+navSub(t[0])).join('');
   if(!S.db){$('#app').innerHTML=empty('ডাটাবেস চালু করা যায়নি। ইন্টারনেট সংযোগ দেখে পেজ রিলোড করুন (Firebase-এ Anonymous সাইন-ইন চালু আছে কিনা দেখুন)।');return}
   if(S.ready<4){$('#app').innerHTML='<p class="mu">লোড হচ্ছে…</p>';return}
-  $('#app').innerHTML=resultTabsBar()+V[S.tab]();
+  let __b=V[S.tab]();
+  {const rl={marks:['✏️','নম্বর ইনপুট'],pending:['⏳','নম্বর ইনপুট না দেওয়ার তালিকা'],result:['🏆','শ্রেণির ফলাফল'],single:['🧾','ব্যক্তিগত রেজাল্ট']}[S.tab];
+  if(rl)__b=`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>🏆 ফলাফল ব্যবস্থাপনা <span style="color:var(--mu)">›</span> ${rl[0]} ${rl[1]}</h2><button type="button" class="btn s" data-a="rmBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body">${__b}</div></div></div>`}
+  $('#app').innerHTML=__b;
   if(S.tab==='admin'||S.tab==='staff')applyUq();
   applyPager();
 }
@@ -1481,8 +1490,12 @@ document.addEventListener('click',async e=>{
   if(officeTab){S.tab='office';S.officeTab=officeTab.dataset.officeTab;render();return}
   if(e.target.closest('[data-a="academicBack"]')){S.academicTab='';render();return}
   if(e.target.closest('[data-a="stuBack"]')){S.studentTab='';render();return}
+  const rmTab=e.target.closest('[data-rm-tab]');
+  if(rmTab){const k=rmTab.dataset.rmTab;if(k==='att'){S.tab='resultmanagement';S.rmAtt=1}else{S.tab=k;S.rmAtt=0}S.es=null;render();return}
+  if(e.target.closest('[data-a="rmBack"]')){S.tab='resultmanagement';S.rmAtt=0;render();return}
+  if(e.target.closest('[data-a="examBack"]')){S.examTab='';render();return}
   if(e.target.closest('[data-a="officeBack"]')){S.officeTab='';render();return}
-  const tb=e.target.closest('[data-tab]');if(tb){S.tab=tb.dataset.tab;if(tb.dataset.tab==='extracurricular')S.extraTab='';if(tb.dataset.tab==='formportal')S.fpf='';if(tb.dataset.tab==='office')S.officeTab='';if(tb.dataset.tab==='academic')S.academicTab='';if(tb.dataset.tab==='list')S.studentTab='';S.ask=null;S.stmsg='';S.es=null;S.mask=0;S.cmsg='';S.edit=null;render();return}
+  const tb=e.target.closest('[data-tab]');if(tb){S.tab=tb.dataset.tab;if(tb.dataset.tab==='extracurricular')S.extraTab='';if(tb.dataset.tab==='formportal')S.fpf='';if(tb.dataset.tab==='office')S.officeTab='';if(tb.dataset.tab==='academic')S.academicTab='';if(tb.dataset.tab==='list')S.studentTab='';if(tb.dataset.tab==='examactivity')S.examTab='';if(tb.dataset.tab==='resultmanagement')S.rmAtt=0;S.ask=null;S.stmsg='';S.es=null;S.mask=0;S.cmsg='';S.edit=null;render();return}
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,id=b.dataset.id;
   try{
@@ -2128,10 +2141,11 @@ const dmy=d=>bn(String(d).split('-').reverse().join('/'));
 const PBTN='<button class="btn noprint" data-a="print">🖨️ প্রিন্ট</button>';
 function examActivityView(){
   examSub();
-  const L=EXAM_TABS;
-  const t=L[S.examTab]?S.examTab:'routine';S.examTab=t;
-  const tabs=`<div class="card noprint"><h2>📋 পরীক্ষা কার্যক্রম</h2><div class="academic-tabs" role="tablist">${Object.keys(L).map(k=>`<button type="button" class="${k===t?'active ':''}" data-exam-tab="${k}">${L[k]}</button>`).join('')}</div></div>`;
-  return tabs+(t==='hall'?hallView():t==='duty'?dutyView():V.routine());
+  const T=[{id:'routine',ic:'📅',t:'পরীক্ষার রুটিন',s:'দাখিল ও আলিম পরীক্ষার রুটিন'},{id:'hall',ic:'🏫',t:'এক্সাম হল সেটআপ',s:'কক্ষ যোগ ও আসন বণ্টন'},{id:'duty',ic:'🧑‍🏫',t:'কক্ষ পরিদর্শক সেটআপ',s:'পরীক্ষার দিনের পরিদর্শক নির্ধারণ'}];
+  const cur=T.find(x=>x.id===S.examTab);
+  if(!cur)return`<div class="card fp-list-page"><div class="fp-list-hd"><h2>📋 পরীক্ষা কার্যক্রম</h2><p class="mu">পরীক্ষার রুটিন, হল সেটআপ ও কক্ষ পরিদর্শক ব্যবস্থাপনা করুন।</p></div><div class="fp-scroll"><div class="fp-cards" role="tablist">${T.map(t=>`<button type="button" class="fp-card" data-exam-tab="${t.id}"><span class="fp-icon">${t.ic}</span><b class="fp-title">${t.t}</b><span class="fp-sub">${t.s}</span></button>`).join('')}</div></div></div>`;
+  const body=cur.id==='hall'?hallView():cur.id==='duty'?dutyView():V.routine();
+  return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>📋 পরীক্ষা কার্যক্রম <span style="color:var(--mu)">›</span> ${cur.ic} ${cur.t}</h2><button type="button" class="btn s" data-a="examBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body">${body}</div></div></div>`;
 }
 function hallView(){
   const ad=S.isAdmin,H=hallSort();

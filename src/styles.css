@@ -707,3 +707,5 @@ fieldset label{
 .stu-stat .lb{font-size:12px;font-weight:600;color:var(--mu);white-space:nowrap}
 .stu-stat .vl{font-size:21px;font-weight:800;color:var(--sc,var(--ac));line-height:1.25}
 @media (max-width:520px){.stu-stat{min-width:0;padding:8px 10px;gap:8px}.stu-stat .ic{width:34px;height:34px;font-size:18px;border-radius:10px}.stu-stat .vl{font-size:18px}}
+.sub-page .fp-body{display:flex;flex-direction:column;gap:12px}
+.sub-page .fp-body>.card{margin:0;border:0;padding:0;border-radius:0;background:transparent}
