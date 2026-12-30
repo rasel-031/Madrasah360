@@ -1365,6 +1365,7 @@ function render(){
   {const rl={marks:['✏️','নম্বর ইনপুট'],pending:['⏳','নম্বর ইনপুট না দেওয়ার তালিকা'],result:['🏆','শ্রেণির ফলাফল'],single:['🧾','ব্যক্তিগত রেজাল্ট']}[S.tab];
   if(rl)__b=`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>${rl[0]} ফলাফল ব্যবস্থাপনা <span style="color:var(--mu)">›</span> ${rl[1]}</h2><button type="button" class="btn s" data-a="rmBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body">${__b}</div></div></div>`}
   $('#app').innerHTML=__b;
+  if(breadcrumb){const hd=$('#app .extra-hd h2');breadcrumb.style.display=(hd&&hd.textContent.indexOf('›')>=0)?'none':'';}
   if(S.tab==='admin'||S.tab==='staff')applyUq();
   applyPager();
 }
