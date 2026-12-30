@@ -316,7 +316,7 @@ exam(){
   (S.students||[]).forEach(st=>{const c=S.classes.find(x=>x.id===st.classId);if(!c)return;stSubs(st,c).forEach(sb=>{numTotal++;if(entered(st.id,sb))numDone++})});
   const numLeft=numTotal-numDone;
   return`<div class="card fp-list-page"><div class="fp-list-hd"><h2>📝 পরীক্ষা ওভারভিউ</h2><p class="mu">পরীক্ষা সংক্রান্ত রিপোর্ট দেখুন।</p></div>
-  <div class="dash-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 24px;margin:12px auto;max-width:none">
+  <div class="dash-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 24px;margin:12px auto;max-width:none">
     <button type="button" class="dash-stat dash-stu">
       <span class="dash-top"><span class="dash-ic">📋</span><span class="dash-lbl">পরীক্ষার্থী উপস্থিতি</span></span>
       <b class="dash-num"><small>মোট-</small>${bn(total)}</b>
@@ -339,6 +339,14 @@ exam(){
       <span class="dash-split">
         <span class="dash-pill boy">দেওয়া হয়েছে<b>${bn(numDone)}</b></span>
         <span class="dash-pill girl">বাকি<b>${bn(numLeft)}</b></span>
+      </span>
+    </button>
+    <button type="button" class="dash-stat dash-stu">
+      <span class="dash-top"><span class="dash-ic">📄</span><span class="dash-lbl">উত্তরপত্র ট্র্যাকিং</span></span>
+      <b class="dash-num"><small>মোট-</small>${bn(totalSubj)}</b>
+      <span class="dash-split">
+        <span class="dash-pill boy">জমা<b>${bn(0)}</b></span>
+        <span class="dash-pill girl">বাকি<b>${bn(totalSubj)}</b></span>
       </span>
     </button>
   </div></div>`;
