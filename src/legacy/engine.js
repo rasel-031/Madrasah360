@@ -170,10 +170,7 @@ dashboard(){
   const cards=[
     ['🎓','শ্রেণি',S.classes.length,'classes'],
     ['🧑‍🎓','শিক্ষার্থী',S.students.length,'list'],
-    ['👨‍🏫','শিক্ষক / কর্মচারী',staffCount,'staff'],
-    ['✏️','নম্বর রেকর্ড',Object.keys(S.marks||{}).length,'marks'],
-    ['📅','পরীক্ষার রুটিন',(S.routine||[]).length,'routine'],
-    ['🔔','নোটিশ',(S.notices||[]).length,'notice']
+    ['👨‍🏫','শিক্ষক / কর্মচারী',staffCount,'staff']
   ];
   const statCards=cards.map(([icon,label,value,tab])=>`<button type="button" data-tab="${tab}" style="border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:18px;text-align:center;cursor:pointer;min-height:112px"><span style="display:block;font-size:26px;margin-bottom:4px">${icon}</span><b style="display:block;font-size:22px;color:var(--ac)">${bn(value)}</b><span class="mu">${esc(label)}</span></button>`).join('');
   return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>📊 ড্যাশবোর্ড</h2></div><div class="fp-scroll"><div class="fp-body">
