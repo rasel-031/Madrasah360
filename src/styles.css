@@ -795,3 +795,6 @@ fieldset label{
 /* Sidebar starts slightly lower and ends at same bottom */
 #layout>nav.noprint{margin-top:12px!important;height:calc(100% - 12px)!important;max-height:calc(100% - 12px)!important}
 @media (max-width:760px){#layout>nav.noprint{margin-top:0!important;height:auto!important;max-height:none!important}}
+
+/* Sidebar slightly higher from top */
+#layout>nav.noprint{margin-top:6px!important;height:calc(100% - 6px)!important;max-height:calc(100% - 6px)!important}
