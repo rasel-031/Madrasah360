@@ -681,3 +681,8 @@ fieldset label{
 @media (max-width:520px){.extra-hd{padding:8px 12px}.extra-hd h2{font-size:15px}.extra-hd .btn{padding:6px 10px;font-size:13px}}
 .extra-cards{min-height:100%;margin-bottom:0;border-radius:12px 12px 0 0;background:var(--card)}
 @media (max-width:760px){.extra-cards{min-height:calc(100dvh - 190px)}}
+.fp-page{padding:0;margin-bottom:0;min-height:100%;box-sizing:border-box;overflow:visible;background:var(--card)}
+.fp-page .extra-hd{position:sticky;top:0;z-index:6;margin:0;border-bottom:1px solid var(--bd);border-radius:12px 12px 0 0;background:var(--card)}
+.fp-page .fp-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding:10px 14px;border-bottom:1px solid var(--bd)}
+.fp-page .fp-body{padding:14px}
+@media print{.fp-page .fp-body{padding:0}}
