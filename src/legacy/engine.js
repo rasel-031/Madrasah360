@@ -807,7 +807,7 @@ V.students=function(){
 V.list=function(){
   const labels={enrollment:'📝 ভর্তি ও নিবন্ধন',list:'📋 শিক্ষার্থী প্রোফাইল ও তালিকা',attendance:'✅ শিক্ষার্থী উপস্থিতি',promo:'⬆️ শ্রেণি উন্নীতকরণ'+(promoDue()?' 🔔':''),alumni:'🎓 অ্যালামনাই'};
   const subtab=button=>`<button type="button" class="${S.studentTab===button?'active ':''}" data-student-tab="${button}">${labels[button]}</button>`;
-  const tabs=`<div class="card"><h2>🧑‍🤝‍🧑 শিক্ষার্থী ব্যবস্থাপনা</h2><div class="academic-tabs stu-tabs" role="tablist">${Object.keys(labels).filter(k=>S.isAdmin||(k!=='enrollment'&&k!=='promo')).map(subtab).join('')}</div></div>`;
+  const tabs=`<div class="card"><h2>🧑‍🤝‍🧑 শিক্ষার্থী ব্যবস্থাপনা</h2><div class="academic-tabs stu-tabs main-tabs" role="tablist">${Object.keys(labels).filter(k=>S.isAdmin||(k!=='enrollment'&&k!=='promo')).map(subtab).join('')}</div></div>`;
   if(!S.isAdmin&&(S.studentTab==='enrollment'||S.studentTab==='promo'))S.studentTab='list';
   if(S.studentTab==='enrollment')return tabs+V.students();
   if(S.studentTab==='promo')return tabs+V.promo();
