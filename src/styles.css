@@ -595,7 +595,7 @@ fieldset label{
   flex-wrap:wrap;
   align-items:center;
   gap:6px;
-  margin:8px 0 2px;
+  margin:8px 0 14px;
 }
 .curriculum-class-btns .btn[data-a="selectCurriculumClass"]{
   min-height:38px;
