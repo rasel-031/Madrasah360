@@ -243,25 +243,25 @@ academic(){
     <div class="card"><h2>📋 বিভাগ তালিকা</h2>${S.divisions.length?S.divisions.map(x=>`<div class="row crow" style="align-items:center;border-top:1px solid var(--bd);padding:10px 0"><div><b>${esc(x.name)}</b></div><div class="cacts"><button class="btn s t" data-a="editDivision" data-id="${esc(x.id)}">✏️ আপডেট</button><button class="btn d" data-a="deleteDivision" data-id="${esc(x.id)}">🗑️ মুছুন</button></div></div>`).join(''):'<p class="mu">এখনও কোনো বিভাগ যোগ করা হয়নি।</p>'}</div>
     </div>`;
   }
-  return`<div class="card fp-page acad-page"><div class="extra-hd noprint"><h2>${cur.ic} একাডেমিক ব্যবস্থাপনা <span style="color:var(--mu)">›</span> ${cur.t}</h2><button type="button" class="btn s" data-a="academicBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body">${content}</div></div></div>`;
+  return`<div class="card fp-page acad-page"><div class="extra-hd noprint"><h2>${cur.ic} ${cur.t}</h2><button type="button" class="btn s" data-a="academicBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body">${content}</div></div></div>`;
 },
 extracurricular(){
   const cur=EXTRA_G.find(g=>g.id===S.extraTab);
   const cards=`<div class="card fp-list-page"><div class="fp-list-hd"><h2>⚽ সহ-পাঠক্রমিক ব্যবস্থাপনা</h2><p class="mu">সহ-পাঠক্রমিক কার্যক্রমের গ্রুপ বাছুন।</p></div><div class="fp-scroll"><div class="fp-cards" role="tablist">${EXTRA_G.map(g=>`<button type="button" class="fp-card${cur&&cur.id===g.id?' active':''}" data-extra-tab="${g.id}"><span class="fp-icon">${g.ic}</span><b class="fp-title">${g.t}</b><span class="fp-sub">${g.s}</span></button>`).join('')}</div></div></div>`;
   if(!cur)return cards;
-  return`<div class="card fp-page"><div class="extra-hd noprint"><h2>${cur.ic} সহ-পাঠক্রমিক <span style="color:var(--mu)">›</span> ${cur.t}</h2><button type="button" class="btn s" data-a="extraBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body"><p class="mu">${cur.t} এখনো যোগ করা হয়নি।</p></div></div></div>`;
+  return`<div class="card fp-page"><div class="extra-hd noprint"><h2>${cur.ic} ${cur.t}</h2><button type="button" class="btn s" data-a="extraBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body"><p class="mu">${cur.t} এখনো যোগ করা হয়নি।</p></div></div></div>`;
 },
 office(){
   const cur=OFF_G.find(g=>g.id===S.officeTab);
   const cards=`<div class="card fp-list-page"><div class="fp-list-hd"><h2>🏢 অফিস ব্যবস্থাপনা</h2><p class="mu">দপ্তর, ডকুমেন্ট, নোটিশ এবং অফিসের দৈনন্দিন কার্যক্রম পরিচালনা করুন।</p></div><div class="fp-scroll"><div class="fp-cards" role="tablist"><button type="button" class="fp-card" data-tab="formportal"><span class="fp-icon">📄</span><b class="fp-title">ফরম পোর্টাল</b><span class="fp-sub">অফিসের দরকারি ফরম</span></button>${OFF_G.map(g=>`<button type="button" class="fp-card${cur&&cur.id===g.id?' active':''}" data-office-tab="${g.id}"><span class="fp-icon">${g.ic}</span><b class="fp-title">${g.t}</b><span class="fp-sub">${g.s}</span></button>`).join('')}</div></div></div>`;
   if(!cur)return cards;
-  return`<div class="card fp-page"><div class="extra-hd noprint"><h2>${cur.ic} অফিস ব্যবস্থাপনা <span style="color:var(--mu)">›</span> ${cur.t}</h2><button type="button" class="btn s" data-a="officeBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body"><p class="mu">${cur.t} এখনো যোগ করা হয়নি।</p></div></div></div>`;
+  return`<div class="card fp-page"><div class="extra-hd noprint"><h2>${cur.ic} ${cur.t}</h2><button type="button" class="btn s" data-a="officeBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body"><p class="mu">${cur.t} এখনো যোগ করা হয়নি।</p></div></div></div>`;
 },
 formportal(){
   const cur=FP_F.find(f=>f.id===S.fpf);
   const cards=`<div class="card fp-list-page"><div class="fp-list-hd"><h2>📄 ফরম পোর্টাল</h2><p class="mu">অফিসের দরকারি ফরম বাছুন। ফরম খুলে প্রিন্ট বা PDF করে নিতে পারবেন।</p></div><div class="fp-scroll"><div class="fp-cards" role="tablist">${FP_F.map(f=>`<button type="button" class="fp-card${cur&&cur.id===f.id?' active':''}" data-a="fpPick" data-id="${f.id}"><span class="fp-icon">${f.ic}</span><b class="fp-title">${f.t}</b><span class="fp-sub">${f.s}</span></button>`).join('')}</div></div></div>`;
   if(!cur)return cards;
-  if(cur.id==='onanno')return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>${cur.ic} ফরম পোর্টাল <span style="color:var(--mu)">›</span> ${cur.t}</h2><button type="button" class="btn s" data-a="extraBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body"><div class="card"><h2>📌 অন্যান্য</h2><p class="mu">অন্যান্য এখনো যোগ করা হয়নি।</p></div></div></div></div>`;
+  if(cur.id==='onanno')return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>${cur.ic} ${cur.t}</h2><button type="button" class="btn s" data-a="extraBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body"><div class="card"><h2>📌 অন্যান্য</h2><p class="mu">অন্যান্য এখনো যোগ করা হয়নি।</p></div></div></div></div>`;
   const top=t=>`<div style="text-align:center;margin-bottom:12px"><div style="font-size:20px;font-weight:700">দাসপাড়া আলিম মাদ্রাসা</div><div>মান্দা, নওগাঁ</div><div style="font-size:17px;font-weight:700;margin-top:6px">${t}</div></div>`;
   const row=(l,l2='')=>`<tr><th class="l" style="width:25%">${l}</th><td class="l" style="height:34px">&nbsp;</td>${l2?`<th class="l" style="width:25%">${l2}</th><td class="l">&nbsp;</td>`:''}</tr>`;
   const sign=labels=>`<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px 16px;margin-top:44px">${labels.map(l=>`<div style="border-top:1px solid var(--tx);padding-top:4px;min-width:160px;text-align:center">${l}</div>`).join('')}</div>`;
@@ -271,7 +271,7 @@ formportal(){
   else if(cur.id==='cert')body=top('প্রশংসাপত্র')+`<div class="tw"><table>${row('শিক্ষার্থীর নাম','শ্রেণি')}${row('পিতার নাম','মাতার নাম')}${row('রোল নং','শিক্ষাবর্ষ')}${row('বিভাগ','ফলাফল')}</table></div><p style="margin:14px 0;line-height:1.9">এতদ্বারা প্রত্যয়ন করা যাচ্ছে যে, উপরে উল্লিখিত শিক্ষার্থী এই মাদ্রাসায় অধ্যায়নকালে মেধা, নিয়মানুবর্তিতা ও সদাচরণে ভালো ফলাফল করেছে। তার ভবিষ্যৎ জীবন উজ্জ্বল হোক।</p>`+sign(['শ্রেণি শিক্ষকের স্বাক্ষর','অধ্যক্ষের স্বাক্ষর ও সিল']);
   else if(cur.id==='info')body=top('শিক্ষার্থীর তথ্য ফরম')+`<div class="tw"><table>${row('শিক্ষার্থীর নাম','রোল নং')}${row('পিতার নাম','মাতার নাম')}${row('জন্ম তারিখ','রক্তের গ্রুপ')}${row('জন্ম নিবন্ধন নং','শ্রেণি')}${row('বিভাগ','ধর্ম')}${row('গ্রাম / ডাকঘর','উপজেলা')}${row('জেলা','মোবাইল')}${row('অভিভাবকের নাম','অভিভাবকের মোবাইল')}</table></div>`+sign(['অভিভাবকের স্বাক্ষর','শ্রেণি শিক্ষকের স্বাক্ষর']);
   else body=top('শ্রেণি উপস্থিতি তালিকা')+`<div class="row"><div><label>শ্রেণি</label><input></div><div><label>তারিখ</label><input></div></div><div class="tw"><table><tr><th>ক্রমিক</th><th>রোল নং</th><th class="l">শিক্ষার্থীর নাম</th><th>উপস্থিত</th><th>মন্তব্য</th></tr>${Array.from({length:20},(_,i)=>`<tr><td>${bn(i+1)}</td><td style="height:26px"></td><td class="l"></td><td></td><td></td></tr>`).join('')}</table></div>`+sign(['শ্রেণি শিক্ষকের স্বাক্ষর','অধ্যক্ষের স্বাক্ষর']);
-  return`<div class="card fp-page"><div class="extra-hd noprint"><h2>${cur.ic} ফরম পোর্টাল <span style="color:var(--mu)">›</span> ${cur.t}</h2><button type="button" class="btn s" data-a="extraBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-tools noprint"><button class="btn" data-a="print" style="margin:0">🖨️ প্রিন্ট / PDF</button></div><div class="fp-body">${body}</div></div></div>`;
+  return`<div class="card fp-page"><div class="extra-hd noprint"><h2>${cur.ic} ${cur.t}</h2><button type="button" class="btn s" data-a="extraBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-tools noprint"><button class="btn" data-a="print" style="margin:0">🖨️ প্রিন্ট / PDF</button></div><div class="fp-body">${body}</div></div></div>`;
 },
 exam(){
   const T=[{id:'routine',ic:'📅',t:'পরীক্ষার রুটিন',s:'দাখিল ও আলিম পরীক্ষার রুটিন'},{id:'result',ic:'🏆',t:'শ্রেণির ফলাফল',s:'শ্রেণিভিত্তিক ফলাফল ও PDF'},{id:'single',ic:'🧾',t:'ব্যক্তিগত রেজাল্ট',s:'একজন শিক্ষার্থীর ফলাফল'}];
@@ -281,8 +281,8 @@ examactivity(){
   return examActivityView();
 },
 resultmanagement(){
-  if(S.rmOn)return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>📌 ফলাফল ব্যবস্থাপনা <span style="color:var(--mu)">›</span> অন্যান্য</h2><button type="button" class="btn s" data-a="rmBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body"><div class="card"><h2>📌 অন্যান্য</h2><p class="mu">অন্যান্য এখনো যোগ করা হয়নি।</p></div></div></div></div>`;
-  if(S.rmAtt)return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>🙋 ফলাফল ব্যবস্থাপনা <span style="color:var(--mu)">›</span> পরীক্ষার্থী হাজিরা</h2><button type="button" class="btn s" data-a="rmBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body">${examAttView()}</div></div></div>`;
+  if(S.rmOn)return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>📌 অন্যান্য</h2><button type="button" class="btn s" data-a="rmBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body"><div class="card"><h2>📌 অন্যান্য</h2><p class="mu">অন্যান্য এখনো যোগ করা হয়নি।</p></div></div></div></div>`;
+  if(S.rmAtt)return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>🙋 পরীক্ষার্থী হাজিরা</h2><button type="button" class="btn s" data-a="rmBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body">${examAttView()}</div></div></div>`;
   const T=[{id:'att',ic:'🙋',t:'পরীক্ষার্থী হাজিরা',s:'পরীক্ষার উপস্থিতি তালিকা'},{id:'marks',ic:'✏️',t:'নম্বর ইনপুট',s:'শ্রেণি ও বিষয়ভিত্তিক নম্বর এন্ট্রি'},{id:'pending',ic:'⏳',t:'নম্বর ইনপুট না দেওয়ার তালিকা',s:'কোন বিষয়ের নম্বর বাকি আছে'},{id:'result',ic:'🏆',t:'শ্রেণির ফলাফল',s:'শ্রেণিভিত্তিক ফলাফল ও PDF'},{id:'single',ic:'🧾',t:'ব্যক্তিগত রেজাল্ট',s:'একজন শিক্ষার্থীর ফলাফল'},{id:'onanno',ic:'📌',t:'অন্যান্য',s:'অন্যান্য ফলাফল কার্যক্রম'}];
   const avail=T.filter(t=>S.isAdmin||t.id!=='pending');
   return`<div class="card fp-list-page"><div class="fp-list-hd"><h2>🏆 ফলাফল ব্যবস্থাপনা</h2><p class="mu">পরীক্ষার্থী হাজিরা, নম্বর ইনপুট ও ফলাফল ব্যবস্থাপনা করুন।</p></div><div class="fp-scroll"><div class="fp-cards" role="tablist">${avail.map(t=>`<button type="button" class="fp-card" data-rm-tab="${t.id}"><span class="fp-icon">${t.ic}</span><b class="fp-title">${t.t}</b><span class="fp-sub">${t.s}</span></button>`).join('')}</div></div></div>`;
@@ -292,14 +292,14 @@ committee(){
   const cur=T.find(t=>t.id===S.committeeTab);
   const cards=`<div class="card fp-list-page"><div class="fp-list-hd"><h2>🏛️ পরিচালনা কমিটি</h2><p class="mu">পরিচালনা কমিটির সদস্য, পদ, দায়িত্ব ও সভাসমূহ পরিচালনা করুন।</p></div><div class="fp-scroll"><div class="fp-cards" role="tablist">${T.map(t=>`<button type="button" class="fp-card${cur&&cur.id===t.id?' active':''}" data-committee-tab="${t.id}"><span class="fp-icon">${t.ic}</span><b class="fp-title">${t.t}</b><span class="fp-sub">${t.s}</span></button>`).join('')}</div></div></div>`;
   if(!cur)return cards;
-  return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>${cur.ic} পরিচালনা কমিটি <span style="color:var(--mu)">›</span> ${cur.t}</h2><button type="button" class="btn s" data-a="committeeBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body"><p class="mu">${cur.t} এখনো যোগ করা হয়নি।</p></div></div></div>`;
+  return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>${cur.ic} ${cur.t}</h2><button type="button" class="btn s" data-a="committeeBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body"><p class="mu">${cur.t} এখনো যোগ করা হয়নি।</p></div></div></div>`;
 },
 finance(){
   const T=[{id:'income',ic:'🧾',t:'আয়-ব্যয়',s:'মাদ্রাসার দৈনিক আয় ও ব্যয়ের হিসাব'},{id:'due',ic:'⏳',t:'বকেয়া',s:'শিক্ষার্থীর বকেয়া ফি'},{id:'report',ic:'📊',t:'রিপোর্ট',s:'আর্থিক হিসাব রিপোর্ট'},{id:'onanno',ic:'📌',t:'অন্যান্য',s:'অন্যান্য অর্থ ও হিসাব কার্যক্রম'}];
   const cur=T.find(t=>t.id===S.financeTab);
   const cards=`<div class="card fp-list-page"><div class="fp-list-hd"><h2>💰 অর্থ ও হিসাব ব্যবস্থাপনা</h2><p class="mu">মাদ্রাসার আয়-ব্যয়, বকেয়া, বেতন ও হিসাব রিপোর্ট পরিচালনা করুন।</p></div><div class="fp-scroll"><div class="fp-cards" role="tablist">${T.map(t=>`<button type="button" class="fp-card${cur&&cur.id===t.id?' active':''}" data-finance-tab="${t.id}"><span class="fp-icon">${t.ic}</span><b class="fp-title">${t.t}</b><span class="fp-sub">${t.s}</span></button>`).join('')}</div></div></div>`;
   if(!cur)return cards;
-  return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>${cur.ic} অর্থ ও হিসাব ব্যবস্থাপনা <span style="color:var(--mu)">›</span> ${cur.t}</h2><button type="button" class="btn s" data-a="financeBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body"><p class="mu">${cur.t} এখনো যোগ করা হয়নি।</p></div></div></div>`;
+  return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>${cur.ic} ${cur.t}</h2><button type="button" class="btn s" data-a="financeBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body"><p class="mu">${cur.t} এখনো যোগ করা হয়নি।</p></div></div></div>`;
 },
 classes(){
   const e=S.classes.find(c=>c.id===S.edit);
@@ -435,7 +435,7 @@ V.staff=function(){
   const cur=T.find(t=>t.id===S.staffTab);
   const cards=`<div class="card fp-list-page"><div class="fp-list-hd"><h2>👥 শিক্ষক / কর্মচারী ব্যবস্থাপনা</h2><p class="mu">শিক্ষক ও কর্মচারীর তালিকা, নতুন যোগ ও তথ্য আপডেট পরিচালনা করুন।</p></div><div class="fp-scroll"><div class="fp-cards" role="tablist">${T.map(t=>`<button type="button" class="fp-card${cur&&cur.id===t.id?' active':''}" data-staff-tab="${t.id}"><span class="fp-icon">${t.ic}</span><b class="fp-title">${t.t}</b><span class="fp-sub">${t.s}</span></button>`).join('')}</div></div></div>`;
   if(!cur)return cards;
-  const pg=b=>`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>${cur.ic} শিক্ষক / কর্মচারী ব্যবস্থাপনা <span style="color:var(--mu)">›</span> ${cur.t}</h2><button type="button" class="btn s" data-a="staffBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body">${b}</div></div></div>`;
+  const pg=b=>`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>${cur.ic} ${cur.t}</h2><button type="button" class="btn s" data-a="staffBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body">${b}</div></div></div>`;
   if(cur.id==='onanno')return pg(`<div class="card"><h2>📌 অন্যান্য</h2><p class="mu">অন্যান্য এখনো যোগ করা হয়নি।</p></div>`);
   if(cur.id==='add')return pg(staffForm());
   const P=people();
@@ -840,7 +840,7 @@ V.list=function(){
   const cur=avail.find(t=>t.id===S.studentTab);
   const cards=`<div class="card fp-list-page"><div class="fp-list-hd"><h2>🧑‍🤝‍🧑 শিক্ষার্থী ব্যবস্থাপনা</h2><p class="mu">শিক্ষার্থীর ভর্তি, তালিকা, উপস্থিতি ও অন্যান্য কাজ পরিচালনা করুন।</p></div><div class="fp-scroll"><div class="fp-cards" role="tablist">${avail.map(t=>`<button type="button" class="fp-card${cur&&cur.id===t.id?' active':''}" data-student-tab="${t.id}"><span class="fp-icon">${t.ic}</span><b class="fp-title">${t.t}${t.id==='promo'&&promoDue()?' 🔔':''}</b><span class="fp-sub">${t.s}</span></button>`).join('')}</div></div></div>`;
   if(!cur)return cards;
-  const pg=body=>`<div class="card fp-page stu-page"><div class="extra-hd noprint"><h2>${cur.ic} শিক্ষার্থী ব্যবস্থাপনা <span style="color:var(--mu)">›</span> ${cur.t}</h2><button type="button" class="btn s" data-a="stuBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body">${body}</div></div></div>`;
+  const pg=body=>`<div class="card fp-page stu-page"><div class="extra-hd noprint"><h2>${cur.ic} ${cur.t}</h2><button type="button" class="btn s" data-a="stuBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body">${body}</div></div></div>`;
   if(cur.id==='enrollment')return pg(V.students());
   if(cur.id==='promo')return pg(V.promo());
   if(cur.id==='attendance')return pg(attView());
@@ -1363,9 +1363,8 @@ function render(){
   if(S.ready<4){$('#app').innerHTML='<p class="mu">লোড হচ্ছে…</p>';return}
   let __b=V[S.tab]();
   {const rl={marks:['✏️','নম্বর ইনপুট'],pending:['⏳','নম্বর ইনপুট না দেওয়ার তালিকা'],result:['🏆','শ্রেণির ফলাফল'],single:['🧾','ব্যক্তিগত রেজাল্ট']}[S.tab];
-  if(rl)__b=`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>${rl[0]} ফলাফল ব্যবস্থাপনা <span style="color:var(--mu)">›</span> ${rl[1]}</h2><button type="button" class="btn s" data-a="rmBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body">${__b}</div></div></div>`}
+  if(rl)__b=`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>${rl[0]} ${rl[1]}</h2><button type="button" class="btn s" data-a="rmBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body">${__b}</div></div></div>`}
   $('#app').innerHTML=__b;
-  if(breadcrumb){const hd=$('#app .extra-hd h2');breadcrumb.style.display=(hd&&hd.textContent.indexOf('›')>=0)?'none':'';}
   if(S.tab==='admin'||S.tab==='staff')applyUq();
   applyPager();
 }
@@ -2184,7 +2183,7 @@ function examActivityView(){
   const cur=T.find(x=>x.id===S.examTab);
   if(!cur)return`<div class="card fp-list-page"><div class="fp-list-hd"><h2>📋 পরীক্ষা কার্যক্রম</h2><p class="mu">পরীক্ষার রুটিন, হল সেটআপ ও কক্ষ পরিদর্শক ব্যবস্থাপনা করুন।</p></div><div class="fp-scroll"><div class="fp-cards" role="tablist">${T.map(t=>`<button type="button" class="fp-card" data-exam-tab="${t.id}"><span class="fp-icon">${t.ic}</span><b class="fp-title">${t.t}</b><span class="fp-sub">${t.s}</span></button>`).join('')}</div></div></div>`;
   const body=cur.id==='onanno'?`<div class="card"><h2>📌 অন্যান্য</h2><p class="mu">অন্যান্য এখনো যোগ করা হয়নি।</p></div>`:cur.id==='fee'?`<div class="card"><h2>💵 পরীক্ষার ফি</h2><p class="mu">পরীক্ষার ফি এখনো যোগ করা হয়নি।</p></div>`:cur.id==='hall'?hallView():cur.id==='duty'?dutyView():V.routine();
-  return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>${cur.ic} পরীক্ষা কার্যক্রম <span style="color:var(--mu)">›</span> ${cur.t}</h2><button type="button" class="btn s" data-a="examBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body">${body}</div></div></div>`;
+  return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>${cur.ic} ${cur.t}</h2><button type="button" class="btn s" data-a="examBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body">${body}</div></div></div>`;
 }
 function hallView(){
   const ad=S.isAdmin,H=hallSort();
