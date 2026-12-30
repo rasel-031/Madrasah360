@@ -2224,10 +2224,10 @@ const dmy=d=>bn(String(d).split('-').reverse().join('/'));
 const PBTN='<button class="btn noprint" data-a="print">🖨️ প্রিন্ট</button>';
 function examActivityView(){
   examSub();
-  const T=[{id:'routine',ic:'📅',t:'পরীক্ষার রুটিন',s:'দাখিল ও আলিম পরীক্ষার রুটিন'},{id:'hall',ic:'🏫',t:'এক্সাম হল সেটআপ',s:'কক্ষ যোগ ও আসন বণ্টন'},{id:'duty',ic:'🧑‍🏫',t:'কক্ষ পরিদর্শক সেটআপ',s:'পরীক্ষার দিনের পরিদর্শক নির্ধারণ'},{id:'fee',ic:'💵',t:'পরীক্ষার ফি',s:'পরীক্ষার ফি আদায় ও হিসাব'},{id:'onanno',ic:'📌',t:'অন্যান্য',s:'অন্যান্য পরীক্ষা কার্যক্রম'}];
+  const T=[{id:'routine',ic:'📅',t:'পরীক্ষার রুটিন',s:'দাখিল ও আলিম পরীক্ষার রুটিন'},{id:'hall',ic:'🏫',t:'এক্সাম হল সেটআপ',s:'কক্ষ যোগ ও আসন বণ্টন'},{id:'duty',ic:'🧑‍🏫',t:'কক্ষ পরিদর্শক সেটআপ',s:'পরীক্ষার দিনের পরিদর্শক নির্ধারণ'},{id:'fee',ic:'💵',t:'পরীক্ষার ফি',s:'পরীক্ষার ফি আদায় ও হিসাব'},{id:'question',ic:'❓',t:'প্রশ্ন ট্র্যাকিং',s:'প্রশ্নপত্র ট্র্যাকিং ও ব্যবস্থাপনা'},{id:'onanno',ic:'📌',t:'অন্যান্য',s:'অন্যান্য পরীক্ষা কার্যক্রম'}];
   const cur=T.find(x=>x.id===S.examTab);
   if(!cur)return`<div class="card fp-list-page"><div class="fp-list-hd"><h2>📋 পরীক্ষা কার্যক্রম</h2><p class="mu">পরীক্ষার রুটিন, হল সেটআপ ও কক্ষ পরিদর্শক ব্যবস্থাপনা করুন।</p></div><div class="fp-scroll"><div class="fp-cards" role="tablist">${T.map(t=>`<button type="button" class="fp-card" data-exam-tab="${t.id}"><span class="fp-icon">${t.ic}</span><b class="fp-title">${t.t}</b><span class="fp-sub">${t.s}</span></button>`).join('')}</div></div></div>`;
-  const body=cur.id==='onanno'?`<div class="card"><h2>📌 অন্যান্য</h2><p class="mu">অন্যান্য এখনো যোগ করা হয়নি।</p></div>`:cur.id==='fee'?`<div class="card"><h2>💵 পরীক্ষার ফি</h2><p class="mu">পরীক্ষার ফি এখনো যোগ করা হয়নি।</p></div>`:cur.id==='hall'?hallView():cur.id==='duty'?dutyView():V.routine();
+  const body=cur.id==='onanno'?`<div class="card"><h2>📌 অন্যান্য</h2><p class="mu">অন্যান্য এখনো যোগ করা হয়নি।</p></div>`:cur.id==='fee'?`<div class="card"><h2>💵 পরীক্ষার ফি</h2><p class="mu">পরীক্ষার ফি এখনো যোগ করা হয়নি।</p></div>`:cur.id==='question'?`<div class="card"><h2>❓ প্রশ্ন ট্র্যাকিং</h2><p class="mu">প্রশ্ন ট্র্যাকিং এখনো যোগ করা হয়নি।</p></div>`:cur.id==='hall'?hallView():cur.id==='duty'?dutyView():V.routine();
   return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>${cur.ic} ${cur.t}</h2><button type="button" class="btn s" data-a="examBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body">${body}</div></div></div>`;
 }
 function hallView(){
