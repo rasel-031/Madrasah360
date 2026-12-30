@@ -1349,7 +1349,7 @@ function render(){
     breadcrumb.innerHTML=path.map(([tab,label],i)=>{
       const last=i===path.length-1;
       const item=last?'<button type="button" class="bc-current" aria-current="page" data-tab="'+esc(tab)+'">'+esc(label)+'</button>':'<button type="button" data-tab="'+esc(tab)+'">'+esc(label)+'</button>';
-      return i?'<span class="bc-sep">&gt;</span>'+item:item;
+      return i?'<span class="bc-sep" aria-hidden="true">›</span>'+item:item;
     }).join('');
   }
   $('#yr').textContent='শিক্ষাবর্ষ '+bn(new Date().getFullYear());
