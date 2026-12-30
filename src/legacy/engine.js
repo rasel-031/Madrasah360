@@ -214,7 +214,7 @@ dashboard(){
   ${S.classes.length?`<div class="card" style="margin-top:18px">${admStats()}</div>`:''}
   <div class="card"><h2>⚡ দ্রুত কার্যক্রম</h2><div class="dash-qa">
     <button class="btn qa-btn" data-tab="students">📝 ভর্তি ও নিবন্ধন</button>
-    <button class="btn qa-btn" data-academic-tab="optional">🎯 ঐচ্ছিক ও ৪র্থ বিষয় নির্বাচন</button>
+    <button class="btn qa-btn" data-academic-tab="optional">🎯 ৪র্থ বিষয় নির্বাচন</button>
     <button class="btn qa-btn" data-office-tab="beton">💰 বেতন শীট</button>
     <button class="btn qa-btn" data-academic-tab="routine">📅 ক্লাস রুটিন</button>
     <button class="btn qa-btn" data-tab="finance">💰 অর্থ ও হিসাব</button>
