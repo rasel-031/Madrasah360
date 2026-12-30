@@ -1342,11 +1342,12 @@ function render(){
       if(S.tab==='office'){const og=OFF_G.find(g=>g.id===S.officeTab);if(og)path.push(['office',og.t]);}
       if(S.tab==='academic'){const al={classgroups:'শ্রেণি ও বিভাগ',curriculum:'কারিকুলাম ও বিষয়',optional:'ঐচ্ছিক ও ৪র্থ বিষয় নির্বাচন',routine:'ক্লাস রুটিন',onanno:'অন্যান্য'};if(al[S.academicTab])path.push(['academic',al[S.academicTab]]);}
       if(S.tab==='list'&&S.studentTab){const sl={enrollment:'ভর্তি ও নিবন্ধন',list:'শিক্ষার্থী প্রোফাইল ও তালিকা',attendance:'শিক্ষার্থী উপস্থিতি',promo:'শ্রেণি উন্নীতকরণ',alumni:'অ্যালামনাই',onanno:'অন্যান্য'};if(sl[S.studentTab])path.push(['list',sl[S.studentTab]]);}
-      if(S.tab==='examactivity'&&S.examTab){const el={routine:'পরীক্ষার রুটিন',hall:'এক্সাম হল সেটআপ',duty:'কক্ষ পরিদর্শক সেটআপ'};if(el[S.examTab])path.push(['examactivity',el[S.examTab]]);}
+      if(S.tab==='examactivity'&&S.examTab){const el={routine:'পরীক্ষার রুটিন',hall:'এক্সাম হল সেটআপ',duty:'কক্ষ পরিদর্শক সেটআপ',onanno:'অন্যান্য'};if(el[S.examTab])path.push(['examactivity',el[S.examTab]]);}
       if(S.tab==='resultmanagement'&&S.rmAtt)path.push(['resultmanagement','পরীক্ষার্থী হাজিরা']);
-      if(S.tab==='staff'){const sl={list:'শিক্ষক / কর্মচারী তালিকা',add:'নতুন শিক্ষক / কর্মচারী'};if(sl[S.staffTab])path.push(['staff',sl[S.staffTab]]);}
-      if(S.tab==='committee'){const cl={members:'সদস্য তালিকা',meetings:'সভাসমূহ'};if(cl[S.committeeTab])path.push(['committee',cl[S.committeeTab]]);}
-      if(S.tab==='finance'){const fl={income:'আয়-ব্যয়',due:'বকেয়া',report:'রিপোর্ট'};if(fl[S.financeTab])path.push(['finance',fl[S.financeTab]]);}
+      if(S.tab==='resultmanagement'&&S.rmOn)path.push(['resultmanagement','অন্যান্য']);
+      if(S.tab==='staff'){const sl={list:'শিক্ষক / কর্মচারী তালিকা',add:'নতুন শিক্ষক / কর্মচারী',onanno:'অন্যান্য'};if(sl[S.staffTab])path.push(['staff',sl[S.staffTab]]);}
+      if(S.tab==='committee'){const cl={members:'সদস্য তালিকা',meetings:'সভাসমূহ',onanno:'অন্যান্য'};if(cl[S.committeeTab])path.push(['committee',cl[S.committeeTab]]);}
+      if(S.tab==='finance'){const fl={income:'আয়-ব্যয়',due:'বকেয়া',report:'রিপোর্ট',onanno:'অন্যান্য'};if(fl[S.financeTab])path.push(['finance',fl[S.financeTab]]);}
       if(['marks','pending','result','single'].includes(S.tab)){const rnl={marks:'নম্বর ইনপুট',pending:'নম্বর ইনপুট না দেওয়ার তালিকা',result:'শ্রেণির ফলাফল',single:'ব্যক্তিগত রেজাল্ট'};path=[['dashboard','ড্যাশবোর্ড'],['resultmanagement','ফলাফল ব্যবস্থাপনা'],[S.tab,rnl[S.tab]]];}
     }
     breadcrumb.innerHTML=path.map(([tab,label],i)=>{
