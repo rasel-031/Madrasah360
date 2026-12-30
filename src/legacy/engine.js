@@ -308,7 +308,15 @@ formportal(){
   return`<div class="card fp-page"><div class="extra-hd noprint"><h2>${cur.ic} ${cur.t}</h2><button type="button" class="btn s" data-a="extraBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-tools noprint"><button class="btn" data-a="print" style="margin:0">🖨️ প্রিন্ট / PDF</button></div><div class="fp-body">${body}</div></div></div>`;
 },
 exam(){
-  return`<div class="card fp-list-page"><div class="fp-list-hd"><h2>📝 পরীক্ষা ওভারভিউ</h2><p class="mu">পরীক্ষা সংক্রান্ত রিপোর্ট দেখুন।</p></div></div>`;
+  const recs=S.examAtt||[];
+  let total=0,pres=0,abs=0;
+  recs.forEach(r=>Object.values(r.p||{}).forEach(v=>{total++;if(v)pres++;else abs++}));
+  return`<div class="card fp-list-page"><div class="fp-list-hd"><h2>📝 পরীক্ষা ওভারভিউ</h2><p class="mu">পরীক্ষা সংক্রান্ত রিপোর্ট দেখুন।</p></div>
+  <div class="dash-grid" style="margin:12px 0">
+    <button type="button" class="dash-stat"><span class="dash-ic">✅</span><b class="dash-num">${bn(total)}</b><span class="dash-lbl">মোট পরীক্ষার্থী</span></button>
+    <button type="button" class="dash-stat"><span class="dash-ic">🟢</span><b class="dash-num">${bn(pres)}</b><span class="dash-lbl">উপস্থিত</span></button>
+    <button type="button" class="dash-stat"><span class="dash-ic">🔴</span><b class="dash-num">${bn(abs)}</b><span class="dash-lbl">অনুপস্থিত</span></button>
+  </div></div>`;
 },
 examactivity(){
   return examActivityView();
