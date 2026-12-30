@@ -1388,7 +1388,7 @@ function cfInfo(a,id,b=null){
 function openCurriculumModal(cid='',sid=''){
   const c=cid?(S.classes.find(x=>x.id===cid)||null):null;
   const s=c&&sid?c.subjects.find(x=>x.id===sid):null;
-  const classOptions=S.classes.map(x=>`<option value="${esc(x.id)}"${c&&x.id===c.id?' selected':''}>${esc(x.name)}</option>`).join('');
+  const classOptions=S.classes.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
   const cq=s?.parts?.cq??50,mcq=s?.parts?.mcq??25,pr=s?.parts?.pr??25;
   const o=document.createElement('div');
   o.className='cfo noprint';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
@@ -1412,6 +1412,7 @@ function openCurriculumModal(cid='',sid=''){
     const show=m=>{msg.textContent=m};
     if(!cid){show('শ্রেণি বাছাই করুন।');return}if(!div){show('বিভাগ বাছাই করুন।');return}if(!name){show('বিষয়ের নাম লিখুন।');return}if([cq,mcq,pr].some(n=>!Number.isFinite(n)||n<0)){show('CQ, MCQ ও ব্যবহারিকের মান সঠিক নয়।');return}
     const cl=S.classes.find(x=>x.id===cid);if(!cl){show('শ্রেণি পাওয়া যায়নি।');return}
+    if(s&&cid!==c.id){show('বিষয় আপডেট শুধু '+c.name+' শ্রেণিতে করা যাবে।');return}
     if((cl.subjects||[]).some(x=>x.id!==sid&&subKey(x.name)===subKey(name)&&(!div||!x.grp||x.grp===div))){show('এই শ্রেণিতে বিষয়টি আগে থেকেই আছে।');return}
     const full=cq+mcq+pr,subjects=[...(cl.subjects||[])];
     if(s){const i=subjects.findIndex(x=>x.id===sid);if(i>=0)subjects[i]=Object.assign({},subjects[i],{name,full,opt,grp:div,parts:{cq,mcq,pr},passType})}
