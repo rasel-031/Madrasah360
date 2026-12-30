@@ -308,9 +308,7 @@ formportal(){
   return`<div class="card fp-page"><div class="extra-hd noprint"><h2>${cur.ic} ${cur.t}</h2><button type="button" class="btn s" data-a="extraBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-tools noprint"><button class="btn" data-a="print" style="margin:0">🖨️ প্রিন্ট / PDF</button></div><div class="fp-body">${body}</div></div></div>`;
 },
 exam(){
-  const T=[{id:'routine',ic:'📅',t:'পরীক্ষার রুটিন',s:'দাখিল ও আলিম পরীক্ষার রুটিন'},{id:'result',ic:'🏆',t:'শ্রেণির ফলাফল',s:'শ্রেণিভিত্তিক ফলাফল ও PDF'},{id:'single',ic:'🧾',t:'ব্যক্তিগত রেজাল্ট',s:'একজন শিক্ষার্থীর ফলাফল'}];
-  const cards=T.map(t=>`<button type="button" class="fp-card" data-tab="${t.id}"><span class="fp-icon">${t.ic}</span><b class="fp-title">${t.t}</b><span class="fp-sub">${t.s}</span></button>`).join('')+`<button type="button" class="fp-card" data-rm-tab="att"><span class="fp-icon">🙋</span><b class="fp-title">পরীক্ষার্থী উপস্থিতি</b><span class="fp-sub">পরীক্ষার উপস্থিতি তালিকা</span></button>`;
-  return`<div class="card fp-list-page"><div class="fp-list-hd"><h2>📝 পরীক্ষা ওভারভিউ</h2><p class="mu">পরীক্ষা সংক্রান্ত রিপোর্ট দেখুন।</p></div><div class="fp-scroll"><div class="fp-cards" role="tablist">${cards}</div></div></div>`;
+  return`<div class="card fp-list-page"><div class="fp-list-hd"><h2>📝 পরীক্ষা ওভারভিউ</h2><p class="mu">পরীক্ষা সংক্রান্ত রিপোর্ট দেখুন।</p></div></div>`;
 },
 examactivity(){
   return examActivityView();
