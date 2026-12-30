@@ -13,7 +13,6 @@ export default function App() {
 
   return (
     <div className="wrap">
-      <div id="breadcrumb" className="noprint" aria-label="বর্তমান পেজ"></div>
       <div id="hdr" className="noprint" style={{ display: 'none' }}>
         <h1>
           <img className="lg" alt="" style={{ width: 34, height: 34, verticalAlign: 'middle', marginRight: 8 }} />
@@ -29,6 +28,7 @@ export default function App() {
           <button className="lo" data-a="logout">🚪 লগআউট</button>
         </div>
       </div>
+      <div id="breadcrumb" className="noprint" aria-label="বর্তমান পেজ"></div>
       <div id="layout">
         <nav className="noprint" id="nav"></nav>
         <div id="app"><div className="ldg">ডাটা লোড হচ্ছে…</div></div>

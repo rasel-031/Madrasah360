@@ -781,3 +781,9 @@ fieldset label{
 #layout>nav.noprint{margin:0!important;top:auto!important;align-self:stretch}
 #app{margin:0!important;padding-top:0!important;align-self:stretch}
 #app>:first-child{margin-top:0}
+
+/* Breadcrumb directly below top navbar, vertically centered */
+.wrap>#breadcrumb{margin:0 0 10px;height:42px;min-height:42px;padding:0 12px;display:flex;align-items:center;gap:6px;line-height:1;box-sizing:border-box}
+#breadcrumb button{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 10px;line-height:1;vertical-align:middle;box-sizing:border-box}
+#breadcrumb .bc-sep{display:inline-flex;align-items:center;justify-content:center;height:28px;line-height:1;padding:0 2px;margin:0;transform:translateY(-1px)}
+@media (max-width:760px){.wrap>#breadcrumb{height:38px;min-height:38px;padding:0 10px;margin:0 0 8px}#breadcrumb button{height:26px;padding:0 8px}}
