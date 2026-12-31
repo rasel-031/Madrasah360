@@ -283,13 +283,13 @@ extracurricular(){
   const cur=EXTRA_G.find(g=>g.id===S.extraTab);
   const cards=`<div class="card fp-list-page"><div class="fp-list-hd"><h2>⚽ সহ-পাঠক্রমিক ব্যবস্থাপনা</h2><p class="mu">সহ-পাঠক্রমিক কার্যক্রমের গ্রুপ বাছুন।</p></div><div class="fp-scroll"><div class="fp-cards" role="tablist">${EXTRA_G.map(g=>`<button type="button" class="fp-card${cur&&cur.id===g.id?' active':''}" data-extra-tab="${g.id}"><span class="fp-icon">${g.ic}</span><b class="fp-title">${g.t}</b><span class="fp-sub">${g.s}</span></button>`).join('')}</div></div></div>`;
   if(!cur)return cards;
-  return`<div class="card fp-page"><div class="extra-hd noprint"><h2>${cur.ic} ${cur.t}</h2><button type="button" class="btn s" data-a="extraBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body"><p class="mu">${cur.t} এখনো যোগ করা হয়নি।</p></div></div></div>`;
+  return`<div class="card fp-page"><div class="extra-hd noprint"><h2>${cur.ic} ${cur.t}</h2><button type="button" class="btn s" data-a="extraBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body">${cur.id==='onanno'?'<div class="card"><h2>📌 অন্যান্য</h2><p class="mu">অন্যান্য এখনো যোগ করা হয়নি।</p></div>':`<p class="mu">${cur.t} এখনো যোগ করা হয়নি।</p>`}</div></div></div>`;
 },
 office(){
   const cur=OFF_G.find(g=>g.id===S.officeTab);
   const cards=`<div class="card fp-list-page"><div class="fp-list-hd"><h2>🏢 অফিস ব্যবস্থাপনা</h2><p class="mu">দপ্তর, ডকুমেন্ট, নোটিশ এবং অফিসের দৈনন্দিন কার্যক্রম পরিচালনা করুন।</p></div><div class="fp-scroll"><div class="fp-cards" role="tablist"><button type="button" class="fp-card" data-tab="formportal"><span class="fp-icon">📄</span><b class="fp-title">ফরম পোর্টাল</b><span class="fp-sub">অফিসের দরকারি ফরম</span></button>${OFF_G.map(g=>`<button type="button" class="fp-card${cur&&cur.id===g.id?' active':''}" data-office-tab="${g.id}"><span class="fp-icon">${g.ic}</span><b class="fp-title">${g.t}</b><span class="fp-sub">${g.s}</span></button>`).join('')}</div></div></div>`;
   if(!cur)return cards;
-  return`<div class="card fp-page"><div class="extra-hd noprint"><h2>${cur.ic} ${cur.t}</h2><button type="button" class="btn s" data-a="officeBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body"><p class="mu">${cur.t} এখনো যোগ করা হয়নি।</p></div></div></div>`;
+  return`<div class="card fp-page"><div class="extra-hd noprint"><h2>${cur.ic} ${cur.t}</h2><button type="button" class="btn s" data-a="officeBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body">${cur.id==='onanno'?'<div class="card"><h2>📌 অন্যান্য</h2><p class="mu">অন্যান্য এখনো যোগ করা হয়নি।</p></div>':`<p class="mu">${cur.t} এখনো যোগ করা হয়নি।</p>`}</div></div></div>`;
 },
 formportal(){
   const cur=FP_F.find(f=>f.id===S.fpf);
@@ -366,14 +366,14 @@ committee(){
   const cur=T.find(t=>t.id===S.committeeTab);
   const cards=`<div class="card fp-list-page"><div class="fp-list-hd"><h2>🏛️ পরিচালনা কমিটি</h2><p class="mu">পরিচালনা কমিটির সদস্য, পদ, দায়িত্ব ও সভাসমূহ পরিচালনা করুন।</p></div><div class="fp-scroll"><div class="fp-cards" role="tablist">${T.map(t=>`<button type="button" class="fp-card${cur&&cur.id===t.id?' active':''}" data-committee-tab="${t.id}"><span class="fp-icon">${t.ic}</span><b class="fp-title">${t.t}</b><span class="fp-sub">${t.s}</span></button>`).join('')}</div></div></div>`;
   if(!cur)return cards;
-  return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>${cur.ic} ${cur.t}</h2><button type="button" class="btn s" data-a="committeeBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body"><p class="mu">${cur.t} এখনো যোগ করা হয়নি।</p></div></div></div>`;
+  return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>${cur.ic} ${cur.t}</h2><button type="button" class="btn s" data-a="committeeBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body">${cur.id==='onanno'?'<div class="card"><h2>📌 অন্যান্য</h2><p class="mu">অন্যান্য এখনো যোগ করা হয়নি।</p></div>':`<p class="mu">${cur.t} এখনো যোগ করা হয়নি।</p>`}</div></div></div>`;
 },
 finance(){
   const T=[{id:'income',ic:'🧾',t:'আয়-ব্যয়',s:'মাদ্রাসার দৈনিক আয় ও ব্যয়ের হিসাব'},{id:'due',ic:'⏳',t:'বকেয়া',s:'শিক্ষার্থীর বকেয়া ফি'},{id:'report',ic:'📊',t:'রিপোর্ট',s:'আর্থিক হিসাব রিপোর্ট'},{id:'onanno',ic:'📌',t:'অন্যান্য',s:'অন্যান্য অর্থ ও হিসাব কার্যক্রম'}];
   const cur=T.find(t=>t.id===S.financeTab);
   const cards=`<div class="card fp-list-page"><div class="fp-list-hd"><h2>💰 অর্থ ও হিসাব ব্যবস্থাপনা</h2><p class="mu">মাদ্রাসার আয়-ব্যয়, বকেয়া, বেতন ও হিসাব রিপোর্ট পরিচালনা করুন।</p></div><div class="fp-scroll"><div class="fp-cards" role="tablist">${T.map(t=>`<button type="button" class="fp-card${cur&&cur.id===t.id?' active':''}" data-finance-tab="${t.id}"><span class="fp-icon">${t.ic}</span><b class="fp-title">${t.t}</b><span class="fp-sub">${t.s}</span></button>`).join('')}</div></div></div>`;
   if(!cur)return cards;
-  return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>${cur.ic} ${cur.t}</h2><button type="button" class="btn s" data-a="financeBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body"><p class="mu">${cur.t} এখনো যোগ করা হয়নি।</p></div></div></div>`;
+  return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>${cur.ic} ${cur.t}</h2><button type="button" class="btn s" data-a="financeBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body">${cur.id==='onanno'?'<div class="card"><h2>📌 অন্যান্য</h2><p class="mu">অন্যান্য এখনো যোগ করা হয়নি।</p></div>':`<p class="mu">${cur.t} এখনো যোগ করা হয়নি।</p>`}</div></div></div>`;
 },
 classes(){
   const e=S.classes.find(c=>c.id===S.edit);
