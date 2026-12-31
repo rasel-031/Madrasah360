@@ -907,7 +907,7 @@ V.students=function(){
   return`${admBrief()}<div class="card">${recentStu()}</div>`;
 };
 V.list=function(){
-  const T=[{id:'enrollment',ic:'📝',t:'ভর্তি ও নিবন্ধন',s:'নতুন শিক্ষার্থীর ভর্তি ও নিবন্ধন'},{id:'list',ic:'📋',t:'শিক্ষার্থী প্রোফাইল ও তালিকা',s:'সব শিক্ষার্থীর তালিকা, খোঁজা ও আপডেট'},{id:'attendance',ic:'✅',t:'শিক্ষার্থী উপস্থিতি',s:'দৈনিক শিক্ষার্থী উপস্থিতি'},{id:'promo',ic:'⬆️',t:'শ্রেণি উন্নীতকরণ',s:'শিক্ষার্থীকে পরের শ্রেণিতে নেওয়া'},{id:'alumni',ic:'🎓',t:'অ্যালামনাই',s:'পাস করা শিক্ষার্থীর তালিকা'},{id:'onanno',ic:'📌',t:'অন্যান্য',s:'অন্যান্য শিক্ষার্থী কার্যক্রম'}];
+  const T=[{id:'enrollment',ic:'📝',t:'ভর্তি ও নিবন্ধন',s:'নতুন শিক্ষার্থীর ভর্তি ও নিবন্ধন'},{id:'list',ic:'📋',t:'শিক্ষার্থী প্রোফাইল ও তালিকা',s:'সব শিক্ষার্থীর তালিকা, খোঁজা ও আপডেট'},{id:'attendance',ic:'✅',t:'শিক্ষার্থী উপস্থিতি',s:'দৈনিক শিক্ষার্থী উপস্থিতি'},{id:'promo',ic:'⬆️',t:'শ্রেণি উন্নীতকরণ',s:'শিক্ষার্থীকে পরের শ্রেণিতে নেওয়া'},{id:'alumni',ic:'🎓',t:'অ্যালামনাই',s:'পাস করা শিক্ষার্থীর তালিকা'},{id:'upobritti',ic:'🎁',t:'উপবৃত্তিপ্রাপ্ত',s:'উপবৃত্তি পাওয়া শিক্ষার্থীর তালিকা'},{id:'onanno',ic:'📌',t:'অন্যান্য',s:'অন্যান্য শিক্ষার্থী কার্যক্রম'}];
   if(!S.isAdmin&&(S.studentTab==='enrollment'||S.studentTab==='promo'))S.studentTab='';
   const avail=T.filter(t=>S.isAdmin||(t.id!=='enrollment'&&t.id!=='promo'));
   const cur=avail.find(t=>t.id===S.studentTab);
@@ -918,6 +918,7 @@ V.list=function(){
   if(cur.id==='promo')return pg(V.promo());
   if(cur.id==='attendance')return pg(attView());
   if(cur.id==='alumni')return pg(alumniView());
+  if(cur.id==='upobritti')return pg(`<div class="card"><h2>🎁 উপবৃত্তিপ্রাপ্ত</h2><p class="mu">উপবৃত্তিপ্রাপ্ত শিক্ষার্থীর তালিকা এখনো যোগ করা হয়নি।</p></div>`);
   if(cur.id==='onanno')return pg(`<div class="card"><h2>📌 অন্যান্য</h2><p class="mu">অন্যান্য এখনো যোগ করা হয়নি।</p></div>`);
   const c=curCls();if(!c)return pg(empty('আগে শ্রেণি যোগ করুন।'));
   const lg=listGrp(c),all=listStu(c),rl=all.find(s=>s.id===S.rl)?S.rl:'',L=rl?all.filter(s=>s.id===rl):all;
