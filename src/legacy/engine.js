@@ -892,14 +892,15 @@ function admYears(){
 }
 function classStatCard(){
   const upob=s=>!!s.upobritti;
-  const divCodes=()=>{const m=new Map();Object.keys(DIVN).forEach(k=>m.set(k,DIVN[k]));S.divisions.forEach(d=>{const code=({বিজ্ঞান:'sci',মানবিক:'hum','ব্যবসায় শিক্ষা':'bus'})[d.name]||d.id;m.set(code,d.name)});return[...m].sort((a,b)=>((DIVO[a[0]]??9)-(DIVO[b[0]]??9))||String(a[1]).localeCompare(String(b[1]),'bn'))};
+  const divCodes=extra=>{const m=new Map();S.divisions.forEach(d=>{const code=({বিজ্ঞান:'sci',মানবিক:'hum','ব্যবসায় শিক্ষা':'bus'})[d.name]||d.id;m.set(code,d.name)});if(!m.size)Object.keys(DIVN).forEach(k=>m.set(k,DIVN[k]));(extra||[]).forEach(code=>{if(!m.has(code))m.set(code,divisionName(code)||divLabel(code)||code)});return[...m].sort((a,b)=>((DIVO[a[0]]??9)-(DIVO[b[0]]??9))||String(a[1]).localeCompare(String(b[1]),'bn'))};
   const cnt=(L,f)=>bn(f?L.filter(f).length:L.length);
   const cells=L=>`<td>${cnt(L,s=>s.gender==='boy')}</td><td>${cnt(L,s=>s.gender==='girl')}</td><td>${cnt(L)}</td><td>${cnt(L,s=>s.gender==='boy'&&upob(s))}</td><td>${cnt(L,s=>s.gender==='girl'&&upob(s))}</td><td>${cnt(L,upob)}</td>`;
   const rows=[];
   S.classes.forEach(c=>{
     const cs=S.students.filter(s=>s.classId===c.id);
-    if(isG(c)){
-      const ds=divCodes();const list=ds.length?ds:[['','—']];
+    const grps=[...new Set(cs.map(s=>s.grp).filter(Boolean))];
+    if(isG(c)||grps.length){
+      const ds=divCodes(grps);const list=ds.length?ds:[['','—']];
       list.forEach(([code,label])=>rows.push(`<tr><td class="l">${esc(c.name)}</td><td class="l">${esc(label||'—')}</td>${cells(cs.filter(s=>s.grp===code))}</tr>`));
     }else rows.push(`<tr><td class="l">${esc(c.name)}</td><td class="l">—</td>${cells(cs)}</tr>`);
   });
