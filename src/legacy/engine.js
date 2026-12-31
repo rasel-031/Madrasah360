@@ -2238,17 +2238,20 @@ function upoOpen(){
   document.querySelectorAll('.cfo.stu.upo').forEach(x=>x.remove());
   const c=curCls()||S.classes[0];if(!c){toast('আগে শ্রেণি যোগ করুন।');return}
   const o=document.createElement('div');o.className='cfo stu upo';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
-  o.innerHTML=`<div class="cfb stu-box"><div class="stu-hd"><div class="stu-hl"><div class="stu-ava">🎁</div><div><div class="stu-nm">উপবৃত্তিপ্রাপ্ত শিক্ষার্থী যোগ করুন</div><div class="stu-sub">যে শিক্ষার্থীরা উপবৃত্তি পায় তাদের টিক দিন</div></div></div><div class="stu-hb"><button type="button" class="btn s xl-close" id="upoClose">✖️ বন্ধ করুন</button></div></div><div class="al-flt"><div><label>শ্রেণি</label><select id="upoClsM">${S.classes.map(x=>`<option value="${esc(x.id)}"${x.id===c.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select></div><div><label>বিভাগ</label><select id="upoDivM">${customDivisionOptions('',true,'সব বিভাগ')}</select></div></div><div class="al-bd"><div class="tw"><table><thead><tr><th>বাছাই</th><th>রোল</th><th class="l">নাম</th><th>বিভাগ</th></tr></thead><tbody id="upoTbody"></tbody></table></div></div><div class="al-ft"><span class="mu" id="upoCnt">বাছাই: ০ জন</span><button type="button" class="btn" id="upoSave">💾 সংরক্ষণ</button></div></div>`;
+  o.innerHTML=`<div class="cfb stu-box"><div class="stu-hd"><div class="stu-hl"><div class="stu-ava">🎁</div><div><div class="stu-nm">উপবৃত্তিপ্রাপ্ত শিক্ষার্থী যোগ করুন</div><div class="stu-sub">যে শিক্ষার্থীরা উপবৃত্তি পায় তাদের টিক দিন</div></div></div><div class="stu-hb"><button type="button" class="btn s xl-close" id="upoClose">✖️ বন্ধ করুন</button></div></div><div class="al-flt"><div><label>শ্রেণি</label><select id="upoClsM">${S.classes.map(x=>`<option value="${esc(x.id)}"${x.id===c.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select></div><div><label>রোল</label><select id="upoRlM"><option value="">সব রোল</option></select></div><div><label>বিভাগ</label><select id="upoDivM">${customDivisionOptions('',true,'সব বিভাগ')}</select></div></div><div class="al-bd"><div class="tw"><table><thead><tr><th>বাছাই</th><th>রোল</th><th class="l">নাম</th><th>বিভাগ</th></tr></thead><tbody id="upoTbody"></tbody></table></div></div><div class="al-ft"><span class="mu" id="upoCnt">বাছাই: ০ জন</span><button type="button" class="btn" id="upoSave">💾 সংরক্ষণ</button></div></div>`;
   document.body.appendChild(o);
   upoRows();
-  o.addEventListener('change',e=>{const t=e.target;if(t.classList.contains('upok')){upoCnt();return}if(t.id==='upoClsM'||t.id==='upoDivM')upoRows()});
+  o.addEventListener('change',e=>{const t=e.target;if(t.classList.contains('upok')){upoCnt();return}if(t.id==='upoClsM'||t.id==='upoDivM')upoRows(true);else if(t.id==='upoRlM')upoRows()});
   o.querySelector('#upoClose').addEventListener('click',()=>o.remove());
   o.querySelector('#upoSave').addEventListener('click',()=>upoSave(o));
 }
-function upoRows(){
+function upoRows(resetRl){
   const o=document.querySelector('.cfo.upo');if(!o)return;
-  const cid=$('#upoClsM').value,lg=$('#upoDivM').value,tb=$('#upoTbody');
-  const L=S.students.filter(s=>s.classId===cid&&(!lg||s.grp===lg)).sort(byRoll);
+  const cid=$('#upoClsM').value,lg=$('#upoDivM').value,tb=$('#upoTbody'),rs=$('#upoRlM');
+  const A=S.students.filter(s=>s.classId===cid&&(!lg||s.grp===lg)).sort(byRoll);
+  const curRl=rs.value;
+  if(resetRl||!A.some(s=>s.id===curRl))rs.innerHTML='<option value="">সব রোল</option>'+A.map(s=>`<option value="${esc(s.id)}">${bn(esc(s.roll||''))} - ${esc(s.name)}</option>`).join('');
+  const sr=rs.value,L=sr?A.filter(s=>s.id===sr):A;
   tb.innerHTML=L.length?L.map(s=>`<tr><td><input type="checkbox" class="upok" data-id="${esc(s.id)}" style="width:auto"${s.upobritti?' checked':''}></td><td>${bn(esc(s.roll||''))}</td><td class="l">${esc(s.name)}</td><td>${s.grp?esc(divisionName(s.grp)||DIVN[s.grp]||s.grp):'—'}</td></tr>`).join(''):'<tr><td colspan="4" class="mu">এই শ্রেণিতে কোনো শিক্ষার্থী নেই।</td></tr>';
   upoCnt();
 }
