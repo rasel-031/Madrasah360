@@ -720,6 +720,9 @@ fieldset label{
 .stu-stat .tx{text-align:left;line-height:1.2;min-width:0}
 .stu-stat .lb{font-size:12px;font-weight:600;color:var(--mu);white-space:nowrap}
 .stu-stat .vl{font-size:21px;font-weight:800;color:var(--sc,var(--ac));line-height:1.25}
+.stu-stat .sb{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;font-weight:700;margin-top:2px;white-space:nowrap}
+.stu-stat .sb .b{color:#16a34a}
+.stu-stat .sb .g{color:#db2777}
 @media (max-width:520px){.stu-stat{min-width:0;padding:8px 10px;gap:8px}.stu-stat .ic{width:34px;height:34px;font-size:18px;border-radius:10px}.stu-stat .vl{font-size:18px}}
 .sub-page .fp-body{display:flex;flex-direction:column;gap:12px}
 .sub-page .fp-body>.card{margin:0;border:0;padding:0;border-radius:0;background:transparent}
