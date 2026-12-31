@@ -28,7 +28,7 @@ const partSum=l=>{const o={};l.forEach(sb=>partKeys(sb).forEach(k=>o[k]=(o[k]||0
 const partText=sb=>partKeys(sb).map(k=>PN[k]+' '+bn(sb.parts[k])).join(' + ');
 const normC=c=>{c.subjects=(c.subjects||[]).map(sb=>/[:ঃ：]\s*[\d০-৯.]+\s*$/.test(sb.name)?(p=>({id:sb.id,name:p[0],full:p[1]}))(parseSub(sb.name)):sb);return c};
 const rid=()=>'x'+Math.random().toString(36).slice(2,10);
-const S={classes:[],divisions:[],students:[],marks:{},parts:{},meta:{},tab:'dashboard',academicTab:'',studentTab:'',curriculumFilter:'',curriculumEdit:null,optionalGrp:'',optionalStudent:'',optionalFilter:'',optionalCls:'',extraTab:'',officeTab:'',examTab:'',staffTab:'',committeeTab:'',financeTab:'',rmAtt:0,rmOn:0,cls:'',sub:'',stu:'',edit:null,ask:null,divisionEdit:null,dirty:false,db:null,ready:0,rcCls:''};
+const S={classes:[],divisions:[],students:[],marks:{},parts:{},meta:{},tab:'dashboard',academicTab:'',studentTab:'',curriculumFilter:'',curriculumEdit:null,optionalGrp:'',optionalStudent:'',optionalFilter:'',optionalCls:'',extraTab:'',officeTab:'',examTab:'',staffTab:'',committeeTab:'',financeTab:'',rmAtt:0,rmOn:0,cls:'',sub:'',stu:'',edit:null,ask:null,divisionEdit:null,dirty:false,db:null,ready:0,rcCls:'',upoCls:'',upoDiv:'',upoRl:''};
 const TABS=[['dashboard','📊 ড্যাশবোর্ড'],['list','🧑‍🤝‍🧑 শিক্ষার্থী'],['academic','🎓 একাডেমিক'],['extracurricular','⚽ সহ-পাঠক্রমিক'],['office','🏢 অফিস ব্যবস্থাপনা'],['formportal','📄 ফরম পোর্টাল'],['exam','📝 পরীক্ষা ওভারভিউ'],['examactivity','📋 পরীক্ষা কার্যক্রম'],['resultmanagement','🏆 ফলাফল ব্যবস্থাপনা'],['staff','👥 শিক্ষক / কর্মচারী'],['committee','🏛️ পরিচালনা কমিটি'],['finance','💰 অর্থ ও হিসাব'],['profile','👤 আমার প্রোফাইল']];
 const EXTRA_G=[{id:'protisthan',ic:'🏛️',t:'প্রতিষ্ঠানের তালিকা',s:'প্রতিষ্ঠান পরিচিতি ও তথ্য'},{id:'grishma',ic:'☀️',t:'গ্রীষ্মকালীন ক্রীড়া',s:'গ্রীষ্মকালীন আন্তঃ স্কুল ক্রীড়া কার্যক্রম'},{id:'shit',ic:'❄️',t:'শীতকালীন ক্রীড়া',s:'শীতকালীন আন্তঃ স্কুল ক্রীড়া কার্যক্রম'},{id:'notun',ic:'🎉',t:'নতুন কুড়ি',s:'নতুন কুড়ি কার্যক্রম'},{id:'onanno',ic:'📌',t:'অন্যান্য',s:'অন্যান্য সহ-পাঠক্রমিক কার্যক্রম'}];
 const FP_F=[{id:'admission',ic:'📝',t:'ভর্তি ফরম',s:'নতুন শিক্ষার্থীর ভর্তির তথ্য'},{id:'tc',ic:'📄',t:'ছাড়পত্র (টি.সি.)',s:'শিক্ষার্থীর ছাড়পত্র'},{id:'cert',ic:'🎓',t:'প্রশংসাপত্র',s:'মেধা ও ভালো ফলাফলের সনদ'},{id:'info',ic:'🗂️',t:'শিক্ষার্থীর তথ্য ফরম',s:'শিক্ষার্থীর পূর্ণ তথ্য সংগ্রহ'},{id:'att',ic:'🗓️',t:'উপস্থিতি তালিকা',s:'দৈনিক শ্রেণি উপস্থিতি শীট'},{id:'onanno',ic:'📌',t:'অন্যান্য',s:'অন্যান্য ফরম ও দরকারি কাগজ'}];
@@ -934,7 +934,7 @@ V.list=function(){
   if(cur.id==='promo')return pg(V.promo());
   if(cur.id==='attendance')return pg(attView());
   if(cur.id==='alumni')return pg(alumniView());
-  if(cur.id==='upobritti')return pg(`<div class="card"><h2>🎁 উপবৃত্তিপ্রাপ্ত</h2><p class="mu">উপবৃত্তিপ্রাপ্ত শিক্ষার্থীর তালিকা এখনো যোগ করা হয়নি।</p></div>`);
+  if(cur.id==='upobritti')return pg(upobView());
   if(cur.id==='onanno')return pg(`<div class="card"><h2>📌 অন্যান্য</h2><p class="mu">অন্যান্য এখনো যোগ করা হয়নি।</p></div>`);
   const c=curCls();if(!c)return pg(empty('আগে শ্রেণি যোগ করুন।'));
   const lg=listGrp(c),all=listStu(c),rl=all.find(s=>s.id===S.rl)?S.rl:'',L=rl?all.filter(s=>s.id===rl):all;
@@ -1427,7 +1427,7 @@ function render(){
       if(S.tab==='formportal'){const ff=FP_F.find(f=>f.id===S.fpf);if(ff)path.push(['formportal',ff.t]);}
       if(S.tab==='office'){const og=OFF_G.find(g=>g.id===S.officeTab);if(og)path.push(['office',og.t]);}
       if(S.tab==='academic'){const al={classgroups:'শ্রেণি ও বিভাগ',curriculum:'কারিকুলাম ও বিষয়',optional:'ঐচ্ছিক ও ৪র্থ বিষয় নির্বাচন',routine:'ক্লাস রুটিন',onanno:'অন্যান্য'};if(al[S.academicTab])path.push(['academic',al[S.academicTab]]);}
-      if(S.tab==='list'&&S.studentTab){const sl={enrollment:'ভর্তি ও নিবন্ধন',list:'শিক্ষার্থী প্রোফাইল ও তালিকা',attendance:'শিক্ষার্থী উপস্থিতি',promo:'শ্রেণি উন্নীতকরণ',alumni:'অ্যালামনাই',onanno:'অন্যান্য'};if(sl[S.studentTab])path.push(['list',sl[S.studentTab]]);}
+      if(S.tab==='list'&&S.studentTab){const sl={enrollment:'ভর্তি ও নিবন্ধন',list:'শিক্ষার্থী প্রোফাইল ও তালিকা',attendance:'শিক্ষার্থী উপস্থিতি',promo:'শ্রেণি উন্নীতকরণ',alumni:'অ্যালামনাই',upobritti:'উপবৃত্তিপ্রাপ্ত',onanno:'অন্যান্য'};if(sl[S.studentTab])path.push(['list',sl[S.studentTab]]);}
       if(S.tab==='examactivity'&&S.examTab){const el={routine:'পরীক্ষার রুটিন',hall:'এক্সাম হল সেটআপ',duty:'কক্ষ পরিদর্শক সেটআপ',fee:'পরীক্ষার ফি',onanno:'অন্যান্য'};if(el[S.examTab])path.push(['examactivity',el[S.examTab]]);}
       if(S.tab==='resultmanagement'&&S.rmAtt)path.push(['resultmanagement','পরীক্ষার্থী হাজিরা']);
       if(S.tab==='resultmanagement'&&S.rmOn)path.push(['resultmanagement','অন্যান্য']);
@@ -1470,7 +1470,7 @@ document.addEventListener('change',async e=>{
     try{const rest=Object.assign({},student);delete rest.id;rest.opt4=t.value;await S.db.doc('students/'+student.id).set(rest);toast('ঐচ্ছিক/৪র্থ বিষয় সংরক্ষণ হয়েছে।')}catch(err){alert('সংরক্ষণ হয়নি: '+(err&&err.message||'অনুমতি নেই'))}
     return}
   if(t.dataset.sel==='pto'){S.pto=t.value;render();return}
-  if(t.dataset.sel){S[t.dataset.sel]=t.value;if(t.dataset.sel==='cls'){S.sub='';S.stu='';S.rl='';S.lg='';S.optionalStudent=''}if(t.dataset.sel==='optionalGrp'||t.dataset.sel==='optionalCls')S.optionalStudent='';if(t.dataset.sel==='lg')S.rl='';render();return}
+  if(t.dataset.sel){S[t.dataset.sel]=t.value;if(t.dataset.sel==='cls'){S.sub='';S.stu='';S.rl='';S.lg='';S.optionalStudent=''}if(t.dataset.sel==='optionalGrp'||t.dataset.sel==='optionalCls')S.optionalStudent='';if(t.dataset.sel==='lg')S.rl='';if(t.dataset.sel==='upoCls'||t.dataset.sel==='upoDiv')S.upoRl='';render();return}
   if(t.dataset.meta){if(!S.isAdmin)return;await S.db.doc('meta/info').set(Object.assign({},S.meta,{[t.dataset.meta]:t.value}));return}
   if(t.classList.contains('mk')){
     const c=curCls(),sb=c.subjects.find(x=>x.id===S.sub),id=t.dataset.stu+'_'+sb.id,v=t.value.trim();
@@ -2223,6 +2223,50 @@ function alumniView(){
   const add=S.isAdmin?`<div class="card noprint" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px"><div class="mu" style="font-weight:600">${stat}</div><button class="btn" style="margin:0" data-a="alOpen">➕ অ্যালামনাইতে যোগ করুন</button></div>`:`<div class="card"><div class="mu" style="font-weight:600">${stat}</div></div>`;
   return add+`<div class="card"><div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px"><h2 style="margin:0">🎓 অ্যালামনাই শিক্ষার্থী তালিকা</h2><div class="noprint" style="display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow-x:auto"><label for="alFY" style="margin:0;white-space:nowrap;font-size:13px">পাশের সাল</label><select id="alFY" style="margin:0;width:auto;min-width:96px"><option value="">সব সাল</option>${yrs.map(y=>`<option value="${esc(y)}"${y===fy?' selected':''}>${bn(esc(y))}</option>`).join('')}</select><label for="alFC" style="margin:0;white-space:nowrap;font-size:13px">শেষ শ্রেণি</label><select id="alFC" style="margin:0;width:auto;min-width:120px"><option value="">সব শ্রেণি</option>${lcs.map(y=>`<option value="${esc(y)}"${y===fc?' selected':''}>${esc(y)}</option>`).join('')}</select></div></div><p class="mu" style="margin:4px 0 8px">শ্রেণি: ${fc?esc(fc):'সব শ্রেণি'} · মোট শিক্ষার্থী: ${bn(A.length)} · ছাত্র: ${bn(ab)} · ছাত্রী: ${bn(ag)}</p>${A.length?`<div class="tw"><table><tr><th>পাশের সাল</th><th class="l">নাম</th><th>শেষ শ্রেণি</th><th>প্রোফাইল</th>${S.isAdmin?'<th>ব্যবস্থা</th>':''}</tr>${A.map(s=>`<tr><td>${bn(esc(s.passYear))}</td><td class="l">${esc(s.name)}</td><td>${esc(s.lastClass)}</td><td><button type="button" class="btn s t" style="margin:0" data-a="alView" data-id="${esc(s.id)}" title="শিক্ষার্থীর সব তথ্য দেখুন">👁️</button></td>${S.isAdmin?`<td><button class="btn s" data-a="alBack" data-id="${esc(s.id)}">↩️ ফেরত</button></td>`:''}</tr>`).join('')}</table></div>`:'<p class="mu">এখনো কেউ নেই।</p>'}</div>`;
 }
+function upobView(){
+  const U=S.students.filter(s=>!!s.upobritti);
+  const total=S.students.length,yes=U.length,no=total-yes;
+  const sc=(ic,lb,n,cl)=>`<div class="stu-stat" style="--sc:${cl}"><span class="ic">${ic}</span><div class="tx"><div class="lb">${lb}</div><div class="vl">${bn(n)}</div></div></div>`;
+  const fc=S.classes.some(c=>c.id===S.upoCls)?S.upoCls:'',fd=S.upoDiv&&divisionName(S.upoDiv)?S.upoDiv:'';
+  const U1=U.filter(s=>(!fc||s.classId===fc)&&(!fd||s.grp===fd)).sort((a,b)=>{const ia=S.classes.findIndex(x=>x.id===a.classId),ib=S.classes.findIndex(x=>x.id===b.classId);return ia-ib||byRoll(a,b)});
+  const rl=U1.some(s=>s.id===S.upoRl)?S.upoRl:'',L=rl?U1.filter(s=>s.id===rl):U1;
+  const rows=L.length?L.map(s=>{const c=S.classes.find(x=>x.id===s.classId);return`<tr><td>${bn(esc(s.roll||''))}</td><td class="l">${esc(s.name)}</td><td>${esc(c?c.name:'—')}</td><td>${s.grp?esc(divisionName(s.grp)||DIVN[s.grp]||s.grp):'—'}</td><td><button type="button" class="btn s t" style="margin:0" data-a="stuView" data-id="${esc(s.id)}" title="শিক্ষার্থীর সব তথ্য দেখুন">👁️</button></td>${S.isAdmin?`<td><button type="button" class="btn d" style="margin:0" data-a="upoRm" data-id="${esc(s.id)}">🗑️ মুছুন</button></td>`:''}</tr>`}).join(''):`<tr><td colspan="${S.isAdmin?6:5}" class="mu">কোনো উপবৃত্তিপ্রাপ্ত শিক্ষার্থী নেই।</td></tr>`;
+  return`<div class="card noprint" style="display:flex;flex-wrap:wrap;align-items:stretch;gap:8px">${sc('👥','মোট শিক্ষার্থী',total,'#2563eb')}${sc('🎁','উপবৃত্তি পায়',yes,'#16a34a')}${sc('🚫','উপবৃত্তি পায় না',no,'#dc2626')}</div><div class="card"><div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px"><h2 style="margin:0">🎁 উপবৃত্তিপ্রাপ্ত শিক্ষার্থী তালিকা</h2>${S.isAdmin?'<button type="button" class="btn" style="margin:0" data-a="upoOpen">➕ শিক্ষার্থী যোগ করুন</button>':''}</div><div class="row" style="margin-top:10px"><div><label>শ্রেণি</label><select data-sel="upoCls"><option value="">সব শ্রেণি</option>${S.classes.map(c=>`<option value="${esc(c.id)}"${c.id===fc?' selected':''}>${esc(c.name)}</option>`).join('')}</select></div><div><label>বিভাগ</label><select data-sel="upoDiv">${customDivisionOptions(fd,true,'সব বিভাগ')}</select></div><div><label>রোল</label><select data-sel="upoRl"><option value="">সব রোল</option>${U1.map(s=>`<option value="${esc(s.id)}"${s.id===rl?' selected':''}>${bn(esc(s.roll||''))} - ${esc(s.name)}</option>`).join('')}</select></div></div><div class="tw"><table><tr><th>রোল</th><th class="l">শিক্ষার্থীর নাম</th><th>শ্রেণি</th><th>বিভাগ</th><th>প্রোফাইল</th>${S.isAdmin?'<th>ব্যবস্থা</th>':''}</tr>${rows}</table></div></div>`;
+}
+function upoOpen(){
+  document.querySelectorAll('.cfo.stu.upo').forEach(x=>x.remove());
+  const c=curCls()||S.classes[0];if(!c){toast('আগে শ্রেণি যোগ করুন।');return}
+  const o=document.createElement('div');o.className='cfo stu upo';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  o.innerHTML=`<div class="cfb stu-box"><div class="stu-hd"><div class="stu-hl"><div class="stu-ava">🎁</div><div><div class="stu-nm">উপবৃত্তিপ্রাপ্ত শিক্ষার্থী যোগ করুন</div><div class="stu-sub">যে শিক্ষার্থীরা উপবৃত্তি পায় তাদের টিক দিন</div></div></div><div class="stu-hb"><button type="button" class="btn s xl-close" id="upoClose">✖️ বন্ধ করুন</button></div></div><div class="al-flt"><div><label>শ্রেণি</label><select id="upoClsM">${S.classes.map(x=>`<option value="${esc(x.id)}"${x.id===c.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select></div><div><label>বিভাগ</label><select id="upoDivM">${customDivisionOptions('',true,'সব বিভাগ')}</select></div></div><div class="al-bd"><div class="tw"><table><thead><tr><th>বাছাই</th><th>রোল</th><th class="l">নাম</th><th>বিভাগ</th></tr></thead><tbody id="upoTbody"></tbody></table></div></div><div class="al-ft"><span class="mu" id="upoCnt">বাছাই: ০ জন</span><button type="button" class="btn" id="upoSave">💾 সংরক্ষণ</button></div></div>`;
+  document.body.appendChild(o);
+  upoRows();
+  o.addEventListener('change',e=>{const t=e.target;if(t.classList.contains('upok')){upoCnt();return}if(t.id==='upoClsM'||t.id==='upoDivM')upoRows()});
+  o.querySelector('#upoClose').addEventListener('click',()=>o.remove());
+  o.querySelector('#upoSave').addEventListener('click',()=>upoSave(o));
+}
+function upoRows(){
+  const o=document.querySelector('.cfo.upo');if(!o)return;
+  const cid=$('#upoClsM').value,lg=$('#upoDivM').value,tb=$('#upoTbody');
+  const L=S.students.filter(s=>s.classId===cid&&(!lg||s.grp===lg)).sort(byRoll);
+  tb.innerHTML=L.length?L.map(s=>`<tr><td><input type="checkbox" class="upok" data-id="${esc(s.id)}" style="width:auto"${s.upobritti?' checked':''}></td><td>${bn(esc(s.roll||''))}</td><td class="l">${esc(s.name)}</td><td>${s.grp?esc(divisionName(s.grp)||DIVN[s.grp]||s.grp):'—'}</td></tr>`).join(''):'<tr><td colspan="4" class="mu">এই শ্রেণিতে কোনো শিক্ষার্থী নেই।</td></tr>';
+  upoCnt();
+}
+function upoCnt(){const o=document.querySelector('.cfo.upo');if(!o)return;const n=o.querySelectorAll('.upok:checked').length,c=$('#upoCnt');if(c)c.textContent='বাছাই: '+bn(n)+' জন';}
+async function upoSave(o){
+  const go=o.querySelector('#upoSave');if(go.disabled)return;go.disabled=true;
+  try{
+    let n=0;
+    for(const x of[...o.querySelectorAll('.upok')]){
+      const st=S.students.find(s=>s.id===x.dataset.id);if(!st)continue;
+      const want=!!x.checked;if(!!st.upobritti===want)continue;
+      const rest=Object.assign({},st);delete rest.id;rest.upobritti=want;
+      await S.db.doc('students/'+st.id).set(rest);
+      const i=S.students.findIndex(s=>s.id===st.id);if(i>=0)S.students[i]=Object.assign({id:st.id},rest);
+      n++;
+    }
+    o.remove();render();toast(n?'✅ '+bn(n)+' জনের উপবৃত্তির তথ্য সংরক্ষণ হয়েছে।':'কোনো পরিবর্তন হয়নি।');
+  }catch(x){go.disabled=false;toast('সংরক্ষণ হয়নি: '+((x&&x.message)||'অনুমতি নেই'))}
+}
 document.addEventListener('change',e=>{if(e.target.id==='attDate'){S.attDate=e.target.value;render()}else if(e.target.id==='alFY'){S.alYr=e.target.value;render()}else if(e.target.id==='alFC'){S.alCl=e.target.value;render()}});
 document.addEventListener('click',async e=>{
   const t=e.target.closest('[data-student-tab]');
@@ -2231,6 +2275,13 @@ document.addEventListener('click',async e=>{
   const a=b.dataset.a;
   try{
     if(a==='alOpen'){openAlumniAdd();return}
+    if(a==='upoOpen'){upoOpen();return}
+    if(a==='upoRm'){
+      const st=S.students.find(s=>s.id===b.dataset.id);if(!st||!st.upobritti)return;
+      const rest=Object.assign({},st);delete rest.id;rest.upobritti=false;
+      await S.db.doc('students/'+st.id).set(rest);
+      const i=S.students.findIndex(s=>s.id===st.id);if(i>=0)S.students[i]=Object.assign({id:st.id},rest);
+      render();toast('🎁 '+st.name+' উপবৃত্তিপ্রাপ্ত তালিকা থেকে সরানো হয়েছে।');return}
     if(a==='attSave'){
       const date=S.attDate||today_(),p={};document.querySelectorAll('.atk').forEach(x=>{p[x.dataset.id]=x.checked?1:0});
       await S.db.doc('attendance/'+S.cls+'_'+date).set({classId:S.cls,date,p});toast('হাজিরা সংরক্ষণ হয়েছে।');render();
