@@ -211,7 +211,7 @@ dashboard(){
 
   return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>📊 ড্যাশবোর্ড</h2></div><div class="fp-scroll"><div class="fp-body">
   <div class="card" style="border:0;box-shadow:none;padding:0;background:transparent"><p class="mu" style="margin:-4px 0 6px">মাদ্রাসা ব্যবস্থাপনার সারসংক্ষেপ</p><div class="dash-grid">${statCards}</div></div>
-  ${S.classes.length?`<div class="card" style="margin-top:24px">${admStats()}</div>`:''}
+  ${S.classes.length?`<div class="card" style="margin-top:24px">${admStats()}</div>${classStatCard()}`:''}
   <div class="card"><h2>⚡ দ্রুত কার্যক্রম</h2><div class="dash-qa">
     <button class="btn qa-btn" data-tab="students">📝 ভর্তি ও নিবন্ধন</button>
     <button class="btn qa-btn" data-academic-tab="optional">🎯 ৪র্থ বিষয় নির্বাচন</button>
@@ -889,6 +889,22 @@ const admYearOf=s=>en(String(s.admYear||'')).trim();
 function admYears(){
   const ys=[...new Set(S.students.map(admYearOf).filter(Boolean))].sort((a,b)=>Number(b)-Number(a));
   return ys.length?ys:[String(new Date().getFullYear())];
+}
+function classStatCard(){
+  const upob=s=>!!s.upobritti;
+  const divCodes=()=>{const m=new Map();Object.keys(DIVN).forEach(k=>m.set(k,DIVN[k]));S.divisions.forEach(d=>{const code=({বিজ্ঞান:'sci',মানবিক:'hum','ব্যবসায় শিক্ষা':'bus'})[d.name]||d.id;m.set(code,d.name)});return[...m].sort((a,b)=>((DIVO[a[0]]??9)-(DIVO[b[0]]??9))||String(a[1]).localeCompare(String(b[1]),'bn'))};
+  const cnt=(L,f)=>bn(f?L.filter(f).length:L.length);
+  const cells=L=>`<td>${cnt(L,s=>s.gender==='boy')}</td><td>${cnt(L,s=>s.gender==='girl')}</td><td>${cnt(L)}</td><td>${cnt(L,s=>s.gender==='boy'&&upob(s))}</td><td>${cnt(L,s=>s.gender==='girl'&&upob(s))}</td><td>${cnt(L,upob)}</td>`;
+  const rows=[];
+  S.classes.forEach(c=>{
+    const cs=S.students.filter(s=>s.classId===c.id);
+    if(isG(c)){
+      const ds=divCodes();const list=ds.length?ds:[['','—']];
+      list.forEach(([code,label])=>rows.push(`<tr><td class="l">${esc(c.name)}</td><td class="l">${esc(label||'—')}</td>${cells(cs.filter(s=>s.grp===code))}</tr>`));
+    }else rows.push(`<tr><td class="l">${esc(c.name)}</td><td class="l">—</td>${cells(cs)}</tr>`);
+  });
+  rows.push(`<tr class="total"><td class="l" colspan="2">মোট</td>${cells(S.students)}</tr>`);
+  return`<div class="card" style="margin-top:24px"><h2>📊 শ্রেণিভিত্তিক শিক্ষার্থী পরিসংখ্যান</h2><div class="tw"><table class="cls-stat"><tr><th rowspan="2">শ্রেণি</th><th rowspan="2">বিভাগ</th><th colspan="3">বর্তমান অধ্যয়নরত</th><th colspan="3">উপবৃত্তি</th></tr><tr><th>ছাত্র</th><th>ছাত্রী</th><th>মোট</th><th>ছাত্র</th><th>ছাত্রী</th><th>মোট</th></tr>${rows.join('')}</table></div></div>`;
 }
 function admStats(){
   const yrs=admYears().slice(0,5);
