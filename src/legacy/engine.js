@@ -906,9 +906,12 @@ function classStatCard(){
   groups.forEach(g=>{
     const ids=new Set(g.classes.map(c=>c.id));
     const cs=S.students.filter(s=>ids.has(s.classId));
-    const sel=[...new Set(g.classes.flatMap(c=>[c.div,...(isG(c)?(c.subjects||[]).map(sb=>sb.grp):[])]).filter(Boolean))];
-    const labels=divCodes(sel).filter(([code])=>sel.includes(code)).map(([,label])=>label||'—');
-    rows.push(`<tr><td class="l">${esc(g.name)}</td><td class="l">${esc(labels.length?labels.join(', '):'—')}</td>${cells(cs)}</tr>`);
+    const sdiv=s=>{const c=g.classes.find(x=>x.id===s.classId);return s.grp||(c&&c.div)||''};
+    const sel=[...new Set([...g.classes.flatMap(c=>[...(c.subjects||[]).map(sb=>sb.grp),c.div]),...cs.map(sdiv)].filter(Boolean))];
+    if(sel.length){
+      const list=divCodes(sel).filter(([code])=>sel.includes(code));
+      list.forEach(([code,label],i)=>rows.push(`<tr>${i===0?`<td class="l"${list.length>1?` rowspan="${list.length}"`:''}>${esc(g.name)}</td>`:''}<td class="l">${esc(label||'—')}</td>${cells(cs.filter(s=>sdiv(s)===code))}</tr>`));
+    }else rows.push(`<tr><td class="l">${esc(g.name)}</td><td class="l">—</td>${cells(cs)}</tr>`);
   });
   rows.push(`<tr class="total"><td class="l" colspan="2">মোট</td>${cells(S.students)}</tr>`);
   return`<div class="card" style="margin-top:24px"><h2>📊 শ্রেণিভিত্তিক শিক্ষার্থী পরিসংখ্যান</h2><div class="tw"><table class="cls-stat"><tr><th rowspan="2">শ্রেণি</th><th rowspan="2">বিভাগ</th><th colspan="3">বর্তমান অধ্যয়নরত</th><th colspan="3">উপবৃত্তি</th></tr><tr><th>ছাত্র</th><th>ছাত্রী</th><th>মোট</th><th>ছাত্র</th><th>ছাত্রী</th><th>মোট</th></tr>${rows.join('')}</table></div></div>`;
