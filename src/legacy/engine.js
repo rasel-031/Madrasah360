@@ -2227,7 +2227,7 @@ function upobView(){
   const U=S.students.filter(s=>!!s.upobritti);
   const total=S.students.length,yes=U.length,no=total-yes,N=S.students.filter(s=>!s.upobritti);
   const bc=L=>L.filter(s=>s.gender==='boy').length,gc=L=>L.filter(s=>s.gender==='girl').length;
-  const sc=(ic,lb,n,cl,L)=>`<div class="stu-stat" style="--sc:${cl}"><span class="ic">${ic}</span><div class="tx"><div class="lb">${lb}</div><div class="vl">${bn(n)}</div><div class="sb"><span class="b">👦 ${bn(bc(L))}</span><span class="g">👧 ${bn(gc(L))}</span></div></div></div>`;
+  const sc=(ic,lb,n,cl,L)=>`<div class="stu-stat" style="--sc:${cl}"><span class="ic">${ic}</span><div class="tx"><div class="lb">${lb}</div><div class="vl">${bn(n)}</div><div class="sb"><span class="dash-pill boy"><i>👦</i>ছাত্র<b>${bn(bc(L))}</b></span><span class="dash-pill girl"><i>👧</i>ছাত্রী<b>${bn(gc(L))}</b></span></div></div></div>`;
   const fc=S.classes.some(c=>c.id===S.upoCls)?S.upoCls:'',fd=S.upoDiv&&divisionName(S.upoDiv)?S.upoDiv:'';
   const U1=U.filter(s=>(!fc||s.classId===fc)&&(!fd||s.grp===fd)).sort((a,b)=>{const ia=S.classes.findIndex(x=>x.id===a.classId),ib=S.classes.findIndex(x=>x.id===b.classId);return ia-ib||byRoll(a,b)});
   const rl=U1.some(s=>s.id===S.upoRl)?S.upoRl:'',L=rl?U1.filter(s=>s.id===rl):U1;
