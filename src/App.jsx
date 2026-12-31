@@ -31,7 +31,18 @@ export default function App() {
       <div id="breadcrumb" className="noprint" aria-label="বর্তমান পেজ"></div>
       <div id="layout">
         <nav className="noprint" id="nav"></nav>
-        <div id="app"><div className="ldg">ডাটা লোড হচ্ছে…</div></div>
+        <div id="app">
+          <div className="ldg skl" role="status" aria-busy="true" aria-label="ডাটা লোড হচ্ছে">
+            <div className="skl-hd"><span className="sk sk-ava"></span><span className="sk sk-title"></span><span className="sk sk-pill"></span></div>
+            <div className="skl-body">
+              <div className="skl-nav"><span className="sk"></span><span className="sk"></span><span className="sk"></span><span className="sk"></span><span className="sk"></span><span className="sk"></span><span className="sk"></span><span className="sk"></span></div>
+              <div className="skl-main">
+                <div className="skl-card"><span className="sk sk-line w40"></span><div className="skl-cards"><span className="sk sk-box"></span><span className="sk sk-box"></span><span className="sk sk-box"></span><span className="sk sk-box"></span></div></div>
+                <div className="skl-card"><span className="sk sk-line w30"></span><div className="skl-rows"><span className="sk sk-row"></span><span className="sk sk-row"></span><span className="sk sk-row"></span><span className="sk sk-row"></span><span className="sk sk-row"></span><span className="sk sk-row"></span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

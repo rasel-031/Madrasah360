@@ -895,14 +895,20 @@ function classStatCard(){
   const divCodes=extra=>{const m=new Map();S.divisions.forEach(d=>{const code=({বিজ্ঞান:'sci',মানবিক:'hum','ব্যবসায় শিক্ষা':'bus'})[d.name]||d.id;m.set(code,d.name)});if(!m.size)Object.keys(DIVN).forEach(k=>m.set(k,DIVN[k]));(extra||[]).forEach(code=>{if(!m.has(code))m.set(code,divisionName(code)||divLabel(code)||code)});return[...m].sort((a,b)=>((DIVO[a[0]]??9)-(DIVO[b[0]]??9))||String(a[1]).localeCompare(String(b[1]),'bn'))};
   const cnt=(L,f)=>bn(f?L.filter(f).length:L.length);
   const cells=L=>`<td>${cnt(L,s=>s.gender==='boy')}</td><td>${cnt(L,s=>s.gender==='girl')}</td><td>${cnt(L)}</td><td>${cnt(L,s=>s.gender==='boy'&&upob(s))}</td><td>${cnt(L,s=>s.gender==='girl'&&upob(s))}</td><td>${cnt(L,upob)}</td>`;
-  const rows=[];
+  const baseName=c=>String(c.base||c.name||'').replace(/\s*[\(（][^()（）]*[\)）]\s*$/,'').trim();
+  const groups=[],gmap=new Map();
   S.classes.forEach(c=>{
-    const cs=S.students.filter(s=>s.classId===c.id);
-    const grps=[...new Set(cs.map(s=>s.grp).filter(Boolean))];
-    if(isG(c)||grps.length){
-      const ds=divCodes(grps);const list=ds.length?ds:[['','—']];
-      list.forEach(([code,label])=>rows.push(`<tr><td class="l">${esc(c.name)}</td><td class="l">${esc(label||'—')}</td>${cells(cs.filter(s=>s.grp===code))}</tr>`));
-    }else rows.push(`<tr><td class="l">${esc(c.name)}</td><td class="l">—</td>${cells(cs)}</tr>`);
+    const nm=baseName(c),n=clsNum(nm),k=n?String(n):String(clsKey(nm,''));
+    let g=gmap.get(k);if(!g){g={name:nm,classes:[]};gmap.set(k,g);groups.push(g)}
+    g.classes.push(c);
+  });
+  const rows=[];
+  groups.forEach(g=>{
+    const ids=new Set(g.classes.map(c=>c.id));
+    const cs=S.students.filter(s=>ids.has(s.classId));
+    const sel=[...new Set(g.classes.flatMap(c=>[c.div,...(isG(c)?(c.subjects||[]).map(sb=>sb.grp):[])]).filter(Boolean))];
+    const labels=divCodes(sel).filter(([code])=>sel.includes(code)).map(([,label])=>label||'—');
+    rows.push(`<tr><td class="l">${esc(g.name)}</td><td class="l">${esc(labels.length?labels.join(', '):'—')}</td>${cells(cs)}</tr>`);
   });
   rows.push(`<tr class="total"><td class="l" colspan="2">মোট</td>${cells(S.students)}</tr>`);
   return`<div class="card" style="margin-top:24px"><h2>📊 শ্রেণিভিত্তিক শিক্ষার্থী পরিসংখ্যান</h2><div class="tw"><table class="cls-stat"><tr><th rowspan="2">শ্রেণি</th><th rowspan="2">বিভাগ</th><th colspan="3">বর্তমান অধ্যয়নরত</th><th colspan="3">উপবৃত্তি</th></tr><tr><th>ছাত্র</th><th>ছাত্রী</th><th>মোট</th><th>ছাত্র</th><th>ছাত্রী</th><th>মোট</th></tr>${rows.join('')}</table></div></div>`;
@@ -1387,7 +1393,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#pfw')){const p=$('#
 V.profile=function(){
   const m=S.isAdmin?null:meUser();
   const row=(l,v)=>`<tr><th class="l" style="width:200px">${l}</th><td class="l">${esc(v||'—')}</td></tr>`;
-  const body=`<div class="card"><h2>👤 আমার তথ্য</h2><div class="tw"><table>${S.isAdmin?row('নাম','অ্যাডমিন')+row('ইমেইল',S.admEmail||ADMIN_EMAIL)+row('ভূমিকা','অ্যাডমিন'):(m?row('নাম',m.tname)+row('পদবি',m.desig)+row('বিষয় ও শ্রেণি',assignTxt(m))+row('ইমেইল/মোবাইল',m.email)+row('ভূমিকা','ইউজার'):'<tr><td class="mu">লোড হচ্ছে…</td></tr>')}</table></div></div>`;
+  const body=`<div class="card"><h2>👤 আমার তথ্য</h2><div class="tw"><table>${S.isAdmin?row('নাম','অ্যাডমিন')+row('ইমেইল',S.admEmail||ADMIN_EMAIL)+row('ভূমিকা','অ্যাডমিন'):(m?row('নাম',m.tname)+row('পদবি',m.desig)+row('বিষয় ও শ্রেণি',assignTxt(m))+row('ইমেইল/মোবাইল',m.email)+row('ভূমিকা','ইউজার'):`<tr><td colspan="2"><span class="sk sk-line"></span><span class="sk sk-line w70"></span><span class="sk sk-line w40"></span></td></tr>`)}</table></div></div>`;
   return`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>👤 আমার প্রোফাইল</h2></div><div class="fp-scroll"><div class="fp-body">${body}</div></div></div>`;
 };
 function fillProfile(){return;
@@ -1395,10 +1401,14 @@ function fillProfile(){return;
   const nm=S.isAdmin?'অ্যাডমিন':((m&&m.tname)||'প্রোফাইল');
   $('#pfb').textContent='👤 '+nm;
   const row=(l,v)=>`<div style="padding:4px 0"><span class="mu">${l}</span><div><b>${esc(v||'—')}</b></div></div>`;
-  $('#pf').innerHTML=S.isAdmin?row('নাম','অ্যাডমিন')+row('ইমেইল',S.admEmail||ADMIN_EMAIL):(m?row('নাম',m.tname)+row('পদবি',m.desig)+row('বিষয় ও শ্রেণি',assignTxt(m))+row('ইমেইল/মোবাইল',m.email):'<p class="mu">লোড হচ্ছে…</p>');
+  $('#pf').innerHTML=S.isAdmin?row('নাম','অ্যাডমিন')+row('ইমেইল',S.admEmail||ADMIN_EMAIL):(m?row('নাম',m.tname)+row('পদবি',m.desig)+row('বিষয় ও শ্রেণি',assignTxt(m))+row('ইমেইল/মোবাইল',m.email):'<div class="sk sk-line"></div><div class="sk sk-line w70"></div>');
 }
 // নতুন বছর এলে শ্রেণি উন্নীতকরণের নোটিফিকেশন (শেষবার সম্পন্ন করা বছর meta.promoYear-এ থাকে; শুরু ২০২৬)
 const promoDue=()=>!!S.isAdmin&&S.ready>=4&&new Date().getFullYear()>(Number(S.meta.promoYear)||2026);
+function sklHTML(){
+  const nav='<span class="sk"></span>'.repeat(8),boxes='<span class="sk sk-box"></span>'.repeat(4),rows='<span class="sk sk-row"></span>'.repeat(6);
+  return`<div class="ldg skl" role="status" aria-busy="true" aria-label="ডাটা লোড হচ্ছে"><div class="skl-hd"><span class="sk sk-ava"></span><span class="sk sk-title"></span><span class="sk sk-pill"></span></div><div class="skl-body"><div class="skl-nav">${nav}</div><div class="skl-main"><div class="skl-card"><span class="sk sk-line w40"></span><div class="skl-cards">${boxes}</div></div><div class="skl-card"><span class="sk sk-line w30"></span><div class="skl-rows">${rows}</div></div></div></div></div>`;
+}
 function render(){
   if(S.tab==='routine'){S.examTab='routine';S.tab='examactivity'}
   if(S.tab==='students'||S.tab==='promo'){S.studentTab=S.tab==='promo'?'promo':'enrollment';S.tab='list'}
@@ -1407,7 +1417,7 @@ function render(){
   const h1=$('#hdr');
   const breadcrumb=$('#breadcrumb');
   if(!S.auth){h1.style.display='none';if(breadcrumb){breadcrumb.style.display='none'}$('#nav').innerHTML='';if(!$('#lf'))$('#app').innerHTML=loginView();return}
-  if(S.db&&S.ready<4){h1.style.display='none';if(breadcrumb){breadcrumb.style.display='none'}$('#nav').innerHTML='';if(!$('#app .ldg'))$('#app').innerHTML='<div class="ldg">ডাটা লোড হচ্ছে…</div>';return}
+  if(S.db&&S.ready<4){h1.style.display='none';if(breadcrumb){breadcrumb.style.display='none'}$('#nav').innerHTML='';if(!$('#app .ldg'))$('#app').innerHTML=sklHTML();return}
   h1.style.display='';
   if(breadcrumb){
     breadcrumb.style.display='';
@@ -1461,7 +1471,7 @@ function render(){
   const sidebarKeys=new Set(NAVG.flatMap(g=>g[1]));
   $('#nav').innerHTML=TABS.filter(t=>sidebarKeys.has(t[0])&&(S.isAdmin||!['profile','staff','staffadd'].includes(t[0]))).map((t,i,L)=>navHead(t,i,L)+`<button data-tab="${t[0]}" class="${S.tab===t[0]||(t[0]==='resultmanagement'&&RM_TABS[S.tab])?'on':''}">${t[1].replace(' ',' ')}${t[0]==='pending'&&allDone()!==null?(allDone()?'<span style="margin-left:8px">✅</span>':'<span title="যতগুলো শ্রেণিতে নম্বর বাকি" style="display:inline-block;margin-left:8px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#e53935;color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center;vertical-align:middle">'+bn(incClasses().length)+'</span>'):''}${t[0]==='promo'&&promoDue()?'<span title="নতুন বছর" style="margin-left:8px">🔔</span>':''}${t[0]==='marks'&&missCount()?'<span style="position:absolute;top:-6px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#e53935;color:#fff;font-size:11px;font-weight:700;line-height:19px;text-align:center;box-shadow:0 0 0 2px var(--bg)">'+(missCount()>99?'১০০+':bn(missCount()))+'</span>':''}</button>`+navSub(t[0])).join('');
   if(!S.db){$('#app').innerHTML=empty('ডাটাবেস চালু করা যায়নি। ইন্টারনেট সংযোগ দেখে পেজ রিলোড করুন (Firebase-এ Anonymous সাইন-ইন চালু আছে কিনা দেখুন)।');return}
-  if(S.ready<4){$('#app').innerHTML='<p class="mu">লোড হচ্ছে…</p>';return}
+  if(S.ready<4){$('#app').innerHTML=sklHTML();return}
   let __b=V[S.tab]();
   {const rl={marks:['✏️','নম্বর ইনপুট'],pending:['⏳','নম্বর ইনপুট না দেওয়ার তালিকা'],result:['🏆','শ্রেণির ফলাফল'],single:['🧾','ব্যক্তিগত রেজাল্ট']}[S.tab];
   if(rl)__b=`<div class="card fp-page sub-page"><div class="extra-hd noprint"><h2>${rl[0]} ${rl[1]}</h2><button type="button" class="btn s" data-a="rmBack">⬅️ পিছনে</button></div><div class="fp-scroll"><div class="fp-body">${__b}</div></div></div>`}
