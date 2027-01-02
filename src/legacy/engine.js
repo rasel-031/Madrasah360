@@ -757,11 +757,12 @@ function recentStu(){
 function admDelAsk(s){
   document.querySelectorAll('.cfo.adm2').forEach(x=>x.remove());
   const o=document.createElement('div');o.className='cfo noprint adm2';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
-  o.innerHTML=`<div class="cfb" style="max-width:420px;text-align:center"><div class="cfi">🗑️</div><h3>শিক্ষার্থী মুছবেন?</h3><p style="margin:6px 0"><b>${esc(s.name)}</b></p><p class="mu" style="margin:0">রোল: ${bn(esc(s.roll||''))} · শ্রেণি: ${esc(clsNameOf(s.classId))}${s.uid?' · ইউনিক আইডি: '+esc(s.uid):''}</p><p class="fail" style="margin:10px 0 0">মুছে ফেললে এই শিক্ষার্থীর সব তথ্য ও নম্বর আর ফিরে আসবে না।</p><div class="cfa" style="margin-top:14px"><button type="button" class="btn d" data-a="admDelYes" data-id="${esc(s.id)}">⚠️ হ্যাঁ, মুছুন</button><button type="button" class="btn s" data-a="admDelNo">✖️ বাতিল</button></div></div>`;
+  o.innerHTML=`<div class="cfb" style="max-width:420px;text-align:center"><div class="pop-hd"><span class="cfi">🗑️</span><h3>শিক্ষার্থী মুছবেন?</h3><button type="button" class="btn s xl-close" data-a="admDelNo">✖️ বন্ধ করুন</button></div><hr class="pop-hr"><p style="margin:6px 0"><b>${esc(s.name)}</b></p><p class="mu" style="margin:0">রোল: ${bn(esc(s.roll||''))} · শ্রেণি: ${esc(clsNameOf(s.classId))}${s.uid?' · ইউনিক আইডি: '+esc(s.uid):''}</p><p class="fail" style="margin:10px 0 0">মুছে ফেললে এই শিক্ষার্থীর সব তথ্য ও নম্বর আর ফিরে আসবে না।</p><div class="cfa" style="margin-top:14px"><button type="button" class="btn d" data-a="admDelYes" data-id="${esc(s.id)}">⚠️ হ্যাঁ, মুছুন</button><button type="button" class="btn s" data-a="admDelNo">✖️ বাতিল</button></div></div>`;
   document.body.appendChild(o);
   o.addEventListener('click',ev=>{if(ev.target===o)o.remove()});
 }
 function closeModal(){document.querySelectorAll('.cfo.adm,.cfo.xlm').forEach(x=>x.remove());openModalName='';}
+document.addEventListener('click',ev=>{const x=ev.target.closest('.cfo .pop-x');if(!x)return;const o=x.closest('.cfo');const b=o&&o.querySelector('[data-cf="0"],#admCancel,#xlClose,#cmCancel,#optionalModalCancel');if(b&&b!==x)b.click();else if(!b)o.remove();});
 function reopenModal(){if(openModalName==='adm')openAdmModal();else if(openModalName==='xlm')openXlModal();}
 function admShowTab(n){
   const o=document.querySelector('.cfo.adm');if(!o)return;
@@ -797,7 +798,7 @@ function openAdmModal(){
   const sec=t=>`<div style="font-weight:700;font-size:16px;margin:12px 0 2px;padding-bottom:4px;border-bottom:1px solid var(--bd)">${t}</div>`;
   const cb=(id,t,on)=>`<label style="display:flex;align-items:center;gap:6px;margin:0;color:var(--tx);font-size:15px;cursor:pointer;white-space:nowrap"><input type="checkbox" id="${id}"${on?' checked':''} style="width:auto;margin:0"> ${t}</label>`;
   const V=k=>esc(ed&&ed[k]!=null?ed[k]:''),DK=ed&&ed.docs?ed.docs:{};
-  o.innerHTML=`<div class="cfb" style="max-width:720px;max-height:92vh;overflow:auto;text-align:left"><div class="adm-x"><button type="button" class="btn xl-close" id="admCancel">✖️ বন্ধ করুন</button></div><div class="cfi" style="text-align:center">${ed?'✏️':'➕'}</div><h3 style="text-align:center">${ed?'শিক্ষার্থীর তথ্য আপডেট':'নতুন ভর্তি'}</h3>
+  o.innerHTML=`<div class="cfb" style="max-width:720px;max-height:92vh;overflow:auto;text-align:left"><div class="pop-hd"><span class="cfi" style="text-align:center">${ed?'✏️':'➕'}</span><h3>${ed?'শিক্ষার্থীর তথ্য আপডেট':'নতুন ভর্তি'}</h3><button type="button" class="btn xl-close" id="admCancel">✖️ বন্ধ করুন</button></div><hr class="pop-hr">
   <div class="admtabs"><span class="admtab on" data-admtab="1"><span class="num">1</span>শিক্ষার্থীর তথ্য</span><span class="admtab" data-admtab="2"><span class="num">2</span>অভিভাবকের তথ্য</span></div>
   <div id="admP1">
     <div class="row">${clsPickModal()}<div><label>বিভাগ *</label><select id="sgp">${customDivisionOptions(ed?(ed.grp||''):'',true,'— বিভাগ বাছুন —')}</select></div></div>
@@ -832,7 +833,7 @@ function openXlModal(){
   document.querySelectorAll('.cfo.xlm').forEach(x=>x.remove());openModalName='xlm';
   const o=document.createElement('div');
   o.className='cfo noprint xlm';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
-  o.innerHTML=`<div class="cfb" style="max-width:820px;max-height:92vh;overflow:auto;text-align:left"><div class="cfi" style="text-align:center">📥</div><h3 style="text-align:center">Excel থেকে শিক্ষার্থী যোগ</h3><div class="row">${clsPickModal()}<div></div></div>${xlForm()}<div class="cfa" style="margin-top:12px"><button type="button" class="btn xl-close" id="xlClose">✖️ বন্ধ করুন</button></div></div>`;
+  o.innerHTML=`<div class="cfb" style="max-width:820px;max-height:92vh;overflow:auto;text-align:left"><div class="pop-hd"><span class="cfi" style="text-align:center">📥</span><h3>Excel থেকে শিক্ষার্থী যোগ</h3><button type="button" class="btn s xl-close" id="xlClose">✖️ বন্ধ করুন</button></div><hr class="pop-hr"><div class="row">${clsPickModal()}<div></div></div>${xlForm()}</div>`;
   document.body.appendChild(o);
   const close=()=>{o.remove();if(openModalName==='xlm')openModalName='';render()};
   o.addEventListener('click',ev=>{if(ev.target===o)close()});
@@ -1402,7 +1403,7 @@ V.profile=function(){
 function fillProfile(){return;
   const m=S.isAdmin?null:meUser();
   const nm=S.isAdmin?'অ্যাডমিন':((m&&m.tname)||'প্রোফাইল');
-  $('#pfb').textContent='👤 '+nm;
+  {const p=$('#pfb');if(p)p.textContent='👤 '+nm;}
   const row=(l,v)=>`<div style="padding:4px 0"><span class="mu">${l}</span><div><b>${esc(v||'—')}</b></div></div>`;
   $('#pf').innerHTML=S.isAdmin?row('নাম','অ্যাডমিন')+row('ইমেইল',S.admEmail||ADMIN_EMAIL):(m?row('নাম',m.tname)+row('পদবি',m.desig)+row('বিষয় ও শ্রেণি',assignTxt(m))+row('ইমেইল/মোবাইল',m.email):'<div class="sk sk-line"></div><div class="sk sk-line w70"></div>');
 }
@@ -1418,47 +1419,31 @@ function render(){
   if(S.tab==='staffadd'){S.staffTab='add';S.tab='staff'}
   fix();
   const h1=$('#hdr');
+  const setHdr=v=>{if(h1)h1.style.display=v};
   const breadcrumb=$('#breadcrumb');
-  if(!S.auth){h1.style.display='none';if(breadcrumb){breadcrumb.style.display='none'}$('#nav').innerHTML='';if(!$('#lf'))$('#app').innerHTML=loginView();return}
-  if(S.db&&S.ready<4){h1.style.display='none';if(breadcrumb){breadcrumb.style.display='none'}$('#nav').innerHTML='';if(!$('#app .ldg'))$('#app').innerHTML=sklHTML();return}
-  h1.style.display='';
+  const setBc=v=>{if(breadcrumb)breadcrumb.style.display=v};
+  {const ta=$('.topbar-actions');if(ta)ta.style.display='none'}
+  if(!S.auth){setHdr('none');setBc('none');$('#nav').innerHTML='';if(!$('#lf'))$('#app').innerHTML=loginView();return}
+  if(S.db&&S.ready<4){setHdr('none');setBc('none');$('#nav').innerHTML='';if(!$('#app .ldg'))$('#app').innerHTML=sklHTML();return}
+  setHdr('');setBc('');
   if(breadcrumb){
-    breadcrumb.style.display='';
-    const studentTabs=['list','extracurricular','students','marks','pending','result','single'];
-    const academicTabs=['academic','classes','promo'];
-    const evaluationTabs=['exam','examactivity','resultmanagement','routine'];
-    const resultTabs=['marks','pending','result','single'];
-    const officeTabs=['office'];
-    const administrationTabs=['staffadd','staff','committee','finance'];
-    const scheduleTabs=['notice'];
+    const tabNames={academic:'একাডেমিক',list:'শিক্ষার্থী ব্যবস্থাপনা',extracurricular:'সহ-পাঠক্রমিক',office:'অফিস ব্যবস্থাপনা',formportal:'ফরম পোর্টাল',exam:'পরীক্ষা ওভারভিউ',examactivity:'পরীক্ষা কার্যক্রম',resultmanagement:'ফলাফল ব্যবস্থাপনা',staff:'শিক্ষক / কর্মচারী ব্যবস্থাপনা',committee:'পরিচালনা কমিটি',finance:'অর্থ ও হিসাব ব্যবস্থাপনা',notice:'নোটিশ',profile:'প্রোফাইল',admin:'সেটিংস',students:'নতুন শিক্ষার্থী',classes:'শ্রেণি ও বিষয়',promo:'শ্রেণি উন্নীতকরণ',marks:'নম্বর ইনপুট',pending:'নম্বর ইনপুট না দেওয়ার তালিকা',result:'শ্রেণির ফলাফল',single:'ব্যক্তিগত রেজাল্ট'};
     let path;
-    if(S.tab==='dashboard'){
-      path=[['dashboard','ড্যাশবোর্ড']];
-    }else{
-      const tabNames={
-        academic:'একাডেমিক',list:'শিক্ষার্থী ব্যবস্থাপনা',extracurricular:'সহ-পাঠক্রমিক',
-        classgroups:'শ্রেণি ও বিভাগ',curriculum:'কারিকুলাম ও বিষয়',
-        office:'অফিস ব্যবস্থাপনা',formportal:'ফরম পোর্টাল',exam:'পরীক্ষা ওভারভিউ',examactivity:'পরীক্ষা কার্যক্রম',
-        resultmanagement:'ফলাফল ব্যবস্থাপনা',staff:'শিক্ষক / কর্মচারী ব্যবস্থাপনা',
-        committee:'পরিচালনা কমিটি',finance:'অর্থ ও হিসাব ব্যবস্থাপনা',notice:'নোটিশ',
-        profile:'প্রোফাইল',admin:'সেটিংস',
-        students:'নতুন শিক্ষার্থী',classes:'শ্রেণি ও বিষয়',promo:'শ্রেণি উন্নীতকরণ',
-        marks:'নম্বর ইনপুট',pending:'নম্বর ইনপুট না দেওয়ার তালিকা',
-        result:'শ্রেণির ফলাফল',single:'ব্যক্তিগত রেজাল্ট'
-      };
+    if(S.tab==='dashboard'){path=[['dashboard','ড্যাশবোর্ড']]}
+    else{
       path=[['dashboard','ড্যাশবোর্ড'],[S.tab,tabNames[S.tab]||'বর্তমান পেজ']];
-      if(S.tab==='extracurricular'){const eg=EXTRA_G.find(g=>g.id===S.extraTab);if(eg)path.push(['extracurricular',eg.t]);}
-      if(S.tab==='formportal'){const ff=FP_F.find(f=>f.id===S.fpf);if(ff)path.push(['formportal',ff.t]);}
-      if(S.tab==='office'){const og=OFF_G.find(g=>g.id===S.officeTab);if(og)path.push(['office',og.t]);}
-      if(S.tab==='academic'){const al={classgroups:'শ্রেণি ও বিভাগ',curriculum:'কারিকুলাম ও বিষয়',optional:'ঐচ্ছিক ও ৪র্থ বিষয় নির্বাচন',routine:'ক্লাস রুটিন',onanno:'অন্যান্য'};if(al[S.academicTab])path.push(['academic',al[S.academicTab]]);}
-      if(S.tab==='list'&&S.studentTab){const sl={enrollment:'ভর্তি ও নিবন্ধন',list:'শিক্ষার্থী প্রোফাইল ও তালিকা',attendance:'শিক্ষার্থী উপস্থিতি',promo:'শ্রেণি উন্নীতকরণ',alumni:'অ্যালামনাই',upobritti:'উপবৃত্তিপ্রাপ্ত',onanno:'অন্যান্য'};if(sl[S.studentTab])path.push(['list',sl[S.studentTab]]);}
-      if(S.tab==='examactivity'&&S.examTab){const el={routine:'পরীক্ষার রুটিন',hall:'এক্সাম হল সেটআপ',duty:'কক্ষ পরিদর্শক সেটআপ',fee:'পরীক্ষার ফি',onanno:'অন্যান্য'};if(el[S.examTab])path.push(['examactivity',el[S.examTab]]);}
+      if(S.tab==='extracurricular'){const eg=EXTRA_G.find(g=>g.id===S.extraTab);if(eg)path.push(['extracurricular',eg.t])}
+      if(S.tab==='formportal'){const ff=FP_F.find(f=>f.id===S.fpf);if(ff)path.push(['formportal',ff.t])}
+      if(S.tab==='office'){const og=OFF_G.find(g=>g.id===S.officeTab);if(og)path.push(['office',og.t])}
+      if(S.tab==='academic'){const al={classgroups:'শ্রেণি ও বিভাগ',curriculum:'কারিকুলাম ও বিষয়',optional:'ঐচ্ছিক ও ৪র্থ বিষয় নির্বাচন',routine:'ক্লাস রুটিন',onanno:'অন্যান্য'};if(al[S.academicTab])path.push(['academic',al[S.academicTab]])}
+      if(S.tab==='list'&&S.studentTab){const sl={enrollment:'ভর্তি ও নিবন্ধন',list:'শিক্ষার্থী প্রোফাইল ও তালিকা',attendance:'শিক্ষার্থী উপস্থিতি',promo:'শ্রেণি উন্নীতকরণ',alumni:'অ্যালামনাই',upobritti:'উপবৃত্তিপ্রাপ্ত',onanno:'অন্যান্য'};if(sl[S.studentTab])path.push(['list',sl[S.studentTab]])}
+      if(S.tab==='examactivity'&&S.examTab){const el={routine:'পরীক্ষার রুটিন',hall:'এক্সাম হল সেটআপ',duty:'কক্ষ পরিদর্শক সেটআপ',fee:'পরীক্ষার ফি',onanno:'অন্যান্য'};if(el[S.examTab])path.push(['examactivity',el[S.examTab]])}
       if(S.tab==='resultmanagement'&&S.rmAtt)path.push(['resultmanagement','পরীক্ষার্থী হাজিরা']);
       if(S.tab==='resultmanagement'&&S.rmOn)path.push(['resultmanagement','অন্যান্য']);
-      if(S.tab==='staff'){const sl={list:'শিক্ষক / কর্মচারী তালিকা',add:'নতুন শিক্ষক / কর্মচারী',onanno:'অন্যান্য'};if(sl[S.staffTab])path.push(['staff',sl[S.staffTab]]);}
-      if(S.tab==='committee'){const cl={members:'সদস্য তালিকা',meetings:'সভাসমূহ',regulation:'রেজুলেশন',onanno:'অন্যান্য'};if(cl[S.committeeTab])path.push(['committee',cl[S.committeeTab]]);}
-      if(S.tab==='finance'){const fl={income:'আয়-ব্যয়',due:'বকেয়া',report:'রিপোর্ট',onanno:'অন্যান্য'};if(fl[S.financeTab])path.push(['finance',fl[S.financeTab]]);}
-      if(['marks','pending','result','single'].includes(S.tab)){const rnl={marks:'নম্বর ইনপুট',pending:'নম্বর ইনপুট না দেওয়ার তালিকা',result:'শ্রেণির ফলাফল',single:'ব্যক্তিগত রেজাল্ট'};path=[['dashboard','ড্যাশবোর্ড'],['resultmanagement','ফলাফল ব্যবস্থাপনা'],[S.tab,rnl[S.tab]]];}
+      if(S.tab==='staff'){const sl={list:'শিক্ষক / কর্মচারী তালিকা',add:'নতুন শিক্ষক / কর্মচারী',onanno:'অন্যান্য'};if(sl[S.staffTab])path.push(['staff',sl[S.staffTab]])}
+      if(S.tab==='committee'){const cl={members:'সদস্য তালিকা',meetings:'সভাসমূহ',regulation:'রেজুলেশন',onanno:'অন্যান্য'};if(cl[S.committeeTab])path.push(['committee',cl[S.committeeTab]])}
+      if(S.tab==='finance'){const fl={income:'আয়-ব্যয়',due:'বকেয়া',report:'রিপোর্ট',onanno:'অন্যান্য'};if(fl[S.financeTab])path.push(['finance',fl[S.financeTab]])}
+      if(['marks','pending','result','single'].includes(S.tab)){const rnl={marks:'নম্বর ইনপুট',pending:'নম্বর ইনপুট না দেওয়ার তালিকা',result:'শ্রেণির ফলাফল',single:'ব্যক্তিগত রেজাল্ট'};path=[['dashboard','ড্যাশবোর্ড'],['resultmanagement','ফলাফল ব্যবস্থাপনা'],[S.tab,rnl[S.tab]]]}
     }
     breadcrumb.innerHTML=path.map(([tab,label],i)=>{
       const last=i===path.length-1;
@@ -1466,13 +1451,13 @@ function render(){
       return i?'<span class="bc-sep" aria-hidden="true">›</span>'+item:item;
     }).join('');
   }
-  $('#yr').textContent='শিক্ষাবর্ষ '+bn(new Date().getFullYear());
   if(!S.isAdmin&&['admin','students','promo','pending','staff','staffadd'].includes(S.tab))S.tab='list';
-  $('#adm').style.display=S.isAdmin?'':'none';
+  {const a=$('#adm');if(a)a.style.display=S.isAdmin?'':'none'}
   {const p=$('#pfb');if(p){p.style.display=S.isAdmin?'none':'';p.classList.toggle('on',S.tab==='profile')}}
   fillProfile();
   const sidebarKeys=new Set(NAVG.flatMap(g=>g[1]));
-  $('#nav').innerHTML=TABS.filter(t=>sidebarKeys.has(t[0])&&(S.isAdmin||!['profile','staff','staffadd'].includes(t[0]))).map((t,i,L)=>navHead(t,i,L)+`<button data-tab="${t[0]}" class="${S.tab===t[0]||(t[0]==='resultmanagement'&&RM_TABS[S.tab])?'on':''}">${t[1].replace(' ',' ')}${t[0]==='pending'&&allDone()!==null?(allDone()?'<span style="margin-left:8px">✅</span>':'<span title="যতগুলো শ্রেণিতে নম্বর বাকি" style="display:inline-block;margin-left:8px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#e53935;color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center;vertical-align:middle">'+bn(incClasses().length)+'</span>'):''}${t[0]==='promo'&&promoDue()?'<span title="নতুন বছর" style="margin-left:8px">🔔</span>':''}${t[0]==='marks'&&missCount()?'<span style="position:absolute;top:-6px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#e53935;color:#fff;font-size:11px;font-weight:700;line-height:19px;text-align:center;box-shadow:0 0 0 2px var(--bg)">'+(missCount()>99?'১০০+':bn(missCount()))+'</span>':''}</button>`+navSub(t[0])).join('');
+  $('#nav').innerHTML=`<div class="nav-brand"><img src="${LOGO}" alt=""><b>দাসপাড়া আলিম মাদ্রাসা</b><span>শিক্ষাবর্ষ ${bn(new Date().getFullYear())}</span></div>`+`<div class="nav-scroll">`+TABS.filter(t=>sidebarKeys.has(t[0])&&(S.isAdmin||!['profile','staff','staffadd'].includes(t[0]))).map((t,i,L)=>navHead(t,i,L)+`<button data-tab="${t[0]}" class="${S.tab===t[0]||(t[0]==='resultmanagement'&&RM_TABS[S.tab])?'on':''}">${t[1].replace(' ',' ')}${t[0]==='pending'&&allDone()!==null?(allDone()?'<span style="margin-left:8px">✅</span>':'<span title="যতগুলো শ্রেণিতে নম্বর বাকি" style="display:inline-block;margin-left:8px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#e53935;color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center;vertical-align:middle">'+bn(incClasses().length)+'</span>'):''}${t[0]==='promo'&&promoDue()?'<span title="নতুন বছর" style="margin-left:8px">🔔</span>':''}${t[0]==='marks'&&missCount()?'<span style="position:absolute;top:-6px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#e53935;color:#fff;font-size:11px;font-weight:700;line-height:19px;text-align:center;box-shadow:0 0 0 2px var(--bg)">'+(missCount()>99?'১০০+':bn(missCount()))+'</span>':''}</button>`+navSub(t[0])).join('')+`</div><div class="nav-foot">${S.isAdmin?`<button type="button" data-tab="admin" class="${S.tab==='admin'?'on':''}">⚙️ সেটিংস</button>`:''}<button type="button" class="nav-lo" data-a="logout">🚪 লগআউট</button></div>`;
+  {const nv=$('#nav');const on=nv&&nv.querySelector('button.on');if(nv){const all=nv.querySelectorAll('button');const idx=on?Array.prototype.indexOf.call(all,on):-1;const prev=nv.dataset.onidx;if(prev!==undefined&&prev!==String(idx)&&on)on.classList.add('sel-anim');nv.dataset.onidx=String(idx)}}
   if(!S.db){$('#app').innerHTML=empty('ডাটাবেস চালু করা যায়নি। ইন্টারনেট সংযোগ দেখে পেজ রিলোড করুন (Firebase-এ Anonymous সাইন-ইন চালু আছে কিনা দেখুন)।');return}
   if(S.ready<4){$('#app').innerHTML=sklHTML();return}
   let __b=V[S.tab]();
@@ -1557,7 +1542,7 @@ function openCurriculumModal(cid='',sid=''){
   const cq=s?.parts?.cq??50,mcq=s?.parts?.mcq??25,pr=s?.parts?.pr??25;
   const o=document.createElement('div');
   o.className='cfo noprint';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
-  o.innerHTML=`<div class="cfb" style="max-width:620px;text-align:left"><div class="cfi" style="text-align:center">${s?'✏️':'➕'}</div><h3 style="text-align:center">${s?'বিষয় আপডেট':'কারিকুলাম ও বিষয় যোগ করুন'}</h3>
+  o.innerHTML=`<div class="cfb" style="max-width:620px;text-align:left"><div class="pop-hd"><span class="cfi" style="text-align:center">${s?'✏️':'➕'}</span><h3>${s?'বিষয় আপডেট':'কারিকুলাম ও বিষয় যোগ করুন'}</h3><button type="button" class="btn s xl-close pop-x">✖️ বন্ধ করুন</button></div><hr class="pop-hr">
     <div class="row"><div><label>শ্রেণি *</label><select id="cmClass" required><option value="">শ্রেণি বাছাই করুন</option>${classOptions}</select></div><div><label>বিভাগ *</label><select id="cmDivision" required>${customDivisionOptions(s?.grp||'',true,'বিভাগ বাছাই করুন')}</select></div></div>
     <div class="row"><div><label>বিষয়ের নাম *</label><input id="cmName" value="${esc(s?.name||'')}" placeholder="যেমন: বাংলা"></div><div><label>পূর্ণমান (স্বয়ংক্রিয়)</label><input id="cmFull" type="number" value="${esc((s?.full||(cq+mcq+pr))||100)}" readonly></div></div>
     <div class="row"><div><label>সৃজনশীল (CQ)</label><input id="cmCQ" type="number" min="0" value="${esc(cq)}"></div><div><label>বহুনির্বাচনি (MCQ)</label><input id="cmMCQ" type="number" min="0" value="${esc(mcq)}"></div><div><label>ব্যবহারিক (Practical)</label><input id="cmPR" type="number" min="0" value="${esc(pr)}"></div></div>
@@ -1591,7 +1576,7 @@ function openOptionalModal(studentId){
   const c=S.classes.find(x=>x.id===s.classId);if(!c)return;
   const opts=(c.subjects||[]).filter(o=>o.opt&&(!s.grp||!o.grp||o.grp===s.grp));
   const o=document.createElement('div');o.className='cfo noprint';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
-  o.innerHTML=`<div class="cfb" style="max-width:520px;text-align:left"><div class="cfi" style="text-align:center">🎯</div><h3 style="text-align:center">ঐচ্ছিক / ৪র্থ বিষয় আপডেট</h3><div class="row"><div><label>শ্রেণি</label><input value="${esc(c.name)}" readonly></div><div><label>বিভাগ</label><input value="${esc(divLabel(s.grp)||'বিভাগ নেই')}" readonly></div></div><div class="row"><div><label>রোল নম্বর</label><input value="${esc(bn(s.roll||''))}" readonly></div><div><label>শিক্ষার্থীর নাম</label><input value="${esc(s.name)}" readonly></div></div><div><label>ঐচ্ছিক / ৪র্থ বিষয়</label><select id="optionalModalSubject">${opts.map(x=>`<option value="${esc(x.id)}"${s.opt4===x.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select></div><div id="optionalModalMsg" class="fail" style="min-height:22px"></div><div class="cfa"><button type="button" class="btn" id="optionalModalSave">💾 সংরক্ষণ</button><button type="button" class="btn s" id="optionalModalCancel">❌ বাতিল</button></div></div>`;
+  o.innerHTML=`<div class="cfb" style="max-width:520px;text-align:left"><div class="pop-hd"><span class="cfi" style="text-align:center">🎯</span><h3>ঐচ্ছিক / ৪র্থ বিষয় আপডেট</h3><button type="button" class="btn s xl-close pop-x">✖️ বন্ধ করুন</button></div><hr class="pop-hr"><div class="row"><div><label>শ্রেণি</label><input value="${esc(c.name)}" readonly></div><div><label>বিভাগ</label><input value="${esc(divLabel(s.grp)||'বিভাগ নেই')}" readonly></div></div><div class="row"><div><label>রোল নম্বর</label><input value="${esc(bn(s.roll||''))}" readonly></div><div><label>শিক্ষার্থীর নাম</label><input value="${esc(s.name)}" readonly></div></div><div><label>ঐচ্ছিক / ৪র্থ বিষয়</label><select id="optionalModalSubject">${opts.map(x=>`<option value="${esc(x.id)}"${s.opt4===x.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select></div><div id="optionalModalMsg" class="fail" style="min-height:22px"></div><div class="cfa"><button type="button" class="btn" id="optionalModalSave">💾 সংরক্ষণ</button><button type="button" class="btn s" id="optionalModalCancel">❌ বাতিল</button></div></div>`;
   document.body.appendChild(o);
   o.querySelector('#optionalModalCancel').addEventListener('click',()=>o.remove());
   o.addEventListener('click',ev=>{if(ev.target===o)return});
@@ -1613,7 +1598,7 @@ function askCfm(a,b){
   const msg=ed?'আপনি কি এটি আপডেট করতে চান?':'আপনি কি '+(extra||'এটি ')+'সত্যিই মুছে ফেলতে চান? এটি আর ফেরত আনা যাবে না।';
   return new Promise(res=>{
     const o=document.createElement('div');o.className='cfo noprint';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
-    o.innerHTML=`<div class="cfb"><div class="cfi">${ed?'✏️':'🗑️'}</div><h3>${ed?'আপডেট করবেন?':'মুছে ফেলবেন?'}</h3>${det}<p>${msg}</p><div class="cfa"><button type="button" class="btn ${ed?'':'cfd'}" data-cf="1">${ed?'✅ হ্যাঁ, আপডেট করুন':'🗑️ হ্যাঁ, মুছুন'}</button><button type="button" class="btn s" data-cf="0">❌ না, বাতিল</button></div></div>`;
+    o.innerHTML=`<div class="cfb"><div class="pop-hd"><span class="cfi">${ed?'✏️':'🗑️'}</span><h3>${ed?'আপডেট করবেন?':'মুছে ফেলবেন?'}</h3><button type="button" class="btn s pop-x" data-cf="0">✖️ বন্ধ করুন</button></div><hr class="pop-hr">${det}<p>${msg}</p><div class="cfa"><button type="button" class="btn ${ed?'':'cfd'}" data-cf="1">${ed?'✅ হ্যাঁ, আপডেট করুন':'🗑️ হ্যাঁ, মুছুন'}</button><button type="button" class="btn s" data-cf="0">❌ না, বাতিল</button></div></div>`;
     const done=v=>{document.removeEventListener('keydown',kd,true);o.remove();res(v)};
     const kd=ev=>{if(ev.key==='Escape')ev.preventDefault();};
     o.addEventListener('click',ev=>{ev.stopPropagation();const t=ev.target.closest('[data-cf]');if(t)done(t.dataset.cf==='1')});
@@ -2088,13 +2073,6 @@ function banglaDate(d){
 function hijriDate(d){
   try{const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(d),g=k=>+((p.find(x=>x.type===k)||{}).value||0);
     const m=g('month'),dd=g('day'),yy=g('year');if(!m||!dd||!yy)return'';return HM[m-1]+' '+bn(dd)+', '+bn(yy)}catch(e){return''}}
-(()=>{const el=document.getElementById('today'),M=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
-  const show=()=>{const d=new Date(),t='আজকের তারিখ ইংরেজি: '+M[d.getMonth()]+' '+bn(String(d.getDate()).padStart(2,'0'))+', '+bn(d.getFullYear())+', বাংলা: '+banglaDate(d)+(hijriDate(d)?', হিজরি: '+hijriDate(d):'');if(el.dataset.t!==t){el.dataset.t=t;el.innerHTML='<span class="tl"></span><span class="tm"><span class="tk"></span></span>';el.firstChild.textContent=t.slice(0,t.indexOf('ইংরেজি')).trim()+' ';el.querySelector('.tk').textContent=t.slice(t.indexOf('ইংরেজি'));el.title=t}};
-  show();setInterval(show,30000);document.addEventListener('visibilitychange',show)})();
-// স্টিকি হেডার ও সাইডবার: মোবাইলে লোগো-নাম উপরে সরে যায়, বাটন ও মেনু আটকে থাকে
-(()=>{const hd=document.getElementById('hdr'),t=hd.querySelector('h1'),R=document.documentElement,mq=matchMedia('(max-width:760px)');
-  const fit=()=>{const btns=hd.lastElementChild,hide=mq.matches?Math.max(0,btns.offsetTop-t.offsetTop):0;R.style.setProperty('--hide',hide+'px');R.style.setProperty('--hh',Math.max(0,hd.offsetHeight-hide)+'px')};
-  const ro=new ResizeObserver(fit);ro.observe(hd);ro.observe(t);mq.addEventListener('change',fit);fit()})();
 
 // Firebase bridge (src/firebase/bridge.js) toast ব্যবহার করে
 window.toast=toast;
