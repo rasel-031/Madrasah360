@@ -1304,6 +1304,16 @@ button:not(.dash-stat)::before{display:none}
   #layout>nav.noprint .nav-foot button{padding:7px 6px!important;font-size:13px!important;min-height:0!important}
 }
 
+/* Desktop (>767px): sidebar and breadcrumb top edges aligned */
+@media (min-width:768px){
+  #layout>nav.noprint{margin-top:0!important;height:100%!important;max-height:100%!important}
+}
+
+/* Drawer section headings: keep them left aligned like the buttons */
+@media (max-width:767px){
+  #layout>nav.noprint .navh{align-self:flex-start!important;justify-content:flex-start!important;text-align:left!important;width:100%!important;box-sizing:border-box!important;padding:7px 12px 5px!important;margin:4px 0 2px!important}
+}
+
 /* Drawer fixes: full-width buttons, align stretch, close button not affected by nav button rule */
 @media (max-width:767px){
   #layout>nav.noprint{align-items:stretch!important}
